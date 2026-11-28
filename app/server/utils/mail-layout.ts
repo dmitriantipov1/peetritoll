@@ -38,7 +38,7 @@ export type LetterBlock =
   | {
       kind: 'order'
       head: string
-      items: { what: string; qty: number; price: string; sum: string }[]
+      items: { what: string; qty: number | string; price: string; sum: string }[]
       rows: [string, string][]
       total: [string, string]
     }

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 // Карточка заявки (7.1): визит, расчёт, гость, история, статус. Разметка и классы — из прототипа
 // (admin/request-table.html, admin/request-banquet.html). Без права «правит» — только просмотр.
-// Расчёт пока только для чтения; письмо гостю и Excel — со слоем уведомлений.
+// Расчёт пока только для чтения. Подтвердили, отменили, поменяли дату, время или гостей —
+// письмо гостю, если у него есть почта и сотрудник отметил «Сообщить гостю» (решение 28.11.2026).
 import { requestSections } from '~/utils/admin-nav'
 import { fullDate, momentLabel, todayInTallinn, weekday } from '#shared/dates'
 import { formatPrice } from '#shared/money'
@@ -11,6 +12,8 @@ import {
   banquetOccasionNames,
   lunchModeNames,
   requestFieldNames,
+  requestLetterNames,
+  requestLetterOnSave,
   requestSection,
   requestStatusNames,
   requestStatuses,
@@ -58,6 +61,8 @@ function initialState() {
     staffNote: r?.staffNote ?? '',
     status: (r?.status ?? 'new') as RequestStatus,
     note: '',
+    // По умолчанию снята: заявки подтверждают лично, письмо — по желанию (28.11.2026)
+    notifyGuest: false,
   }
 }
 const form = reactive(initialState())
@@ -78,6 +83,20 @@ function was(field: 'visitDate' | 'visitTime' | 'guests'): string | null {
   return `в заявке было ${field === 'visitDate' ? fullDate(String(original)) : original}`
 }
 
+/** Какое письмо гостю уйдёт при сохранении — то же правило, что на сервере */
+const letterOnSave = computed(() => {
+  const r = request.value
+  if (!r || !form.email.trim()) return null
+  const guests = form.guests === '' ? null : Number(form.guests)
+  const changed = [
+    hasDate.value && (form.visitDate || null) !== r.visitDate ? 'visitDate' : '',
+    hasTime.value && (form.visitTime || null) !== r.visitTime ? 'visitTime' : '',
+    hasGuests.value && guests !== r.guests ? 'guests' : '',
+  ].filter(Boolean)
+  const letter = requestLetterOnSave(form.status !== r.status ? form.status : null, changed)
+  return letter && requestLetterNames[letter]
+})
+
 const saving = ref(false)
 const saved = ref(false)
 const saveError = ref('')
@@ -96,6 +115,7 @@ async function save() {
     staffNote: form.staffNote,
     status: form.status,
     note: form.note,
+    notifyGuest: form.notifyGuest,
   }
   if (hasDate.value) body.visitDate = form.visitDate || null
   if (hasTime.value) body.visitTime = form.visitTime || null
@@ -489,6 +509,16 @@ const source = computed(() => {
               >
                 {{ requestStatusNames[s] }}
               </button>
+            </div>
+            <div v-if="canEdit && letterOnSave" style="margin-top: 14px">
+              <label class="adm-check">
+                <input v-model="form.notifyGuest" type="checkbox" />
+                Сообщить гостю об изменениях по e-mail
+              </label>
+              <p v-if="form.notifyGuest" class="adm-note" style="margin-top: 6px">
+                Письмо «{{ letterOnSave }}» на {{ form.email.trim() }} на языке заявки. Пояснение
+                для истории гость не увидит.
+              </p>
             </div>
             <div v-if="canEdit" class="field" style="margin-top: 14px">
               <label for="s-note">Пояснение для истории</label>

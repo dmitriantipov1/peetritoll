@@ -91,7 +91,9 @@ export const tourTopicNames: Record<TourTopic, string> = {
 
 /** «Что интересует» в заявке: программа — по названию снимком, иначе тема */
 export function tourInterest(d: { topic: TourTopic; program?: TourRef }): string {
-  return d.program ? tourTitleRu(d.program.titles) || tourTopicNames.program : tourTopicNames[d.topic]
+  return d.program
+    ? tourTitleRu(d.program.titles) || tourTopicNames.program
+    : tourTopicNames[d.topic]
 }
 
 /** Обед: на месте или с собой */
@@ -344,9 +346,43 @@ export const requestSaveSchema = requestPatchSchema.extend({
     .transform((v) => v || null)
     .nullable()
     .optional(),
+  // Галочка «Сообщить гостю по e-mail» (решение 28.11.2026): письмо — только если true.
+  // По умолчанию нет: заявки подтверждают лично, письмо — по желанию сотрудника
+  notifyGuest: z.boolean().optional(),
 })
 
 export type RequestSave = z.infer<typeof requestSaveSchema>
+
+// ---------- Письма гостю (решение 28.11.2026) ----------
+
+/** accepted — заявка с сайта принята; confirmed, cancelled — по статусу; changed — дата, время, гости */
+export type RequestLetter = 'accepted' | 'confirmed' | 'cancelled' | 'changed'
+
+export const requestLetterNames: Record<RequestLetter, string> = {
+  accepted: 'заявка принята',
+  confirmed: 'подтверждена',
+  cancelled: 'отменена',
+  changed: 'изменения по заявке',
+}
+
+/** Поля, об изменении которых пишем гостю. Имя, телефон, почта, заметка — без письма */
+export const requestGuestFields = ['visitDate', 'visitTime', 'guests'] as const
+
+/**
+ * Какое письмо отправит сохранение карточки: подтвердили или отменили — по статусу,
+ * иначе поменяли дату, время или гостей — «изменения». Ничего из этого — null.
+ * statusTo — новый статус, если он сменился; changedFields — какие поля поменялись.
+ */
+export function requestLetterOnSave(
+  statusTo: RequestStatus | null,
+  changedFields: string[],
+): RequestLetter | null {
+  if (statusTo === 'confirmed') return 'confirmed'
+  if (statusTo === 'cancelled') return 'cancelled'
+  if (changedFields.some((f) => (requestGuestFields as readonly string[]).includes(f)))
+    return 'changed'
+  return null
+}
 
 // ---------- Что видит админка ----------
 

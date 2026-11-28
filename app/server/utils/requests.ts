@@ -26,6 +26,7 @@ import {
   banquetOccasionNames,
   lunchItems,
   lunchModeNames,
+  requestLetterOnSave,
   requestSection,
   requestTypes,
   ruFirst,
@@ -466,7 +467,11 @@ export async function createRequest(input: RequestInput, opts: CreateRequestOpti
     return row!.id
   })
   // Письмо и Telegram — после сохранения: сбой отправки заявку не теряет (5.4)
-  if (opts.notify !== false) await notifyNewRequest(id)
+  if (opts.notify !== false) {
+    await notifyNewRequest(id)
+    // Гостю — «Заявка принята», если оставил почту (решение 28.11.2026). Внесённые вручную — без письма
+    if (opts.source === 'site') await sendRequestLetter(id, 'accepted')
+  }
   return id
 }
 
@@ -492,9 +497,11 @@ const patchFields = [
  * Сохранить карточку одним действием: поля и статус. В историю — до двух строк:
  * что изменили («Время 18:30 → 18:00») и смену статуса. Заметку персонала пишем без текста:
  * она длинная и своя. Ничего не поменялось — ничего не пишем. Возвращает, было ли что сохранить.
+ * Подтвердили, отменили или поменяли дату, время, гостей — письмо гостю, если у него есть почта
+ * и сотрудник отметил «Сообщить гостю» (notifyGuest: true; по умолчанию нет — подтверждают лично).
  */
 export async function saveRequest(id: number, input: RequestSave, userId: number) {
-  return await useDb().transaction(async (tx) => {
+  const saved = await useDb().transaction(async (tx) => {
     const row = await lockRequest(tx, id)
     const changes: RequestChange[] = []
     const set: Partial<typeof requests.$inferInsert> = {}
@@ -508,7 +515,7 @@ export async function saveRequest(id: number, input: RequestSave, userId: number
     }
     const statusChanged = !!input.status && input.status !== row.status
     if (statusChanged) set.status = input.status
-    if (!changes.length && !statusChanged) return false
+    if (!changes.length && !statusChanged) return null
 
     await tx
       .update(requests)
@@ -530,8 +537,17 @@ export async function saveRequest(id: number, input: RequestSave, userId: number
         userId,
       })
     }
-    return true
+    return { changes, statusTo: statusChanged ? input.status! : null }
   })
+  if (!saved) return false
+  const letter = requestLetterOnSave(
+    saved.statusTo,
+    saved.changes.map((c) => c.field),
+  )
+  if (letter && input.notifyGuest === true) {
+    await sendRequestLetter(id, letter, { changes: saved.changes, userId })
+  }
+  return true
 }
 
 export async function setRequestStatus(
@@ -540,6 +556,7 @@ export async function setRequestStatus(
   userId: number,
   note?: string | null,
 ) {
+  // Служебные вызовы (наполнение базы) — без писем гостю
   return await saveRequest(id, { status, note: note ?? null }, userId)
 }
 
