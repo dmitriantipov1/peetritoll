@@ -5,7 +5,7 @@
 // Доступно в серверном коде без импорта.
 import { randomUUID } from 'node:crypto'
 import { createReadStream, createWriteStream } from 'node:fs'
-import { mkdir, rename, rm, stat } from 'node:fs/promises'
+import { mkdir, open, rename, rm, stat } from 'node:fs/promises'
 import { dirname, extname, join, resolve, sep } from 'node:path'
 import { Transform } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
@@ -13,7 +13,7 @@ import type { H3Event } from 'h3'
 import { and, eq } from 'drizzle-orm'
 import { productFiles, productVariants } from '../db/schema'
 import type { ContentLocale } from '#shared/locales'
-import { MAX_PRODUCT_FILE_MB, productFileTypes } from '#shared/shop'
+import { MAX_PRODUCT_FILE_MB, fileMatchesType, productFileTypes } from '#shared/shop'
 
 export function filesDir() {
   return resolve(useRuntimeConfig().filesDir)
@@ -44,6 +44,18 @@ function cleanFilename(name: string): string {
     .join('')
     .trim()
     .slice(0, 150)
+}
+
+/** Первые 16 байт файла — по ним видно, что это за файл */
+async function readHead(path: string): Promise<Uint8Array> {
+  const handle = await open(path, 'r')
+  try {
+    const buf = Buffer.alloc(16)
+    const { bytesRead } = await handle.read(buf, 0, 16, 0)
+    return buf.subarray(0, bytesRead)
+  } finally {
+    await handle.close()
+  }
 }
 
 /**
@@ -102,6 +114,13 @@ export async function saveVariantFile(
   try {
     await pipeline(event.node.req, counter, createWriteStream(temp))
     if (!size) throw createError({ statusCode: 400, message: 'Пустой файл' })
+    // Содержимое должно совпадать с расширением (8.7)
+    if (!fileMatchesType(ext, await readHead(temp))) {
+      throw createError({
+        statusCode: 400,
+        message: `Файл не похож на ${ext.toUpperCase()}: содержимое не совпадает с расширением`,
+      })
+    }
     await rename(temp, target)
   } catch (e) {
     await rm(temp, { force: true })

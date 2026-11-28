@@ -232,3 +232,37 @@ export const productFileTypes: Record<string, string> = {
   tiff: 'image/tiff',
 }
 export const MAX_PRODUCT_FILE_MB = 500
+
+/**
+ * Совпадает ли начало файла с расширением (8.7, 28.11.2026): PDF — это PDF, а не переименованная
+ * программа. head — первые байты файла (хватит 16).
+ */
+export function fileMatchesType(ext: string, head: Uint8Array): boolean {
+  const starts = (...bytes: number[]) => bytes.every((b, i) => head[i] === b)
+  const ascii = (text: string, at = 0) =>
+    [...text].every((ch, i) => head[at + i] === ch.charCodeAt(0))
+  switch (ext) {
+    case 'pdf':
+      return ascii('%PDF-')
+    case 'epub':
+    case 'zip':
+      // Обычный архив и пустой
+      return starts(0x50, 0x4b, 0x03, 0x04) || starts(0x50, 0x4b, 0x05, 0x06)
+    case 'mp3':
+      // С тегами ID3 или сразу кадр MPEG
+      return ascii('ID3') || (head[0] === 0xff && ((head[1] ?? 0) & 0xe0) === 0xe0)
+    case 'm4a':
+    case 'm4b':
+      return ascii('ftyp', 4)
+    case 'jpg':
+    case 'jpeg':
+      return starts(0xff, 0xd8, 0xff)
+    case 'png':
+      return starts(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)
+    case 'tif':
+    case 'tiff':
+      return starts(0x49, 0x49, 0x2a, 0x00) || starts(0x4d, 0x4d, 0x00, 0x2a)
+    default:
+      return false
+  }
+}

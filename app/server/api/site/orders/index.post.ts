@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
   if (typeof body?.website === 'string' && body.website)
     return { id: 0, publicId: '', payUrl: null }
 
-  if (!allowFormSubmit('order', getRequestIP(event, { xForwardedFor: true }) ?? 'unknown')) {
+  if (!allowFormSubmit('order', clientIp(event))) {
     throw createError({
       statusCode: 429,
       message: 'Слишком много заказов подряд — попробуйте через несколько минут',

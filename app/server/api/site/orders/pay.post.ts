@@ -11,7 +11,7 @@ export default defineEventHandler(async (event) => {
   if (!sumupConfigured()) {
     throw createError({ statusCode: 404, message: 'Онлайн-оплата сейчас не принимается' })
   }
-  if (!allowFormSubmit('pay', getRequestIP(event, { xForwardedFor: true }) ?? 'unknown')) {
+  if (!allowFormSubmit('pay', clientIp(event))) {
     throw createError({
       statusCode: 429,
       message: 'Слишком много попыток подряд — попробуйте через несколько минут',

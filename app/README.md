@@ -362,3 +362,17 @@ npm test               # тесты бизнес-логики (Vitest): прав
   и сверяются с ним построчно (`.prettierignore`).
 - WebStorm: Settings → Languages & Frameworks → JavaScript → Prettier → «Automatic Prettier
   configuration» и «Run on save»; ESLint там же, «Automatic ESLint configuration».
+
+## Безопасность
+
+Решения и что осталось на сервер — 8.7 в требованиях.
+
+- `server/middleware/0.security.ts` — на каждом ответе заголовки безопасности (CSP, nosniff,
+  X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP; HSTS — когда адрес сайта на https).
+  Изменяющие запросы к `/api/**` с чужого сайта — 403 (по `Sec-Fetch-Site` / `Origin`; curl и SumUp
+  их не шлют и проходят). Размер тела: `/api/site/**` — до 100 КБ, остальное — до 2 МБ, загрузки —
+  свои пределы. Новый внешний ресурс (скрипт, шрифт, картинка с чужого адреса) — добавить в CSP там же
+- адрес гостя для ограничений — `clientIp(event)` (`server/utils/client-ip.ts`), не `getRequestIP`:
+  на сервере за прокси нужен `NUXT_TRUST_PROXY=1`, без прокси — не включать
+- вход: `server/utils/login-limit.ts` — 5 неудач на почту с адреса и 20 с адреса за 15 минут
+- файлы цифровых товаров проверяются по первым байтам (`fileMatchesType` в `shared/shop.ts`)

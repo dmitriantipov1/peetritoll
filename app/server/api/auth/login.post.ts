@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, message: 'Введите почту и пароль' })
   }
 
-  const ip = getRequestIP(event) ?? 'unknown'
+  const ip = clientIp(event)
   const wait = loginBlockedFor(ip, email)
   if (wait > 0) {
     throw createError({

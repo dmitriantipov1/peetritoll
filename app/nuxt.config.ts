@@ -54,6 +54,9 @@ export default defineNuxtConfig({
   // NUXT_APP_SECRET → секрет приложения, из него шифруется cookie сессии админки
   runtimeConfig: {
     databaseUrl: '',
+    // NUXT_TRUST_PROXY=1 — сервер за обратным прокси (Caddy, nginx): адрес гостя для ограничения
+    // частоты — из X-Forwarded-For (server/utils/client-ip.ts). Без прокси не включать (8.7)
+    trustProxy: false,
     // NUXT_UPLOADS_DIR → папка с загруженными картинками (в Docker — том uploads)
     uploadsDir: './storage/uploads',
     // NUXT_FILES_DIR → закрытая папка файлов цифровых товаров (в Docker — том files), наружу не раздаётся
