@@ -55,6 +55,45 @@ const restock = computed(() =>
   (order.value?.orderItems ?? []).filter((i) => i.kind === 'physical' && i.productId),
 )
 
+// ---------- Цифровая часть (7.4): ссылки на скачивание, «Выслать повторно» ----------
+
+const resendTo = ref('')
+watch(order, (o) => (resendTo.value = o?.email ?? ''), { immediate: true })
+const resending = ref(false)
+const resendMsg = ref('')
+const resendError = ref('')
+/** Ссылки — только у оплаченного: не «ждёт оплаты» и не отменён */
+const canResend = computed(
+  () => !!order.value && !['awaiting_payment', 'cancelled'].includes(order.value.status),
+)
+
+async function resendLinks() {
+  const o = order.value
+  if (!o) return
+  resendMsg.value = ''
+  resendError.value = ''
+  resending.value = true
+  try {
+    order.value = await $fetch<AdminOrder>(`/api/admin/orders/${o.id}/links`, {
+      method: 'POST',
+      body: { email: resendTo.value },
+    })
+    resendMsg.value = `Ссылки отправлены на ${resendTo.value}.`
+  } catch (e) {
+    resendError.value = apiErrorMessage(e, 'Не удалось отправить. Попробуйте ещё раз.')
+  } finally {
+    resending.value = false
+  }
+}
+
+function shortMoment(iso: string) {
+  return momentLabel(new Date(iso))
+}
+/** «28.12.2026» — по таллинскому времени */
+function dayLabel(iso: string) {
+  return new Date(iso).toLocaleDateString('ru-RU', { timeZone: 'Europe/Tallinn' })
+}
+
 const saving = ref(false)
 const saved = ref(false)
 const saveError = ref('')
@@ -340,6 +379,79 @@ function historyText(h: AdminOrder['history'][number]) {
                 <textarea id="o-note" v-model="form.staffNote" maxlength="4000" />
               </div>
             </fieldset>
+          </section>
+
+          <section v-if="order.downloads.length" class="adm-panel" aria-labelledby="p-digital">
+            <div class="adm-panel__head">
+              <h2 id="p-digital" class="adm-panel__title">Цифровая часть</h2>
+              <p class="adm-panel__hint">
+                Ссылки — в письме «Заказ оплачен», действуют 30 дней, до 5 скачиваний
+              </p>
+            </div>
+            <div
+              v-for="d in order.downloads"
+              :key="d.itemId"
+              class="adm-file"
+              style="margin-top: 10px"
+            >
+              <span class="adm-file__ico" aria-hidden="true">{{
+                d.fileLocale?.toUpperCase() ?? '—'
+              }}</span>
+              <div>
+                <p class="adm-file__name">
+                  {{ d.name }}<template v-if="d.label"> ({{ d.label }})</template>
+                </p>
+                <small v-if="d.issued">
+                  {{ d.filename ?? 'файл удалён из товара' }} · ссылка отправлена
+                  {{ shortMoment(d.sentAt!) }} на {{ d.sentTo }}
+                </small>
+                <small v-else
+                  >Ссылки нет —
+                  {{ canResend ? 'вышлите её покупателю' : 'появится после оплаты' }}</small
+                >
+                <p v-if="d.issued" class="adm-dl-meta" style="margin-top: 6px">
+                  <span
+                    >Скачано: <b>{{ d.downloads }} из {{ d.maxDownloads }}</b></span
+                  >
+                  <span
+                    >Действует до: <b>{{ dayLabel(d.expiresAt!) }}</b></span
+                  >
+                  <span v-if="d.lastDownloadAt"
+                    >Последнее скачивание: <b>{{ shortMoment(d.lastDownloadAt) }}</b></span
+                  >
+                </p>
+              </div>
+            </div>
+            <form
+              v-if="canEdit && canResend"
+              class="adm-inline"
+              style="margin-top: 16px"
+              @submit.prevent="resendLinks"
+            >
+              <div class="field">
+                <label for="r-mail">Выслать на адрес</label>
+                <input id="r-mail" v-model="resendTo" type="email" required maxlength="200" />
+              </div>
+              <button class="btn btn--sm" type="submit" :disabled="resending">
+                {{
+                  resending
+                    ? 'Отправляем…'
+                    : order.downloads.some((d) => d.issued)
+                      ? 'Выслать ссылки повторно'
+                      : 'Выслать ссылки'
+                }}
+              </button>
+            </form>
+            <p v-if="resendMsg" class="adm-note" role="status" style="margin-top: 8px">
+              {{ resendMsg }}
+            </p>
+            <p v-if="resendError" class="adm-note adm-danger" role="alert" style="margin-top: 8px">
+              {{ resendError }}
+            </p>
+            <p v-if="canEdit && canResend" class="adm-note" style="margin-top: 8px">
+              Покупатель потерял письмо — личного кабинета нет, поэтому новую ссылку высылаете вы.
+              Старые перестанут работать, срок и счётчик начнутся заново.
+            </p>
           </section>
 
           <section class="adm-panel" aria-labelledby="p-history">

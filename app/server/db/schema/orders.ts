@@ -125,13 +125,51 @@ export const orderHistory = pgTable(
   },
   (t) => [
     index('order_history_order_at').on(t.orderId, t.at),
-    check('order_history_kind', sql`${t.kind} in ('created', 'status', 'notified')`),
+    check('order_history_kind', sql`${t.kind} in ('created', 'status', 'notified', 'download')`),
+  ],
+)
+
+// Ссылки на скачивание цифровых покупок (7.4, 28.11.2026): по одной на строку заказа.
+// В адресе — случайный ключ, здесь — только его отпечаток (sha256). Выслать заново — старые
+// строки удаляются, создаются новые: срок и счётчик с нуля
+export const orderDownloads = pgTable(
+  'order_downloads',
+  {
+    id: serial('id').primaryKey(),
+    orderId: integer('order_id')
+      .notNull()
+      .references(() => orders.id, { onDelete: 'cascade' }),
+    orderItemId: integer('order_item_id')
+      .notNull()
+      .references(() => orderItems.id, { onDelete: 'cascade' }),
+    tokenHash: text('token_hash').notNull().unique(),
+    // На каком языке файл: на языке заказа, а если его нет — какой есть
+    fileLocale: text('file_locale').$type<ContentLocale>().notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    downloads: integer('downloads').notNull().default(0),
+    maxDownloads: integer('max_downloads').notNull(),
+    lastDownloadAt: timestamp('last_download_at', { withTimezone: true }),
+    sentTo: text('sent_to').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('order_downloads_order').on(t.orderId),
+    check('order_downloads_locale', sql`${t.fileLocale} in ('et', 'en', 'ru')`),
+    check(
+      'order_downloads_count',
+      sql`${t.downloads} >= 0 and ${t.downloads} <= ${t.maxDownloads}`,
+    ),
   ],
 )
 
 export const ordersRelations = relations(orders, ({ many }) => ({
   items: many(orderItems),
   history: many(orderHistory),
+  downloads: many(orderDownloads),
+}))
+export const orderDownloadsRelations = relations(orderDownloads, ({ one }) => ({
+  order: one(orders, { fields: [orderDownloads.orderId], references: [orders.id] }),
+  item: one(orderItems, { fields: [orderDownloads.orderItemId], references: [orderItems.id] }),
 }))
 export const orderItemsRelations = relations(orderItems, ({ one }) => ({
   order: one(orders, { fields: [orderItems.orderId], references: [orders.id] }),

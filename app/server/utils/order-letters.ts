@@ -1,6 +1,7 @@
 // Письма покупателю (7.3, решение 28.11.2026). Доступно в серверном коде без импорта.
 // На языке версии сайта, где оформлен заказ (тексты et/en — проверить переводчику).
 // Ответ на письмо уходит на «почту для заявок» из настроек сайта. Что ушло — в историю заказа.
+// Вид — HTML в стиле сайта (mail-layout.ts), с текстовой версией.
 //
 // accepted — заказ принят, без онлайн-оплаты: пришлём, как оплатить;
 // paid — оплачен (SumUp или персонал); ready — готов к выдаче; shipped — отправлен (трек-номер);
@@ -9,8 +10,14 @@ import { eq } from 'drizzle-orm'
 import { orderHistory, orders, type OrderRow } from '../db/schema'
 import type { ContentLocale } from '#shared/locales'
 import { formatPrice } from '#shared/money'
-import type { BuyerLetter } from '#shared/orders'
+import {
+  DOWNLOAD_LINK_DAYS,
+  DOWNLOAD_MAX,
+  type BuyerLetter,
+  type DownloadLink,
+} from '#shared/orders'
 import { defaultNotifications, notificationsSchema } from '#shared/site-settings'
+import type { Letter, LetterBlock } from './mail-layout'
 
 type Item = { name: string; label: string; qty: number; priceCents: number; kind: string }
 type Order = OrderRow & { items: Item[] }
@@ -33,9 +40,9 @@ const L = {
     pickup: `самовывоз в ${ADDRESS.ru}`,
     parcel: (carrier: string, point: string) => `почтомат ${carrier}: ${point}`,
     eu: (where: string) => `почтой: ${where}`,
-    tracking: (no: string) => `Трек-номер: ${no}`,
+    trackingLabel: 'Трек-номер',
     footer: 'Вопросы по заказу — просто ответьте на это письмо.',
-    sign: 'Tavern Peetri Toll, Mere 10, Палдиски',
+    download: 'Скачать',
     accepted: {
       subject: (id: number) => `Заказ № ${id} принят — Tavern Peetri Toll`,
       text: 'Спасибо за заказ в музейной лавке Peetri Toll! Мы проверим наличие и пришлём на этот адрес, как его оплатить.',
@@ -47,6 +54,11 @@ const L = {
       parcel: 'Отправим в почтомат в течение 1–2 рабочих дней и пришлём трек-номер.',
       eu: 'Отправим посылку в течение 1–2 рабочих дней и пришлём трек-номер.',
       digital: 'Ссылки на цифровые покупки пришлём отдельным письмом.',
+    },
+    links: {
+      subject: (id: number) => `Ссылки на скачивание — заказ № ${id}, Tavern Peetri Toll`,
+      text: 'Высылаем новые ссылки на цифровые покупки из вашего заказа. Прежние ссылки больше не работают.',
+      head: `Цифровые покупки — по ссылкам ниже. Каждая действует ${DOWNLOAD_LINK_DAYS} дней, скачать можно до ${DOWNLOAD_MAX} раз:`,
     },
     ready: {
       subject: (id: number) => `Заказ № ${id} готов к выдаче — Tavern Peetri Toll`,
@@ -73,9 +85,9 @@ const L = {
     pickup: 'järeletulek: Peetri Tolli kõrts, Mere 10, Paldiski',
     parcel: (carrier: string, point: string) => `pakiautomaat ${carrier}: ${point}`,
     eu: (where: string) => `postiga: ${where}`,
-    tracking: (no: string) => `Jälgimiskood: ${no}`,
+    trackingLabel: 'Jälgimiskood',
     footer: 'Küsimused tellimuse kohta — vastake lihtsalt sellele kirjale.',
-    sign: 'Tavern Peetri Toll, Mere 10, Paldiski',
+    download: 'Laadi alla',
     accepted: {
       subject: (id: number) => `Tellimus nr ${id} on vastu võetud — Tavern Peetri Toll`,
       text: 'Täname tellimuse eest Peetri Tolli muuseumipoes! Kontrollime saadavust ja saadame sellele aadressile, kuidas tellimuse eest tasuda.',
@@ -87,6 +99,11 @@ const L = {
       parcel: 'Saadame pakiautomaati 1–2 tööpäeva jooksul ja saadame jälgimiskoodi.',
       eu: 'Saadame paki teele 1–2 tööpäeva jooksul ja saadame jälgimiskoodi.',
       digital: 'Digitaalsete ostude lingid saadame eraldi kirjaga.',
+    },
+    links: {
+      subject: (id: number) => `Allalaadimislingid — tellimus nr ${id}, Tavern Peetri Toll`,
+      text: 'Saadame teie tellimuse digitaalsetele ostudele uued lingid. Varasemad lingid enam ei tööta.',
+      head: `Digitaalsed ostud — allolevate linkide kaudu. Iga link kehtib ${DOWNLOAD_LINK_DAYS} päeva, alla laadida saab kuni ${DOWNLOAD_MAX} korda:`,
     },
     ready: {
       subject: (id: number) => `Tellimus nr ${id} on valmis — Tavern Peetri Toll`,
@@ -113,9 +130,9 @@ const L = {
     pickup: `pickup at ${ADDRESS.en}`,
     parcel: (carrier: string, point: string) => `parcel locker ${carrier}: ${point}`,
     eu: (where: string) => `by post: ${where}`,
-    tracking: (no: string) => `Tracking number: ${no}`,
+    trackingLabel: 'Tracking number',
     footer: 'Questions about your order? Just reply to this email.',
-    sign: 'Tavern Peetri Toll, Mere 10, Paldiski',
+    download: 'Download',
     accepted: {
       subject: (id: number) => `Order No. ${id} received — Tavern Peetri Toll`,
       text: 'Thank you for your order at the Peetri Toll museum shop! We will check availability and send you payment details to this address.',
@@ -128,6 +145,11 @@ const L = {
         'We will send it to the parcel locker within 1–2 working days and email you the tracking number.',
       eu: 'We will send the parcel within 1–2 working days and email you the tracking number.',
       digital: 'Links to your digital purchases will follow in a separate email.',
+    },
+    links: {
+      subject: (id: number) => `Download links — order No. ${id}, Tavern Peetri Toll`,
+      text: 'Here are new links to the digital purchases from your order. The previous links no longer work.',
+      head: `Your digital purchases are at the links below. Each link is valid for ${DOWNLOAD_LINK_DAYS} days and allows up to ${DOWNLOAD_MAX} downloads:`,
     },
     ready: {
       subject: (id: number) => `Order No. ${id} is ready for pickup — Tavern Peetri Toll`,
@@ -167,35 +189,54 @@ function receiveLine(o: Order, t: (typeof L)[ContentLocale]): string | null {
   return null
 }
 
-/** Состав и суммы: «Заказ № 2001 от 28.11.2026», строки, доставка, итого, получение */
-function summary(o: Order, t: (typeof L)[ContentLocale]): string[] {
+/** Состав и суммы: «Заказ № 2001 от 28.11.2026», строки, доставка, итого */
+function summary(o: Order, t: (typeof L)[ContentLocale]): LetterBlock {
   const date = o.createdAt.toLocaleDateString(dateFmt[o.locale], { timeZone: 'Europe/Tallinn' })
-  const lines = [
-    t.order(o.id, date),
-    ...o.items.map((i) => {
-      const what = i.label ? `${i.name} (${i.label})` : i.name
-      return `  ${what} — ${i.qty} × ${formatPrice(i.priceCents)} = ${formatPrice(i.qty * i.priceCents)}`
-    }),
-  ]
-  if (o.delivery !== 'none') {
-    lines.push(`${t.delivery}: ${o.deliveryCents ? formatPrice(o.deliveryCents) : t.free}`)
+  return {
+    kind: 'order',
+    head: t.order(o.id, date),
+    items: o.items.map((i) => ({
+      what: i.label ? `${i.name} (${i.label})` : i.name,
+      qty: i.qty,
+      price: formatPrice(i.priceCents),
+      sum: formatPrice(i.qty * i.priceCents),
+    })),
+    rows:
+      o.delivery !== 'none'
+        ? [[t.delivery, o.deliveryCents ? formatPrice(o.deliveryCents) : t.free]]
+        : [],
+    total: [t.total, formatPrice(o.totalCents)],
   }
-  lines.push(`${t.total}: ${formatPrice(o.totalCents)}`)
-  const receive = receiveLine(o, t)
-  if (receive) lines.push(`${t.receive}: ${receive}`)
-  return lines
 }
 
-/** Тема и текст письма. Отдельно от отправки — для проверки и тестов */
-export function buildBuyerLetter(o: Order, kind: BuyerLetter): { subject: string; text: string } {
+/** «Получение: …» — если есть что получать */
+function receiveFacts(o: Order, t: (typeof L)[ContentLocale]): LetterBlock[] {
+  const receive = receiveLine(o, t)
+  return receive ? [{ kind: 'facts', rows: [[t.receive, receive]] }] : []
+}
+
+/** «Ссылки ниже…» и у каждой покупки кнопка «Скачать» */
+function linkBlock(links: DownloadLink[], t: (typeof L)[ContentLocale]): LetterBlock {
+  return {
+    kind: 'links',
+    head: t.links.head,
+    button: t.download,
+    items: links.map((l) => ({ name: l.label ? `${l.name} (${l.label})` : l.name, url: l.url })),
+  }
+}
+
+const text = (s: string): LetterBlock => ({ kind: 'text', text: s })
+
+/** Письмо по блокам: заголовок — тема без «— Tavern Peetri Toll». Отдельно от отправки — для тестов */
+export function buildBuyerLetter(o: Order, kind: BuyerLetter, links: DownloadLink[] = []): Letter {
   const t = L[o.locale] ?? L.ru
   const hasDigital = o.items.some((i) => i.kind === 'digital')
   let subject: string
-  let body: string[]
+  let blocks: LetterBlock[]
   switch (kind) {
     case 'accepted':
       subject = t.accepted.subject(o.id)
-      body = [t.accepted.text, '', ...summary(o, t)]
+      blocks = [text(t.accepted.text), summary(o, t), ...receiveFacts(o, t)]
       break
     case 'paid': {
       subject = t.paid.subject(o.id)
@@ -203,36 +244,51 @@ export function buildBuyerLetter(o: Order, kind: BuyerLetter): { subject: string
         o.delivery === 'pickup' || o.delivery === 'parcel' || o.delivery === 'eu'
           ? t.paid[o.delivery]
           : '',
-        hasDigital ? t.paid.digital : '',
+        hasDigital && !links.length ? t.paid.digital : '',
       ].filter(Boolean)
-      body = [t.paid.text, '', ...summary(o, t), '', ...next]
+      blocks = [text(t.paid.text), summary(o, t), ...receiveFacts(o, t), ...next.map(text)]
+      if (links.length) blocks.push(linkBlock(links, t))
       break
     }
+    case 'links':
+      subject = t.links.subject(o.id)
+      blocks = [text(t.links.text), linkBlock(links, t)]
+      break
     case 'ready':
       subject = t.ready.subject(o.id)
-      body = [t.ready.text]
+      blocks = [text(t.ready.text)]
       break
     case 'shipped': {
       subject = t.shipped.subject(o.id)
       const receive = receiveLine(o, t)
-      body = [
-        o.delivery === 'parcel'
-          ? t.shipped.parcel
-          : o.delivery === 'eu'
-            ? t.shipped.eu
-            : t.shipped.other,
-        receive && o.delivery !== 'pickup' ? `${t.receive}: ${receive}` : '',
-        o.trackingNo ? t.tracking(o.trackingNo) : '',
-      ].filter(Boolean)
+      const facts: [string, string][] = []
+      if (receive && o.delivery !== 'pickup') facts.push([t.receive, receive])
+      if (o.trackingNo) facts.push([t.trackingLabel, o.trackingNo])
+      blocks = [
+        text(
+          o.delivery === 'parcel'
+            ? t.shipped.parcel
+            : o.delivery === 'eu'
+              ? t.shipped.eu
+              : t.shipped.other,
+        ),
+      ]
+      if (facts.length) blocks.push({ kind: 'facts', rows: facts })
       break
     }
     case 'cancelled':
       subject = t.cancelled.subject(o.id)
-      body = [t.cancelled.text]
+      blocks = [text(t.cancelled.text)]
       break
   }
-  const text = [t.hello(o.name), '', ...body, '', t.footer, '', t.sign, siteUrl()].join('\n')
-  return { subject, text }
+  return {
+    locale: o.locale,
+    subject,
+    title: subject.split(' — ')[0]!,
+    greeting: t.hello(o.name),
+    blocks,
+    reply: t.footer,
+  }
 }
 
 const letterNames: Record<BuyerLetter, string> = {
@@ -241,21 +297,31 @@ const letterNames: Record<BuyerLetter, string> = {
   ready: 'готов к выдаче',
   shipped: 'отправлен',
   cancelled: 'отменён',
+  links: 'ссылки на скачивание',
 }
 
-/** Отправить письмо покупателю. Ошибки не бросает — пишет в историю заказа, что ушло или почему нет */
-export async function sendBuyerLetter(orderId: number, kind: BuyerLetter) {
+/**
+ * Отправить письмо покупателю. Ошибки не бросает — пишет в историю заказа, что ушло или почему нет.
+ * links — ссылки на скачивание (в «оплачен» и «ссылки»), to — другой адрес (повторная отправка ссылок).
+ * Возвращает, ушло ли письмо.
+ */
+export async function sendBuyerLetter(
+  orderId: number,
+  kind: BuyerLetter,
+  opts: { links?: DownloadLink[]; to?: string } = {},
+): Promise<boolean> {
   const o = await useDb().query.orders.findFirst({
     where: eq(orders.id, orderId),
     with: { items: { orderBy: (i, { asc }) => [asc(i.sort)] } },
   })
-  if (!o) return
+  if (!o) return false
+  const to = opts.to ?? o.email
   const log = (note: string) =>
     useDb().insert(orderHistory).values({ orderId, kind: 'notified', note })
   const what = `Письмо покупателю «${letterNames[kind]}»`
   if (!mailConfigured()) {
     await log(`${what} не отправлено: почта на сервере не настроена`)
-    return
+    return false
   }
   const { email: replyTo } = await readSetting(
     'notifications',
@@ -263,10 +329,15 @@ export async function sendBuyerLetter(orderId: number, kind: BuyerLetter) {
     defaultNotifications,
   )
   try {
-    await sendMail({ to: o.email, ...buildBuyerLetter(o, kind), replyTo: replyTo || undefined })
-    await log(`${what} на ${o.email}`)
+    await sendLetter(to, buildBuyerLetter(o, kind, opts.links), {
+      replyTo: replyTo || undefined,
+    })
+    const n = opts.links?.length
+    await log(`${what} на ${to}${n ? ` (ссылок: ${n})` : ''}`)
+    return true
   } catch (e) {
     console.error(`Заказ № ${orderId}: письмо покупателю не ушло`, e)
-    await log(`${what} на ${o.email} не ушло: ${(e as Error).message}`)
+    await log(`${what} на ${to} не ушло: ${(e as Error).message}`)
+    return false
   }
 }

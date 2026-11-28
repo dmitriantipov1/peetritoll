@@ -16,67 +16,58 @@ import {
   SUBSCRIBE_RESEND_MINUTES,
   type SubscribeConfirmResult,
 } from '#shared/subscriptions'
+import type { Letter } from './mail-layout'
 
 /** Автотег подписчика. Уедет в Mautic как есть (8.2) — менять осторожно */
 export const SUBSCRIBE_TAG = 'подписка с сайта'
 
 const hashToken = (token: string) => createHash('sha256').update(token).digest('hex')
 
-const letters: Record<ContentLocale, { subject: string; text: (link: string) => string }> = {
+/** Письмо «Подтвердите подписку» — HTML в стиле сайта с кнопкой (mail-layout.ts) */
+const words: Record<
+  ContentLocale,
+  { subject: string; hello: string; text: string; ask: string; button: string; note: string }
+> = {
   ru: {
     subject: 'Подтвердите подписку — Tavern Peetri Toll',
-    text: (link) =>
-      [
-        'Здравствуйте!',
-        '',
-        'Кто-то, вероятно вы, подписал этот адрес на новости и приглашения таверны-музея',
-        'Peetri Toll в Палдиски — письмо раз в месяц.',
-        '',
-        'Чтобы подписка заработала, откройте ссылку и нажмите «Подтвердить подписку»:',
-        link,
-        '',
-        `Ссылка действует ${SUBSCRIBE_LINK_HOURS} часов. Если вы не подписывались, просто`,
-        'не обращайте внимания на это письмо — без подтверждения мы ничего не пришлём.',
-        '',
-        'Tavern Peetri Toll, Mere 10, Палдиски',
-      ].join('\n'),
+    hello: 'Здравствуйте!',
+    text: 'Кто-то, вероятно вы, подписал этот адрес на новости и приглашения таверны-музея Peetri Toll в Палдиски — письмо раз в месяц.',
+    ask: 'Чтобы подписка заработала, откройте ссылку и нажмите «Подтвердить подписку»:',
+    button: 'Подтвердить подписку',
+    note: `Ссылка действует ${SUBSCRIBE_LINK_HOURS} часов. Если вы не подписывались, просто не обращайте внимания на это письмо — без подтверждения мы ничего не пришлём.`,
   },
   et: {
     subject: 'Kinnitage uudiskirja tellimine — Tavern Peetri Toll',
-    text: (link) =>
-      [
-        'Tere!',
-        '',
-        'Keegi, tõenäoliselt teie, tellis sellele aadressile Paldiski kõrtsi-muuseumi',
-        'Peetri Toll uudised ja kutsed — üks kiri kuus.',
-        '',
-        'Tellimuse kinnitamiseks avage link ja vajutage „Kinnitan tellimuse“:',
-        link,
-        '',
-        `Link kehtib ${SUBSCRIBE_LINK_HOURS} tundi. Kui te ei tellinud, jätke see kiri lihtsalt`,
-        'tähelepanuta — ilma kinnituseta me teile midagi ei saada.',
-        '',
-        'Tavern Peetri Toll, Mere 10, Paldiski',
-      ].join('\n'),
+    hello: 'Tere!',
+    text: 'Keegi, tõenäoliselt teie, tellis sellele aadressile Paldiski kõrtsi-muuseumi Peetri Toll uudised ja kutsed — üks kiri kuus.',
+    ask: 'Tellimuse kinnitamiseks avage link ja vajutage „Kinnitan tellimuse“:',
+    button: 'Kinnitan tellimuse',
+    note: `Link kehtib ${SUBSCRIBE_LINK_HOURS} tundi. Kui te ei tellinud, jätke see kiri lihtsalt tähelepanuta — ilma kinnituseta me teile midagi ei saada.`,
   },
   en: {
     subject: 'Confirm your subscription — Tavern Peetri Toll',
-    text: (link) =>
-      [
-        'Hello!',
-        '',
-        'Someone, probably you, subscribed this address to news and invitations from',
-        'the Peetri Toll tavern and museum in Paldiski — one email a month.',
-        '',
-        'To start the subscription, open the link and press “Confirm subscription”:',
-        link,
-        '',
-        `The link is valid for ${SUBSCRIBE_LINK_HOURS} hours. If you did not subscribe, just`,
-        'ignore this email — without confirmation we will not send you anything.',
-        '',
-        'Tavern Peetri Toll, Mere 10, Paldiski',
-      ].join('\n'),
+    hello: 'Hello!',
+    text: 'Someone, probably you, subscribed this address to news and invitations from the Peetri Toll tavern and museum in Paldiski — one email a month.',
+    ask: 'To start the subscription, open the link and press “Confirm subscription”:',
+    button: 'Confirm subscription',
+    note: `The link is valid for ${SUBSCRIBE_LINK_HOURS} hours. If you did not subscribe, just ignore this email — without confirmation we will not send you anything.`,
   },
+}
+
+export function subscribeLetter(locale: ContentLocale, link: string): Letter {
+  const w = words[locale]
+  return {
+    locale,
+    subject: w.subject,
+    title: w.subject.split(' — ')[0]!,
+    greeting: w.hello,
+    blocks: [
+      { kind: 'text', text: w.text },
+      { kind: 'text', text: w.ask },
+      { kind: 'button', label: w.button, url: link },
+      { kind: 'note', text: w.note },
+    ],
+  }
 }
 
 /**
@@ -125,11 +116,7 @@ export async function requestSubscription(email: string, locale: ContentLocale) 
 
   const link = `${siteUrl()}/${locale}/subscribe?token=${token}`
   try {
-    await sendMail({
-      to: email,
-      subject: letters[locale].subject,
-      text: letters[locale].text(link),
-    })
+    await sendLetter(email, subscribeLetter(locale, link))
   } catch (e) {
     console.error(`Подписка № ${row!.id}: письмо не ушло`, e)
     // Письма нет — и записи не нужно: иначе следующая попытка упрётся в «недавно отправляли»

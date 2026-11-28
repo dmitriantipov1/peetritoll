@@ -99,7 +99,9 @@ export async function syncPayment(orderId: number) {
   })
   if (becamePaid) {
     await notifyNewOrder(o.id)
-    await sendBuyerLetter(o.id, 'paid')
+    // Ссылки на цифровое — прямо в письме «оплачен» (7.4)
+    const links = await issueDownloads(o.id, o.email)
+    await sendBuyerLetter(o.id, 'paid', { links })
   }
   return 'PAID' as const
 }

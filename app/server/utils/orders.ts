@@ -404,6 +404,35 @@ export async function loadOrder(id: number): Promise<AdminOrder> {
       at: h.at.toISOString(),
     })),
     lead: await leadForRequest(o.leadId),
+    downloads: await adminOrderDownloads(o.id, o.items),
+  }
+}
+
+/**
+ * «Выслать ссылки повторно» (7.4): прежние ссылки стираются, новые — на указанный адрес,
+ * срок и счётчик с нуля. Заказ должен быть оплачен (не «ждёт оплаты» и не отменён).
+ */
+export async function resendDownloads(id: number, email: string) {
+  const o = await useDb().query.orders.findFirst({
+    where: eq(orders.id, id),
+    columns: { id: true, status: true },
+  })
+  if (!o) throw createError({ statusCode: 404, message: 'Заказ не найден' })
+  if (o.status === 'awaiting_payment' || o.status === 'cancelled') {
+    throw createError({ statusCode: 409, message: 'Ссылки — только у оплаченного заказа' })
+  }
+  if (!mailConfigured()) {
+    throw createError({ statusCode: 503, message: 'Почта на сервере не настроена' })
+  }
+  const links = await issueDownloads(id, email)
+  if (!links.length) {
+    throw createError({
+      statusCode: 409,
+      message: 'Нет файлов для скачивания — загрузите их в «Товарах»',
+    })
+  }
+  if (!(await sendBuyerLetter(id, 'links', { links, to: email }))) {
+    throw createError({ statusCode: 502, message: 'Письмо не ушло — подробности в истории заказа' })
   }
 }
 
@@ -449,16 +478,21 @@ export async function saveOrder(id: number, input: OrderSaveInput, userId: numbe
       // Отменили или отметили оплату вручную — открытый платёж SumUp закрыть: по нему уже не платят
       checkoutToClose: changed && o.status === 'awaiting_payment' ? o.sumupCheckoutId : null,
       changed,
+      email: o.email,
     }
   })
   if (result.checkoutToClose && sumupConfigured()) await closeSumupCheckout(result.checkoutToClose)
   // Письмо покупателю — после сохранения: сбой отправки статус не откатывает
+  // Отменён — ссылки на цифровое перестают работать
+  if (result.changed && input.status === 'cancelled') await revokeDownloads(id)
   if (
     result.changed &&
     input.notifyBuyer !== false &&
     BUYER_LETTER_STATUSES.includes(input.status)
   ) {
-    await sendBuyerLetter(id, input.status as BuyerLetter)
+    // «Оплачен» — вместе со ссылками на цифровое (7.4); без письма ссылок нет — «Выслать ссылки»
+    const links = input.status === 'paid' ? await issueDownloads(id, result.email) : []
+    await sendBuyerLetter(id, input.status as BuyerLetter, { links })
   }
 }
 

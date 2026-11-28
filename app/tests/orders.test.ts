@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   paymentReference,
+  pickFileLocale,
   deliveryChoices,
   orderInputSchema,
   orderTotals,
@@ -71,5 +72,12 @@ describe('заказы', () => {
 
   it('номер платежа SumUp: заказ, попытка и хвост', () => {
     expect(paymentReference(2001, 2, 'k3f9a1')).toBe('PT-2001-2-k3f9a1')
+  })
+
+  it('файл для скачивания: на языке заказа, иначе какой есть', () => {
+    expect(pickFileLocale(['ru', 'et'], 'ru')).toBe('ru')
+    expect(pickFileLocale(['ru', 'en'], 'et')).toBe('ru')
+    expect(pickFileLocale(['en'], 'ru')).toBe('en')
+    expect(pickFileLocale([], 'ru')).toBe(null)
   })
 })

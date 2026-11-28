@@ -20,7 +20,7 @@ export function filesDir() {
 }
 
 /** Путь внутри закрытой папки → полный, без выхода за её пределы */
-function fullPath(path: string): string {
+export function productFilePath(path: string): string {
   const root = filesDir()
   const full = resolve(root, path)
   if (!full.startsWith(root + sep)) throw new Error(`Путь вне папки файлов: ${path}`)
@@ -30,7 +30,9 @@ function fullPath(path: string): string {
 /** Стереть файлы с диска; чего уже нет — не ошибка */
 export async function removeProductFiles(paths: string[]) {
   for (const path of paths) {
-    await rm(fullPath(path), { force: true }).catch((e) => console.error('Файл не удалён', path, e))
+    await rm(productFilePath(path), { force: true }).catch((e) =>
+      console.error('Файл не удалён', path, e),
+    )
   }
 }
 
@@ -83,7 +85,7 @@ export async function saveVariantFile(
 
   // Новое имя на диске — без пользовательского ввода: варианты/язык-случайное.расширение
   const path = join(String(variantId), `${locale}-${randomUUID()}.${ext}`)
-  const target = fullPath(path)
+  const target = productFilePath(path)
   const temp = `${target}.part`
   await mkdir(dirname(target), { recursive: true })
 
@@ -148,7 +150,7 @@ export async function sendProductFile(event: H3Event, productId: number, fileId:
   if (!row || row.productId !== productId) {
     throw createError({ statusCode: 404, message: 'Файл не найден' })
   }
-  const full = fullPath(row.file.path)
+  const full = productFilePath(row.file.path)
   const info = await stat(full).catch(() => null)
   if (!info) throw createError({ statusCode: 404, message: 'Файла нет на диске' })
   setResponseHeaders(event, {

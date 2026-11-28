@@ -7,6 +7,8 @@ export interface MailAttachment {
   filename: string
   content: Buffer
   contentType?: string
+  /** Картинка внутри письма: в HTML — src="cid:<cid>" */
+  cid?: string
 }
 
 export interface Mail {

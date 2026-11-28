@@ -199,13 +199,66 @@ export const orderStatusNames: Record<OrderStatus, string> = {
   cancelled: 'Отменён',
 }
 
-export type OrderHistoryKind = 'created' | 'status' | 'notified'
+export type OrderHistoryKind = 'created' | 'status' | 'notified' | 'download'
+
+// ---------- Цифровые покупки (7.4) ----------
+
+/** Сколько дней действует ссылка на скачивание и сколько раз по ней можно скачать */
+export const DOWNLOAD_LINK_DAYS = 30
+export const DOWNLOAD_MAX = 5
+
+/** Файл на каком языке отдать: на языке заказа, иначе — первый, какой есть (et, ru, en) */
+export function pickFileLocale(
+  available: readonly ContentLocale[],
+  orderLocale: ContentLocale,
+): ContentLocale | null {
+  if (available.includes(orderLocale)) return orderLocale
+  return (['et', 'ru', 'en'] as const).find((l) => available.includes(l)) ?? null
+}
+
+/** Ссылка на скачивание для письма: что купили и куда идти */
+export interface DownloadLink {
+  name: string
+  label: string
+  url: string
+}
+
+/** Страница скачивания: ok — можно скачать; expired — срок вышел; used — скачиваний не осталось */
+export type SiteDownload =
+  | { state: 'missing' }
+  | {
+      state: 'ok' | 'expired' | 'used'
+      orderId: number
+      name: string
+      label: string
+      filename: string
+      size: number
+      expiresAt: string
+      left: number
+    }
+
+/** Строка «Цифровая часть» в карточке заказа */
+export interface AdminOrderDownload {
+  itemId: number
+  name: string
+  label: string
+  /** Есть ли выданная ссылка (нет — не выслана или отменена) */
+  issued: boolean
+  filename: string | null
+  fileLocale: ContentLocale | null
+  downloads: number
+  maxDownloads: number
+  expiresAt: string | null
+  lastDownloadAt: string | null
+  sentTo: string | null
+  sentAt: string | null
+}
 
 // ---------- Письма покупателю ----------
 
-/** accepted — принят (без онлайн-оплаты); paid — оплачен; ready — готов к выдаче; shipped — отправлен;
- *  cancelled — отменён персоналом. Тексты — server/utils/order-letters.ts */
-export type BuyerLetter = 'accepted' | 'paid' | 'ready' | 'shipped' | 'cancelled'
+/** accepted — принят (без онлайн-оплаты); paid — оплачен (со ссылками на цифровое); ready — готов
+ *  к выдаче; shipped — отправлен; cancelled — отменён персоналом; links — ссылки повторно (админка). Тексты — server/utils/order-letters.ts */
+export type BuyerLetter = 'accepted' | 'paid' | 'ready' | 'shipped' | 'cancelled' | 'links'
 
 /** При смене статуса персоналом на эти — письмо покупателю (галочка в карточке заказа) */
 export const BUYER_LETTER_STATUSES: readonly OrderStatus[] = [
@@ -310,6 +363,7 @@ export interface AdminOrder extends AdminOrderRow {
   orderItems: AdminOrderItem[]
   history: AdminOrderHistoryItem[]
   lead: { id: number; name: string; events: number; since: string; tags: string[] } | null
+  downloads: AdminOrderDownload[]
 }
 
 export const orderSaveSchema = z.object({
@@ -332,6 +386,11 @@ export const orderSaveSchema = z.object({
   note: z.string().trim().max(300).default(''),
   // Сообщить покупателю о смене статуса (если для нового статуса есть письмо)
   notifyBuyer: z.boolean().default(true),
+})
+
+/** «Выслать ссылки повторно» — на тот же или другой адрес */
+export const resendLinksSchema = z.object({
+  email: z.string().trim().toLowerCase().max(200).pipe(z.email('Проверьте e-mail')),
 })
 export type OrderSave = z.input<typeof orderSaveSchema>
 
