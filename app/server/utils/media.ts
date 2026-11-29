@@ -95,3 +95,14 @@ export async function saveImage(
     throw e
   }
 }
+
+/**
+ * Скачать картинку по ссылке и сохранить как загруженную — начальное меню (seed:menu) берёт фото
+ * блюд со старого сайта. Без проверки размера: там фото 315×210, админка предупредит, что маленькое.
+ */
+export async function downloadImage(url: string) {
+  if (!/^https?:\/\//.test(url)) throw new Error('не http-ссылка')
+  const response = await fetch(url, { signal: AbortSignal.timeout(20_000) })
+  if (!response.ok) throw new Error(`ответ ${response.status}`)
+  return await saveImage(Buffer.from(await response.arrayBuffer()), url, null, { minSide: 0 })
+}

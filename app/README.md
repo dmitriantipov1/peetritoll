@@ -316,8 +316,11 @@ Hosted Checkout (5.3 в требованиях): покупатель плати
   от 600 px по длинной стороне; уменьшается в WebP: 320, 800 и исходная ширина до 1600
 - раздача: `/uploads/2026/11/<id>/800.webp`, кэш на год (новая картинка — новая папка)
 - в формах — компонент `AdminImageUpload` (`v-model:image`, `v-model:legacy`)
-- перенос старых фото блюд по ссылкам со старого сайта (повторный запуск — только новое):
-  `docker compose exec app npx nuxi task run media:import-dish-photos`
+- фото блюд начального меню (`seed:menu`) скачиваются со старого сайта сразу при заполнении
+- уборка: картинки, ни к чему не привязанные дольше суток, удаляются сами каждую ночь в 04:00 —
+  задача `media:cleanup` (`server/utils/media-cleanup.ts`); на диске — и папки без записи в базе.
+  Вручную, только посмотреть: `docker compose exec app npx nuxi task run media:cleanup --payload '{"dryRun":true}'`.
+  Новое место, где хранится ссылка на картинку, — добавить в `usedMediaIds`, иначе уборка его не увидит
 - обложки книг издательства из SumUp-магазина — первым фото книги (книги с фото пропускает):
   `docker compose exec app npx nuxi task run media:import-book-covers`
 

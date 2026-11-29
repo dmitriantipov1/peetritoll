@@ -34,8 +34,6 @@ export interface AdminDish {
   sort: number
   /** Загруженное фото */
   photo: MediaImage | null
-  /** Старое: ссылка на фото со старого сайта, пока его не перенесли в загруженные */
-  legacyPhoto: string | null
   isVisible: boolean
   translations: Localized<{ name: string; description: string | null }>
   portions: AdminPortion[]
@@ -78,8 +76,6 @@ export const dishInputSchema = z
   .object({
     categoryId: z.number().int().positive(),
     photoId: z.uuid().nullable(),
-    // Старую ссылку можно только оставить или убрать; новое фото — загрузкой (photoId)
-    legacyPhoto: z.url({ protocol: /^https?$/ }).nullable(),
     isVisible: z.boolean(),
     // Перевод на язык — название и описание; язык без названия не сохраняем
     translations: z.partialRecord(z.enum(contentLocales), translation),

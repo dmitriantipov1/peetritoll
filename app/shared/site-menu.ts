@@ -19,8 +19,8 @@ export interface SiteDish {
   id: number
   name: string
   description: string | null
-  /** Загруженное фото; старая ссылка со старого сайта — тоже сюда, без srcset */
-  photo: { url: string; srcset: string | null } | null
+  /** Загруженное фото */
+  photo: { url: string; srcset: string } | null
   portions: SitePortion[]
   /** Коды отметок для гостей (veg, gf…) и служебных (new…) */
   diet: string[]

@@ -50,7 +50,6 @@ function toAdminDish(row: Omit<DishRow, 'updatedByUser'>): AdminDish {
     categoryId: row.categoryId,
     sort: row.sort,
     photo: row.photoMedia ? toMediaImage(row.photoMedia) : null,
-    legacyPhoto: row.photo,
     isVisible: row.isVisible,
     translations: byLocale(row.translations, (t) => ({ name: t.name, description: t.description })),
     portions: row.portions.map((p) => ({
@@ -162,8 +161,6 @@ export async function saveDish(dishId: number | null, input: DishInput, userId: 
     const fields = {
       categoryId: input.categoryId,
       photoId: input.photoId,
-      // Загрузили новое фото — старая ссылка больше не нужна
-      photo: input.photoId ? null : input.legacyPhoto,
       isVisible: input.isVisible,
       updatedBy: userId,
     }

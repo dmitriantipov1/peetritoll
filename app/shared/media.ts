@@ -38,3 +38,12 @@ export function toMediaImage(row: {
     height: row.height,
   }
 }
+
+/** Папка загруженной картинки: «2026/11/<uuid>» — только такие уборка трогает на диске */
+export const MEDIA_FOLDER =
+  /^\d{4}\/\d{2}\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+
+/** Папки картинок, вставленных в текст из редактора: <img src="/uploads/2026/11/<uuid>/800.webp"> */
+export function mediaFoldersInHtml(html: string): string[] {
+  return [...html.matchAll(/\/uploads\/(\d{4}\/\d{2}\/[0-9a-f-]{36})\//g)].map((m) => m[1]!)
+}

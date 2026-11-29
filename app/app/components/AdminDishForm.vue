@@ -28,7 +28,6 @@ function initialState() {
   return {
     categoryId: d?.categoryId ?? props.categoryId ?? props.menu.categories[0]?.id ?? 0,
     photo: d?.photo ?? null,
-    legacyPhoto: d?.legacyPhoto ?? null,
     isVisible: d?.isVisible ?? true,
     translations: Object.fromEntries(
       contentLocales.map((l) => [
@@ -91,7 +90,6 @@ function toInput(): DishInput | null {
   return {
     categoryId: form.categoryId,
     photoId: form.photo?.id ?? null,
-    legacyPhoto: form.legacyPhoto,
     isVisible: form.isVisible,
     // Язык без названия не сохраняем — на сайте для него покажем эстонский
     translations: Object.fromEntries(
@@ -306,7 +304,6 @@ const updatedText = computed(() => {
             </div>
             <AdminImageUpload
               v-model:image="form.photo"
-              v-model:legacy="form.legacyPhoto"
               :disabled="!canEdit"
               alt="Фото блюда"
             />

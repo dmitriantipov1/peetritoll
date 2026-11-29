@@ -66,9 +66,7 @@ export async function loadSiteMenu(locale: ContentLocale): Promise<SiteMenu | nu
             description: t?.description || null,
             photo: d.photoMedia
               ? (({ url, srcset }) => ({ url, srcset }))(toMediaImage(d.photoMedia))
-              : d.photo
-                ? { url: d.photo, srcset: null }
-                : null,
+              : null,
             portions: d.portions.map((p) => ({
               label:
                 d.portions.length > 1

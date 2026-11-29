@@ -24,10 +24,8 @@ const text = computed(() => {
   return pickTranslation(rows, 'ru')
 })
 
-// Превью: маленькая версия загруженного фото, иначе старая ссылка
-const thumb = computed(() =>
-  props.dish.photo ? props.dish.photo.srcset.split(' ')[0] : props.dish.legacyPhoto,
-)
+// Превью: маленькая версия загруженного фото
+const thumb = computed(() => props.dish.photo?.srcset.split(' ')[0] ?? null)
 
 const price = computed(() => {
   const { portions } = props.dish

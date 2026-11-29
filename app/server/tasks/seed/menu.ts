@@ -1,6 +1,8 @@
 // Начальное наполнение основного меню из server/db/seed/menu.json
 // (данные прототипа — см. поле _note в файле). Только в пустую базу: если категории уже есть,
 // ничего не делает, чтобы не задвоить меню и не затереть правки из админки.
+// Фото блюд (ссылки на старый сайт) скачиваются сразу и хранятся у нас; не скачалось — блюдо
+// без фото, в отчёте видно какое. Фото добавят в админке.
 //
 // Запуск при работающем приложении:
 //   docker compose exec app npx nuxi task run seed:menu
@@ -50,8 +52,24 @@ export default defineTask({
   },
   async run() {
     const menu = data as SeedMenu
+    const db = useDb()
+    if ((await db.select({ id: menuCategories.id }).from(menuCategories).limit(1)).length)
+      return { result: 'Меню уже заполнено — ничего не делаю' }
 
-    return await useDb().transaction(async (tx) => {
+    // Скачать до записи меню: долгие запросы не держат транзакцию. Если меню потом не запишется,
+    // скачанные фото ни к чему не привязаны — их уберёт ночная уборка (media:cleanup)
+    const photoIds = new Map<string, string>()
+    const failed: string[] = []
+    for (const dish of menu.categories.flatMap((c) => c.dishes)) {
+      if (!dish.photo || photoIds.has(dish.photo)) continue
+      try {
+        photoIds.set(dish.photo, (await downloadImage(dish.photo)).id)
+      } catch (e) {
+        failed.push(`${dish.ru.name}: ${(e as { message?: string }).message ?? e} (${dish.photo})`)
+      }
+    }
+
+    return await db.transaction(async (tx) => {
       const existing = await tx.select({ id: menuCategories.id }).from(menuCategories).limit(1)
       if (existing.length) return { result: 'Меню уже заполнено — ничего не делаю' }
 
@@ -105,7 +123,11 @@ export default defineTask({
         for (const [sort, dish] of category.dishes.entries()) {
           const [row] = await tx
             .insert(dishes)
-            .values({ categoryId: cat!.id, sort, photo: dish.photo })
+            .values({
+              categoryId: cat!.id,
+              sort,
+              photoId: (dish.photo && photoIds.get(dish.photo)) || null,
+            })
             .returning()
           await tx.insert(dishTranslations).values({ dishId: row!.id, locale: 'ru', ...dish.ru })
 
@@ -136,9 +158,12 @@ export default defineTask({
         }
       }
 
-      return {
-        result: `Меню заполнено: ${menu.categories.length} категорий, ${dishCount} блюд, ${menu.dietTags.length} отметок для гостей, ${menu.labels.length} отметок`,
-      }
+      const lines = [
+        `Меню заполнено: ${menu.categories.length} категорий, ${dishCount} блюд, ${menu.dietTags.length} отметок для гостей, ${menu.labels.length} отметок`,
+        `Фото скачано: ${photoIds.size}`,
+        ...failed.map((f) => `фото не скачалось — ${f}`),
+      ]
+      return { result: lines.join('\n') }
     })
   },
 })

@@ -75,9 +75,6 @@ export const dishes = pgTable(
     sort: integer('sort').notNull().default(0),
     // Фото блюда — загруженная картинка (media)
     photoId: uuid('photo_id').references(() => media.id, { onDelete: 'set null' }),
-    // Старое: ссылка на фото со старого сайта, как в прототипе. Задача media:import-dish-photos
-    // переносит их в media; когда перенесены везде — колонку убрать (6.2)
-    photo: text('photo'),
     isVisible: boolean('is_visible').notNull().default(true),
     // Кто менял последним — «изменено 12.04.2026, Ольга Петрова» в карточке блюда
     updatedBy: integer('updated_by').references(() => users.id, { onDelete: 'set null' }),

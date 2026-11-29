@@ -93,8 +93,12 @@ export default defineNuxtConfig({
   // Серверные задачи: создание владельца (server/tasks/users/create-owner.ts)
   nitro: {
     experimental: { tasks: true },
-    // Раз в 10 минут — отменить заказы, не оплаченные за час (server/tasks/orders/expire.ts)
-    scheduledTasks: { '*/10 * * * *': ['orders:expire'] },
+    // Раз в 10 минут — отменить заказы, не оплаченные за час (server/tasks/orders/expire.ts);
+    // каждую ночь в 04:00 — убрать картинки без привязки (server/tasks/media/cleanup.ts)
+    scheduledTasks: {
+      '*/10 * * * *': ['orders:expire'],
+      '0 4 * * *': ['media:cleanup'],
+    },
   },
 
   // Плавный переход между страницами (14.11.2026, как в прототипе): Nuxt оборачивает смену
