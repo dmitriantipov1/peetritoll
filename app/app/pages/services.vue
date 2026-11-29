@@ -17,7 +17,7 @@ function guideLanguages(g: { languages: readonly GuideLanguage[] }) {
   return list.charAt(0).toUpperCase() + list.slice(1)
 }
 
-useHead({ title: () => `${t('services.title')} — Tavern Peetri Toll` })
+useSeo(() => ({ title: t('services.title'), description: t('seo.services') }))
 
 const { data: s, error } = await useFetch<{
   pakri: boolean

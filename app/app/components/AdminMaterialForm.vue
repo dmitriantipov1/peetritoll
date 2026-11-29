@@ -67,6 +67,8 @@ function initialState() {
             priceNote: t?.priceNote ?? '',
             tags: t?.tags ?? '',
             quote: t?.quote ?? '',
+            seoTitle: t?.seoTitle ?? '',
+            seoDescription: t?.seoDescription ?? '',
           },
         ]
       }),
@@ -379,6 +381,15 @@ const publishHint = computed(() => {
                   :label="`Текст страницы (${localeNames[lang].what})`"
                 />
               </div>
+              <AdminSeoFields
+                v-model:title="t.seoTitle"
+                v-model:description="t.seoDescription"
+                :name="t.title"
+                :sources="form.type === 'page' ? [t.body] : [t.lead, t.body]"
+                :issue-path="`translations.${lang}`"
+                :issues="issues"
+                :lang="lang"
+              />
             </div>
           </section>
 

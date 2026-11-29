@@ -95,6 +95,8 @@ function initialState() {
             lead: t?.lead ?? '',
             description: t?.description ?? '',
             facts: (t?.facts ?? []).map((f) => ({ ...f })),
+            seoTitle: t?.seoTitle ?? '',
+            seoDescription: t?.seoDescription ?? '',
           },
         ]
       }),
@@ -311,6 +313,8 @@ function toInput(): ProductInputBody | null {
             lead: tr.lead,
             description: tr.description,
             facts: tr.facts.filter((f) => f.label.trim() || f.value.trim()),
+            seoTitle: tr.seoTitle,
+            seoDescription: tr.seoDescription,
           },
         ]
       }),
@@ -510,6 +514,16 @@ const meta = computed(() => {
                   </button>
                 </p>
               </div>
+              <AdminSeoFields
+                v-model:title="t.seoTitle"
+                v-model:description="t.seoDescription"
+                :name="t.name"
+                :sources="[t.description, t.lead]"
+                product
+                :issue-path="`translations.${lang}`"
+                :issues="issues"
+                :lang="lang"
+              />
             </div>
           </section>
 

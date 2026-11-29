@@ -25,7 +25,11 @@ setI18nParams(
 )
 setLangFallback(Object.keys(item.value.slugs), (l) => localePath('/shop', l))
 
-useHead({ title: () => `${item.value?.name ?? ''} — Tavern Peetri Toll` })
+useSeo(() => ({
+  title: item.value?.name,
+  seo: item.value?.seo,
+  image: item.value?.photos[0],
+}))
 
 const photo = ref(0)
 const variantId = ref(

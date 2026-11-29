@@ -103,6 +103,9 @@ export const productTranslations = pgTable(
     description: text('description'),
     // Характеристики на странице товара: «Размер — 30 × 22 см»
     facts: jsonb('facts').$type<ProductFact[]>().notNull().default([]),
+    // Для поисковиков (8.8): пусто — сайт возьмёт название и описание
+    seoTitle: text('seo_title'),
+    seoDescription: text('seo_description'),
   },
   (t) => [
     primaryKey({ columns: [t.productId, t.locale] }),

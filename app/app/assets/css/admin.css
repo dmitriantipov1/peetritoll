@@ -431,6 +431,12 @@ body.adm-body { min-width: 1200px; font-size: 16px; }
 /* Приложение: заголовок группы галочек — в прототипе был задан прямо в разметке (admin/dish.html) */
 .adm-legend-title { margin-bottom: 6px; font-family: var(--f-head); font-weight: 700; font-size: 14px; color: var(--c-grey); }
 
+/* «Для поисковиков» в формах материалов и товаров (8.8): свёрнуто, пока поля пустые */
+.adm-seo { border-top: 1px solid var(--adm-line); padding-top: 16px; }
+.adm-seo > summary { cursor: pointer; margin-bottom: 0; }
+.adm-seo[open] > summary { margin-bottom: 16px; }
+.adm-seo .field + .field { margin-top: 16px; }
+
 /* Справка справа: строки «название — значение» */
 .adm-facts { border-top: 1px solid var(--adm-line); }
 .adm-facts div { padding: 10px 0; border-bottom: 1px solid var(--adm-line); font-size: 15px; }

@@ -25,7 +25,12 @@ setI18nParams(Object.fromEntries(Object.entries(ev.value.slugs).map(([l, s]) => 
 // В версии сайта, где мероприятия нет, переключатель ведёт на список мероприятий
 setLangFallback(Object.keys(ev.value.slugs), (l) => localePath('/events', l))
 
-useHead({ title: () => `${ev.value?.title ?? ''} — Tavern Peetri Toll` })
+useSeo(() => ({
+  title: ev.value?.title,
+  seo: ev.value?.seo,
+  image: ev.value?.poster,
+  type: 'article',
+}))
 
 // Адрес — из «Контактов и часов» (тот же запрос, что у подвала)
 const { data: contacts } = await useSiteContacts()

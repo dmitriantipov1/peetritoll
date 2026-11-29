@@ -183,6 +183,13 @@
       "when": 1795864315300,
       "tag": "0025_order_downloads",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1795960805698,
+      "tag": "0026_seo",
+      "breakpoints": true
     }
   ]
 }

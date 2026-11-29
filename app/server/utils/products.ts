@@ -59,6 +59,8 @@ export async function loadAdminProduct(id: number): Promise<AdminProduct> {
       lead: t.lead ?? '',
       description: t.description ?? '',
       facts: t.facts,
+      seoTitle: t.seoTitle ?? '',
+      seoDescription: t.seoDescription ?? '',
     }
   }
 
@@ -180,7 +182,13 @@ export async function saveProduct(id: number | null, input: ProductInput, userId
         .filter((l) => input.translations[l])
         .map((locale) => {
           const t = input.translations[locale]!
-          return { productId: pid!, locale, ...t }
+          return {
+            productId: pid!,
+            locale,
+            ...t,
+            seoTitle: t.seoTitle || null,
+            seoDescription: t.seoDescription || null,
+          }
         }),
     )
 

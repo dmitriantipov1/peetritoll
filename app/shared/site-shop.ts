@@ -4,6 +4,7 @@
 import type { Localized } from './menu'
 import type { MediaImage } from './media'
 import type { DeliveryMode, ProductFact, VariantKind } from './shop'
+import type { SiteSeo } from './seo'
 
 export interface SiteShopVariant {
   id: number
@@ -40,6 +41,8 @@ export interface SiteShop {
 export interface SiteProduct extends SiteShopCard {
   categoryName: string
   description: string | null
+  /** Для поисковиков (8.8): описание готовое, заголовок — null, если собрать из названия */
+  seo: SiteSeo
   facts: ProductFact[]
   photos: MediaImage[]
   variants: SiteShopVariant[]

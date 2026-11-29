@@ -86,6 +86,9 @@ export const materialTranslations = pgTable(
     tags: text('tags').array().notNull().default(sql`'{}'::text[]`),
     // Новость: цитата справа под фото (16.11.2026), без кавычек — их ставит сайт
     quote: text('quote'),
+    // Для поисковиков (8.8): пусто — сайт возьмёт заголовок и «Коротко» / начало текста
+    seoTitle: text('seo_title'),
+    seoDescription: text('seo_description'),
   },
   (t) => [
     primaryKey({ columns: [t.materialId, t.locale] }),

@@ -8,7 +8,7 @@ import type { SiteEvents } from '#shared/site-events'
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 
-useHead({ title: () => `${t('museum.title')} — Tavern Peetri Toll` })
+useSeo(() => ({ title: t('museum.title'), description: t('seo.museum') }))
 
 // Раздел «Музей» выключен в настройках сайта — страницы нет
 const { error: sectionOff } = await useFetch('/api/site/museum', { query: { locale } })

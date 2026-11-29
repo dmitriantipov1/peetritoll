@@ -7,6 +7,7 @@ import { and, arrayContains, eq } from 'drizzle-orm'
 import { materials, media } from '../db/schema'
 import type { SiteEvent, SiteEventPage, SiteEvents } from '#shared/site-events'
 import { contentLocales, pickTranslation, type ContentLocale } from '#shared/locales'
+import { autoDescription } from '#shared/seo'
 import { toMediaImage } from '#shared/media'
 import { defaultEvents, eventsSchema } from '#shared/site-settings'
 import { eventKinds, eventPlaces, eventPlacesLeft, materialStatus } from '#shared/materials'
@@ -99,6 +100,7 @@ export async function loadSiteEvent(
       ? eventPlacesLeft(m.event!.capacity, await eventPlacesTaken(useDb(), m.id))
       : null,
     body: t.body,
+    seo: { title: t.seoTitle, description: t.seoDescription || autoDescription(t.lead, t.body) },
     place: m.event!.place ? eventPlaces[m.event!.place][locale] : null,
     archived,
     slugs: Object.fromEntries(

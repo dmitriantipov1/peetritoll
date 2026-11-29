@@ -9,7 +9,7 @@ import { formatPrice } from '#shared/money'
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 
-useHead({ title: () => `${t('menu.title')} — Tavern Peetri Toll` })
+useSeo(() => ({ title: t('menu.title'), description: t('seo.menu') }))
 
 const { data: menu, error } = await useFetch<SiteMenu>('/api/site/menu', { query: { locale } })
 if (error.value?.statusCode === 404) {

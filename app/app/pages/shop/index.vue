@@ -12,7 +12,7 @@ if (error.value || !shop.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
 
-useHead({ title: () => `${t('shop.title')} — Tavern Peetri Toll` })
+useSeo(() => ({ title: t('shop.title'), description: t('seo.shop') }))
 
 const cat = ref('all')
 const list = ref<HTMLElement | null>(null)

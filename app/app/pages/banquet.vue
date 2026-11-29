@@ -6,7 +6,7 @@ import type { SiteBanquet } from '#shared/site-banquet'
 
 const { t, locale } = useI18n()
 
-useHead({ title: () => `${t('banquet.title')} — Tavern Peetri Toll` })
+useSeo(() => ({ title: t('banquet.title'), description: t('seo.banquet') }))
 
 const { data: banquet, error } = await useFetch<SiteBanquet>('/api/site/banquet', {
   query: { locale },

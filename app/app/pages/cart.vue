@@ -9,7 +9,7 @@ const localePath = useLocalePath()
 const cart = useCart()
 onMounted(cart.load)
 
-useHead({ title: () => `${t('shop.cart')} — Tavern Peetri Toll` })
+useSeo(() => ({ title: t('shop.cart'), noindex: true }))
 
 function what(i: CartItem) {
   // «Цифровая копия · Цифровая копия — …» не повторяем

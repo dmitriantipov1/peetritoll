@@ -27,7 +27,12 @@ setI18nParams(
 // В версии сайта, где новости нет, переключатель ведёт на список новостей
 setLangFallback(Object.keys(item.value.slugs), (l) => localePath('/news', l))
 
-useHead({ title: () => `${item.value?.title ?? ''} — Tavern Peetri Toll` })
+useSeo(() => ({
+  title: item.value?.title,
+  seo: item.value?.seo,
+  image: item.value?.cover,
+  type: 'article',
+}))
 
 const date = computed(() =>
   item.value

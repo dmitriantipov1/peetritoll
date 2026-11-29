@@ -24,7 +24,7 @@ setI18nParams(
 // В версии сайта, где страницы нет, переключатель ведёт на главную
 setLangFallback(Object.keys(page.value.slugs), (l) => localePath('/', l))
 
-useHead({ title: () => `${page.value?.title ?? ''} — Tavern Peetri Toll` })
+useSeo(() => ({ title: page.value?.title, seo: page.value?.seo, image: page.value?.cover }))
 </script>
 
 <template>

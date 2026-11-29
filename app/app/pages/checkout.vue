@@ -20,7 +20,7 @@ const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const cart = useCart()
 
-useHead({ title: () => `${t('checkout.title')} — Tavern Peetri Toll` })
+useSeo(() => ({ title: t('checkout.title'), noindex: true }))
 
 const { data: settings } = await useFetch<ShopSettings & { onlinePayment: boolean }>(
   '/api/site/shop/settings',

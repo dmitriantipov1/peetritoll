@@ -4,6 +4,7 @@
 // Вариант — то, что кладут в корзину: «Печатная книга» и «PDF», «Отпечаток» и «Цифровая копия».
 // У простого товара один вариант без подписи. Цена и остаток — у варианта.
 import { z } from 'zod'
+import { seoFieldsSchema } from './seo'
 import { contentLocales, type ContentLocale } from './locales'
 import type { Localized } from './menu'
 import type { MediaImage } from './media'
@@ -120,6 +121,9 @@ export interface AdminProductTranslation {
   lead: string
   description: string
   facts: ProductFact[]
+  /** Для поисковиков (8.8): пусто — сайт соберёт сам */
+  seoTitle: string
+  seoDescription: string
 }
 
 /** Загруженный файл цифрового варианта на одном языке */
@@ -181,6 +185,7 @@ const productTranslationSchema = z.object({
       }),
     )
     .max(20),
+  ...seoFieldsSchema,
 })
 
 const variantInputSchema = z

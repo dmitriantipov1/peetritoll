@@ -4,6 +4,7 @@ import { and, arrayContains, asc, eq } from 'drizzle-orm'
 import { products, shopCategories } from '../db/schema'
 import type { SiteProduct, SiteShop, SiteShopCard, SiteShopVariant } from '#shared/site-shop'
 import { contentLocales, pickTranslation, type ContentLocale } from '#shared/locales'
+import { productAutoDescription } from '#shared/seo'
 import { toMediaImage } from '#shared/media'
 
 async function shopShown(locale: ContentLocale) {
@@ -109,6 +110,10 @@ export async function loadSiteProduct(
     ...toCard(p, locale, cat.slug),
     categoryName: pickTranslation(cat.translations, locale)?.name ?? '',
     description: t.description,
+    seo: {
+      title: t.seoTitle,
+      description: t.seoDescription || productAutoDescription(t.name, t.description, t.lead),
+    },
     facts: t.facts ?? [],
     photos: p.photos.map((ph) => toMediaImage(ph.media)),
     variants: p.variants.filter((v) => v.isAvailable).map((v) => toVariant(v, locale)),

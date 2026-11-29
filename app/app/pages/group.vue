@@ -8,7 +8,7 @@ import { formatPrice } from '#shared/money'
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 
-useHead({ title: () => `${t('group.title')} — Tavern Peetri Toll` })
+useSeo(() => ({ title: t('group.title'), description: t('seo.group') }))
 
 const { data: group, error } = await useFetch<SiteGroup>('/api/site/group', { query: { locale } })
 if (error.value?.statusCode === 404) {

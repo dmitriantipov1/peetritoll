@@ -14,7 +14,7 @@ const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
 
-useHead({ title: () => `${t('news.title')} — Tavern Peetri Toll` })
+useSeo(() => ({ title: t('news.title'), description: t('seo.news') }))
 
 const { data: news, error } = await useFetch<SiteNewsCard[]>('/api/site/news', {
   query: { locale },

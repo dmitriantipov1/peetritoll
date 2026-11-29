@@ -376,3 +376,19 @@ npm test               # тесты бизнес-логики (Vitest): прав
   на сервере за прокси нужен `NUXT_TRUST_PROXY=1`, без прокси — не включать
 - вход: `server/utils/login-limit.ts` — 5 неудач на почту с адреса и 20 с адреса за 15 минут
 - файлы цифровых товаров проверяются по первым байтам (`fileMatchesType` в `shared/shop.ts`)
+
+## SEO
+
+Решения и что впереди (карта сайта, schema.org, переадресации) — 8.8 в требованиях.
+
+- на каждой публичной странице — `useSeo(() => ({ … }))` (`app/composables/useSeo.ts`): заголовок,
+  описание, превью для соцсетей (Open Graph), `noindex` у служебных страниц. hreflang, canonical
+  и `og:locale` ставит макет `layouts/default.vue` из i18n. Новая страница — тоже через `useSeo`,
+  не `useHead({ title })`
+- разделы сайта: заголовок — из переводов страницы, описание — `seo.<раздел>` в `i18n/locales/*.json`
+- новости, мероприятия, страницы и товары: у перевода поля `seo_title` и `seo_description`
+  (миграция 0026), в админке — «Для поисковиков». Пусто — сервер собирает сам (`shared/seo.ts`:
+  `autoDescription` — «Коротко», иначе начало текста; у товара `productAutoDescription`), до 160 знаков
+- общая картинка превью — `public/images/og-default.jpg` (1200 × 630)
+- `public/robots.txt` закрывает `/admin` и `/api/`; страницы с `noindex` в нём не закрывать
+- общий `noindex` в `nuxt.config.ts` снимаем перед запуском

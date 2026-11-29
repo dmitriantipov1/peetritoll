@@ -6,6 +6,7 @@ import { and, desc, eq, isNotNull, lte } from 'drizzle-orm'
 import { materials } from '../db/schema'
 import type { SiteNewsCard, SiteNewsItem } from '#shared/site-news'
 import { contentLocales, pickTranslation, type ContentLocale } from '#shared/locales'
+import { autoDescription } from '#shared/seo'
 import { toMediaImage } from '#shared/media'
 
 async function newsEnabled(locale: ContentLocale) {
@@ -66,6 +67,7 @@ export async function loadSiteNewsItem(
     ...toCard(m, locale),
     body: t.body,
     quote: t.quote,
+    seo: { title: t.seoTitle, description: t.seoDescription || autoDescription(t.lead, t.body) },
     slugs: Object.fromEntries(
       contentLocales
         .filter((l) => m.locales.includes(l))

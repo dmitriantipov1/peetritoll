@@ -6,6 +6,7 @@ import { materials, materialTranslations } from '../db/schema'
 import { materialStatus } from '#shared/materials'
 import { contentLocales, type ContentLocale } from '#shared/locales'
 import { toMediaImage } from '#shared/media'
+import { autoDescription } from '#shared/seo'
 import type { SitePage } from '#shared/site-pages'
 
 export async function loadSitePage(locale: ContentLocale, slug: string): Promise<SitePage | null> {
@@ -35,6 +36,7 @@ export async function loadSitePage(locale: ContentLocale, slug: string): Promise
     title: t.title,
     lead: t.lead,
     body: t.body,
+    seo: { title: t.seoTitle, description: t.seoDescription || autoDescription(t.lead, t.body) },
     cover: m.cover ? toMediaImage(m.cover) : null,
     updatedAt: m.updatedAt.toISOString(),
     slugs: Object.fromEntries(

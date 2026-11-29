@@ -8,7 +8,7 @@ import { phoneDigits } from '#shared/site-contacts'
 
 const { t, locale } = useI18n()
 
-useHead({ title: () => `${t('contacts.title')} — Tavern Peetri Toll` })
+useSeo(() => ({ title: t('contacts.title'), description: t('seo.contacts') }))
 
 const { data: c } = await useSiteContacts()
 

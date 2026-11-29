@@ -5,6 +5,7 @@ import { contentLocales, type ContentLocale } from './locales'
 import { isDateString, isLocalDateTime, todayInTallinn } from './dates'
 import type { Localized } from './menu'
 import type { MediaImage } from './media'
+import { seoFieldsSchema } from './seo'
 
 export const materialTypes = ['event', 'news', 'page'] as const
 export type MaterialType = (typeof materialTypes)[number]
@@ -143,6 +144,9 @@ export interface AdminMaterialTranslation {
   tags: string
   /** Цитата новости, без кавычек */
   quote: string
+  /** Для поисковиков (8.8): пусто — сайт соберёт сам */
+  seoTitle: string
+  seoDescription: string
 }
 
 /** Строка списка */
@@ -205,6 +209,7 @@ const translationSchema = z.object({
   tags: z.string().trim().max(300, 'Хэштеги — не длиннее 300 знаков').default(''),
   // Цитата новости справа под фото; по умолчанию пусто — старые клиенты не ломаются
   quote: z.string().trim().max(300, 'Цитата — не длиннее 300 знаков').default(''),
+  ...seoFieldsSchema,
 })
 
 const eventSchema = z.object({

@@ -2,6 +2,7 @@
 // (event.html прототипа). Тексты уже на языке страницы: перевода нет — эстонский, иначе любой.
 import type { Localized } from './menu'
 import type { MediaImage } from './media'
+import type { SiteSeo } from './seo'
 
 export interface SiteEvent {
   slug: string
@@ -30,6 +31,8 @@ export interface SiteEvents {
 export interface SiteEventPage extends SiteEvent {
   /** HTML из редактора, очищен при сохранении */
   body: string
+  /** Для поисковиков (8.8): описание готовое, заголовок — null, если собрать из названия */
+  seo: SiteSeo
   /** «Таверна, первый этаж» на языке страницы */
   place: string | null
   /** Прошло и ушло в архив — записи нет */

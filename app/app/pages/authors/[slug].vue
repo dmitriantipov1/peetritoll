@@ -2,6 +2,8 @@
 // Страница автора (author.html прототипа, перенесено как есть 15.11.2026): одна страница-шаблон
 // на всех авторов из «Музея» — имя и род занятий настоящие, остальное пока заглушка, как в
 // прототипе (рассказ, книги, работы, тексты подставит админка). Неизвестный автор — 404.
+import { autoDescription } from '#shared/seo'
+
 const route = useRoute()
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
@@ -10,7 +12,10 @@ const author = museumAuthors.find((a) => a.slug === route.params.slug)
 if (!author) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 
 const name = computed(() => t(`museum.authors.items.${author.slug}.name`))
-useHead({ title: () => `${name.value} — Tavern Peetri Toll` })
+useSeo(() => ({
+  title: name.value,
+  description: autoDescription(t(`museum.authors.items.${author.slug}.text`)),
+}))
 
 // Раздел «Музей» выключен в настройках сайта — страницы нет
 const { error: sectionOff } = await useFetch('/api/site/museum', { query: { locale } })

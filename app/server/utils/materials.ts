@@ -42,6 +42,8 @@ function translationsOf(rows: TranslationRow[]) {
       priceNote: t.priceNote ?? '',
       tags: formatTags(t.tags),
       quote: t.quote ?? '',
+      seoTitle: t.seoTitle ?? '',
+      seoDescription: t.seoDescription ?? '',
     }
   }
   return result
@@ -170,6 +172,8 @@ export async function saveMaterial(
         priceNote: input.type === 'event' ? t.priceNote || null : null,
         tags: input.type === 'news' ? parseTags(t.tags) : [],
         quote: input.type === 'news' ? cleanQuote(t.quote) || null : null,
+        seoTitle: t.seoTitle || null,
+        seoDescription: t.seoDescription || null,
       },
     ]
   })

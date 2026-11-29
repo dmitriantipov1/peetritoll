@@ -35,7 +35,7 @@ const heroLead = computed(() =>
     : t('orderDone.lead'),
 )
 
-useHead({ title: () => `${heroTitle.value} — Tavern Peetri Toll` })
+useSeo(() => ({ title: heroTitle.value, noindex: true }))
 
 const paying = ref(false)
 const payError = ref('')

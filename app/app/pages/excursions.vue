@@ -9,7 +9,7 @@ const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { meta, languages } = useTourText()
 
-useHead({ title: () => `${t('excursions.title')} — Tavern Peetri Toll` })
+useSeo(() => ({ title: t('excursions.title'), description: t('seo.excursions') }))
 
 const { data: s, error } = await useFetch<{ pakri: boolean; tours: SiteTour[] }>(
   '/api/site/services',

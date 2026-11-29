@@ -9,7 +9,7 @@ import type { SiteNewsCard } from '#shared/site-news'
 const { t, te, locale } = useI18n()
 const localePath = useLocalePath()
 
-useHead({ title: () => `${t('about.title')} — Tavern Peetri Toll` })
+useSeo(() => ({ title: t('about.title'), description: t('seo.about') }))
 
 // Новости — не обязательны: раздел выключен (404) — просто без блока
 const { data: news } = await useFetch<SiteNewsCard[]>('/api/site/news', {

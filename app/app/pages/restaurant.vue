@@ -8,7 +8,7 @@ import type { SiteRestaurant } from '#shared/site-restaurant'
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 
-useHead({ title: () => `${t('restaurant.title')} — Tavern Peetri Toll` })
+useSeo(() => ({ title: t('restaurant.title'), description: t('seo.restaurant') }))
 
 const { data: r, error } = await useFetch<SiteRestaurant>('/api/site/restaurant', {
   query: { locale },

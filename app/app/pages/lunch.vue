@@ -8,7 +8,7 @@ import { formatPrice } from '#shared/money'
 
 const { t, locale } = useI18n()
 
-useHead({ title: () => `${t('lunch.title')} — Tavern Peetri Toll` })
+useSeo(() => ({ title: t('lunch.title'), description: t('seo.lunch') }))
 
 const { data: lunch, error } = await useFetch<SiteLunch>('/api/site/lunch', { query: { locale } })
 if (error.value?.statusCode === 404) {

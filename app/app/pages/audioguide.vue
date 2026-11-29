@@ -9,7 +9,7 @@ import { NAVICUP_URL, audioFiles } from '~/utils/audioguide'
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 
-useHead({ title: () => `${t('audioguide.title')} — Tavern Peetri Toll` })
+useSeo(() => ({ title: t('audioguide.title'), description: t('seo.audioguide') }))
 
 const { error } = await useFetch('/api/site/services', { query: { locale } })
 if (error.value?.statusCode === 404) {

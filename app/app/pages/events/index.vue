@@ -6,7 +6,7 @@ import type { SiteEvents } from '#shared/site-events'
 
 const { t, locale } = useI18n()
 
-useHead({ title: () => `${t('home.events.title')} — Tavern Peetri Toll` })
+useSeo(() => ({ title: t('home.events.title'), description: t('seo.events') }))
 
 const { data: events, error } = await useFetch<SiteEvents>('/api/site/events', {
   query: { locale },

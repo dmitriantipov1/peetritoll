@@ -3,6 +3,7 @@
 import type { Localized } from './menu'
 import type { MediaImage } from './media'
 import type { NewsTopic } from './materials'
+import type { SiteSeo } from './seo'
 
 export interface SiteNewsCard {
   id: number
@@ -23,6 +24,8 @@ export interface SiteNewsItem extends SiteNewsCard {
   body: string
   /** Цитата справа под фото, без кавычек; нет — null */
   quote: string | null
+  /** Для поисковиков (8.8): описание готовое, заголовок — null, если собрать из названия */
+  seo: SiteSeo
   /** Адрес новости на других языках — для переключателя языков */
   slugs: Localized<string>
   /** «Другие новости» — три свежие, кроме этой */
