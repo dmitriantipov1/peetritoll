@@ -12,6 +12,7 @@ const { data } = await useFetch<HomeData>('/api/site/home', { query: { locale } 
 const services = computed(() => allServices.filter((s) => s.i !== 3 || data.value?.pakri))
 
 useSeo(() => ({ fullTitle: t('home.meta'), description: t('seo.home') }))
+useVenueLd('restaurant')
 
 // Картинки и ссылки — здесь, тексты — в переводах под тем же номером
 const halls = ['/images/restaurant-hall.jpg', '/images/banquet-hall.jpg', '/images/terrace.jpg']

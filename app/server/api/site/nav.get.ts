@@ -1,6 +1,6 @@
 // Шапка сайта: GET /api/site/nav?locale=ru — какие разделы включены, чтобы в выпадающих списках
 // «О нас» и «Услуги» (20.11.2026) не было ссылок на выключенные: новости, Pakri Express, аудиогид
-// (он часть «Экскурсий и поездок»)
+// (он часть «Экскурсий и поездок»). Меню и бронь стола — для разметки ресторана (8.8)
 import { isContentLocale } from '#shared/locales'
 
 export default defineEventHandler(async (event) => {
@@ -9,5 +9,11 @@ export default defineEventHandler(async (event) => {
   const sections = await readSections()
   const shown = (key: keyof typeof sections) =>
     sections[key].enabled && sections[key].locales[locale]
-  return { news: shown('news'), services: shown('services'), pakri: shown('pakri') }
+  return {
+    news: shown('news'),
+    services: shown('services'),
+    pakri: shown('pakri'),
+    menu: shown('menu'),
+    booking: shown('restaurant') && shown('booking'),
+  }
 })

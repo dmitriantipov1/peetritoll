@@ -5,6 +5,8 @@
 // Адрес — слаг на языке страницы; переключатель языков ведёт на этот же товар.
 import type { SiteProduct } from '#shared/site-shop'
 import { formatPrice } from '#shared/money'
+import { breadcrumbLd, productLd } from '#shared/schema-org'
+import { SITE_NAME } from '#shared/seo'
 
 const route = useRoute()
 const { t, locale } = useI18n()
@@ -30,6 +32,18 @@ useSeo(() => ({
   seo: item.value?.seo,
   image: item.value?.photos[0],
 }))
+useJsonLd(({ base, url }) =>
+  item.value
+    ? [
+        productLd(item.value, url, base),
+        breadcrumbLd([
+          { name: SITE_NAME, url: `${base}${localePath('/')}` },
+          { name: t('shop.title'), url: `${base}${localePath('/shop')}` },
+          { name: item.value.name, url },
+        ]),
+      ]
+    : [],
+)
 
 const photo = ref(0)
 const variantId = ref(

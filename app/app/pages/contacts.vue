@@ -11,6 +11,7 @@ const { t, locale } = useI18n()
 useSeo(() => ({ title: t('contacts.title'), description: t('seo.contacts') }))
 
 const { data: c } = await useSiteContacts()
+useVenueLd('restaurant')
 
 // Даты без часового пояса браузера: «2026-12-24» — это день по Таллину
 const asDate = (d: string) => new Date(`${d}T00:00:00Z`)

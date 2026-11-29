@@ -7,6 +7,8 @@
 import type { SiteNewsItem } from '#shared/site-news'
 import { newsTopics } from '#shared/materials'
 import type { ContentLocale } from '#shared/locales'
+import { breadcrumbLd, newsArticleLd } from '#shared/schema-org'
+import { SITE_NAME } from '#shared/seo'
 
 const route = useRoute()
 const { t, locale } = useI18n()
@@ -33,6 +35,18 @@ useSeo(() => ({
   image: item.value?.cover,
   type: 'article',
 }))
+useJsonLd(({ base, url }) =>
+  item.value
+    ? [
+        newsArticleLd(item.value, url, base),
+        breadcrumbLd([
+          { name: SITE_NAME, url: `${base}${localePath('/')}` },
+          { name: t('nav.sub.about.news'), url: `${base}${localePath('/news')}` },
+          { name: item.value.title, url },
+        ]),
+      ]
+    : [],
+)
 
 const date = computed(() =>
   item.value

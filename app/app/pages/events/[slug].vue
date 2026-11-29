@@ -3,6 +3,8 @@
 // вход, запись) и афиша. «02 Записаться» — components/EventRegistration.vue, если запись открыта.
 // Прошедшее (в архиве) — без записи, с пометкой. Адрес — слаг на языке страницы.
 import type { SiteEventPage } from '#shared/site-events'
+import { breadcrumbLd, eventLd } from '#shared/schema-org'
+import { SITE_NAME } from '#shared/seo'
 
 const route = useRoute()
 const { t, locale } = useI18n()
@@ -34,6 +36,18 @@ useSeo(() => ({
 
 // Адрес — из «Контактов и часов» (тот же запрос, что у подвала)
 const { data: contacts } = await useSiteContacts()
+useJsonLd(({ base, url }) =>
+  ev.value && contacts.value
+    ? [
+        eventLd(ev.value, url, base, contacts.value),
+        breadcrumbLd([
+          { name: SITE_NAME, url: `${base}${localePath('/')}` },
+          { name: t('home.events.title'), url: `${base}${localePath('/events')}` },
+          { name: ev.value.title, url },
+        ]),
+      ]
+    : [],
+)
 const where = computed(() => [ev.value?.place, contacts.value?.address].filter(Boolean).join(', '))
 
 // Дата по Таллину, без часового пояса браузера

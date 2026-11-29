@@ -18,10 +18,7 @@ const items = computed(() =>
 )
 
 // Какие разделы включены — чтобы не было ссылок на выключенные новости и Pakri Express
-const { data: shown } = useFetch<{ news: boolean; services: boolean; pakri: boolean }>(
-  '/api/site/nav',
-  { key: 'site-nav', query: { locale } },
-)
+const { data: shown } = useSiteNav()
 
 const menuPages = ['menu', 'banquet', 'group'] as const
 interface SubItem {

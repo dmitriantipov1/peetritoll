@@ -5,6 +5,7 @@
 // и подборки (одна за раз). Клик по фото открывает его крупно — components/MenuLightbox.vue.
 import { dietIcons, type SiteDish, type SiteMark, type SiteMenu } from '#shared/site-menu'
 import { formatPrice } from '#shared/money'
+import { menuLd } from '#shared/schema-org'
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
@@ -12,6 +13,7 @@ const localePath = useLocalePath()
 useSeo(() => ({ title: t('menu.title'), description: t('seo.menu') }))
 
 const { data: menu, error } = await useFetch<SiteMenu>('/api/site/menu', { query: { locale } })
+useJsonLd(({ base, url }) => [menu.value ? menuLd(menu.value, url, base) : null])
 if (error.value?.statusCode === 404) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }

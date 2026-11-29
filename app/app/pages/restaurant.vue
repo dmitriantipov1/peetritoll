@@ -18,6 +18,7 @@ if (error.value?.statusCode === 404) {
 }
 
 const { data: contacts } = await useSiteContacts()
+useVenueLd('restaurant')
 const hoursRows = useHoursRows(() => contacts.value?.week)
 const hours = computed(() => hoursRows.value.map((h) => `${h.days} ${h.text}`).join(', '))
 

@@ -16,6 +16,8 @@ if (sectionOff.value?.statusCode === 404) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
 
+useVenueLd('museum')
+
 const { data: events } = await useFetch<SiteEvents | null>('/api/site/events', {
   query: { locale },
   default: () => null,
