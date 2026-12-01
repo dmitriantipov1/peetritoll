@@ -45,3 +45,20 @@ export const museumBooks = [
     url: 'https://peetritoll.sumupstore.com/toode/kodulinn-paldiski',
   },
 ] as const
+
+/**
+ * Страница Галины Малютиной (01.12.2026): записи на YouTube. id — из ссылки youtu.be/<id>;
+ * null — записи ещё нет (кнопка неактивна). Названия — в переводах author.maljutina.*
+ */
+export const maljutinaExcerpts = [
+  { key: 'excerpt1', youtube: 'sim5hUBUmlc' },
+  { key: 'vera', youtube: '7jEjUtaAddQ' },
+] as const
+export const maljutinaHistoryVideo = 'Qe0nLjbjo9k'
+/** Десять стихов в записи; названия и ссылки пришлёт заказчица — пока одно название, без ссылки */
+export const maljutinaPoems: { key: string; youtube: string | null }[] = [
+  { key: 'firstFeat', youtube: null },
+  ...Array.from({ length: 9 }, (_, i) => ({ key: `poem${i + 2}`, youtube: null })),
+]
+/** Её книги в «Книгах» — из книг издательства */
+export const maljutinaBookKeys = ['bajki', 'lood'] as const

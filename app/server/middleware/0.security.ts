@@ -22,7 +22,10 @@ function csp(dev: boolean, https: boolean): string {
     `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
-    "img-src 'self' data: blob:",
+    // Обложки книг издательства — из SumUp-магазина, заставки видео — с YouTube (страница автора)
+    "img-src 'self' data: blob: https://images.sumup.com https://i.ytimg.com",
+    // Проигрыватель YouTube без cookies — на странице Галины Малютиной, по нажатию
+    'frame-src https://www.youtube-nocookie.com',
     "media-src 'self'",
     // В разработке — ещё живое обновление страниц Vite по WebSocket
     `connect-src 'self'${dev ? ' ws: wss:' : ''}`,

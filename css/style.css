@@ -2691,3 +2691,48 @@ fieldset[aria-invalid="true"] .chip { border-color: var(--c-red); }
    и не выше квадрата (на телефоне у заглушек общий минимум 220 px) */
 .cart-line__img.is-missing::before { content: ""; }
 .cart-line__img.is-missing { min-height: 0; }
+
+/* ---------- Страница Галины Малютиной (01.12.2026) ---------- */
+/* Обложка книги над отрывками «Баек» — в панели фрагментов */
+.tracks__book {
+  display: flex; align-items: center; gap: var(--s-2);
+  padding: var(--s-1) 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.tracks__book img { flex: none; width: 72px; aspect-ratio: 3 / 4; object-fit: cover; box-shadow: 0 2px 8px rgba(60, 31, 12, .2); }
+.tracks__book p { font-family: var(--f-head); font-weight: 500; font-size: 16px; line-height: 1.35; color: var(--c-ink); }
+.tracks__book span { font-family: var(--f-body); font-weight: 400; font-size: 15px; color: var(--c-grey); }
+/* Стихи в записи — на широком экране в две колонки, по порядку сверху вниз: 01–05 слева, 06–10 справа */
+@media (min-width: 861px) {
+  .tracks--cols .tracks__list {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(5, auto); grid-auto-flow: column;
+    column-gap: clamp(32px, 4vw, 64px);
+  }
+}
+.tracks--cols { margin-bottom: 0; }
+/* Записи ещё нет — кнопка бледная */
+.track__play:disabled { opacity: .35; cursor: default; }
+.track__play:disabled:hover { background: transparent; color: var(--c-gold-dark); }
+
+/* Видео YouTube: заставка с кнопкой, по нажатию на её месте проигрыватель (js/main.js). Кадр 16:9 всегда —
+   это видео, не фото: правило «до 860 px фото целиком» к нему не относится */
+.story__media .photo__frame.video, .photo__frame.video { aspect-ratio: 16 / 9; }
+.video__play { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.video__play img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.video__play:hover img { transform: scale(1.03); }
+.video__play:focus-visible { outline: 2px solid var(--c-red); outline-offset: -6px; }
+.video__icon {
+  position: absolute; left: 50%; top: 50%;
+  width: 72px; height: 72px; transform: translate(-50%, -50%);
+  display: grid; place-items: center;
+  background: rgba(60, 31, 12, .78); border: 1px solid var(--c-gold);
+  transition: background .2s;
+}
+.video__icon::before { content: ""; margin-left: 5px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent var(--c-gold); }
+.video__play:hover .video__icon { background: var(--c-red); }
+.video iframe, .lightbox__video iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* Окно проигрывателя для отрывков и стихов */
+.lightbox__video { aspect-ratio: 16 / 9; background: #000; }
+.lightbox--video .lightbox__caption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px var(--s-3); }
+.lightbox--video .lightbox__name { font-size: clamp(18px, 1.8vw, 22px); }
+@media (prefers-reduced-motion: reduce) { .video__play img { transition: none; } }

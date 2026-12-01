@@ -227,7 +227,8 @@ document.querySelectorAll('[data-rotate]').forEach((box) => {
 
 // Фрагменты аудиогида (20.11.2026, «Услуги»): кнопка — играть / пауза, ползунок — перемотка,
 // время — «прошло / всего». Играет один фрагмент за раз; файл грузится только по нажатию (preload="none")
-const tracks = [...document.querySelectorAll('.track')];
+// Только со своим аудиофайлом: записи с YouTube (страница автора) играет проигрыватель ниже
+const tracks = [...document.querySelectorAll('.track')].filter((t) => t.querySelector('audio'));
 tracks.forEach((track) => {
   const audio = track.querySelector('audio');
   const btn = track.querySelector('.track__play');
@@ -270,6 +271,46 @@ tracks.forEach((track) => {
   seek.addEventListener('input', () => {
     audio.currentTime = Number(seek.value);
     paint();
+  });
+});
+
+// Видео YouTube (страница Галины Малютиной, 01.12.2026): проигрыватель без cookies грузится только
+// по нажатию. Заставка (.video) — проигрыватель на её месте; запись в списке (.track) — в окне,
+// закрыли окно — проигрыватель убираем, звук стихает
+const ytSrc = (id) => 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+const ytFrame = (id, title) => {
+  const f = document.createElement('iframe');
+  f.src = ytSrc(id);
+  f.title = title;
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  return f;
+};
+let ytBox = null;
+document.querySelectorAll('[data-youtube]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.youtube;
+    const title = btn.dataset.title || 'Видео';
+    const inline = btn.closest('.video');
+    if (inline) {
+      inline.replaceChildren(ytFrame(id, title));
+      return;
+    }
+    if (!ytBox) {
+      ytBox = document.createElement('dialog');
+      ytBox.className = 'lightbox lightbox--video';
+      ytBox.setAttribute('aria-label', 'Проигрыватель');
+      ytBox.innerHTML = '<figure class="lightbox__figure"><div class="lightbox__video"></div>'
+        + '<figcaption class="lightbox__caption"><p class="lightbox__name"></p>'
+        + '<a class="link-caps" href="" target="_blank" rel="noopener">Открыть на YouTube</a></figcaption></figure>';
+      document.body.appendChild(ytBox);
+      ytBox.addEventListener('click', (e) => { if (e.target === ytBox) ytBox.close(); });
+      ytBox.addEventListener('close', () => ytBox.querySelector('.lightbox__video').replaceChildren());
+    }
+    ytBox.querySelector('.lightbox__video').replaceChildren(ytFrame(id, title));
+    ytBox.querySelector('.lightbox__name').textContent = title;
+    ytBox.querySelector('a').href = 'https://www.youtube.com/watch?v=' + id;
+    ytBox.showModal();
   });
 });
 

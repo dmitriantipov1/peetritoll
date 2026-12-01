@@ -35,6 +35,7 @@ docker compose up
 | `/et/about`, `/en/about`, `/ru/about`                | «О нас»: семья, история здания и Палдиски, новости из базы, спонсоры и партнёры                                                                                                 |
 | `/et/museum`, `/en/museum`, `/ru/museum`             | «Музей»: выставка, экспонаты, визит, мероприятия из базы, архивы, книги (SumUp), авторы                                                                                         |
 | `/ru/authors/kirillov` и т. д.                       | страница автора — шаблон, как в прототипе (авторы — `app/utils/museum.ts`)                                                                                                      |
+| `/ru/authors/maljutina`                              | Галина Малютина — своя страница: тексты в переводах (`author.maljutina.*`), записи на YouTube — `app/utils/museum.ts`, `VideoTracks`, `YoutubeVideo`                            |
 | `/et/shop`, `/en/shop`, `/ru/shop`                   | магазин «Музейная лавка»: фильтр по категориям, карточки из базы, «В корзину»; `#books` — сразу категория                                                                       |
 | `/ru/shop/<slug>`                                    | страница товара: фото, варианты, цена, характеристики, «Ещё в лавке»                                                                                                            |
 | `/ru/cart`                                           | корзина (в браузере, localStorage)                                                                                                                                              |
@@ -374,7 +375,9 @@ npm test               # тесты бизнес-логики (Vitest): прав
   X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP; HSTS — когда адрес сайта на https).
   Изменяющие запросы к `/api/**` с чужого сайта — 403 (по `Sec-Fetch-Site` / `Origin`; curl и SumUp
   их не шлют и проходят). Размер тела: `/api/site/**` — до 100 КБ, остальное — до 2 МБ, загрузки —
-  свои пределы. Новый внешний ресурс (скрипт, шрифт, картинка с чужого адреса) — добавить в CSP там же
+  свои пределы. Новый внешний ресурс (скрипт, шрифт, картинка с чужого адреса) — добавить в CSP там же.
+  Сейчас снаружи: шрифты Google, обложки книг `images.sumup.com`, заставки `i.ytimg.com`, проигрыватель
+  `www.youtube-nocookie.com` (frame-src)
 - адрес гостя для ограничений — `clientIp(event)` (`server/utils/client-ip.ts`), не `getRequestIP`:
   на сервере за прокси нужен `NUXT_TRUST_PROXY=1`, без прокси — не включать
 - вход: `server/utils/login-limit.ts` — 5 неудач на почту с адреса и 20 с адреса за 15 минут
