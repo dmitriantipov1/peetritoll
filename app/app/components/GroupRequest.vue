@@ -11,6 +11,7 @@ import { formatPrice } from '#shared/money'
 const props = defineProps<{ group: SiteGroup }>()
 
 const { t, locale } = useI18n()
+const attribution = useAttribution()
 const localePath = useLocalePath()
 
 const form = reactive({
@@ -55,6 +56,7 @@ async function submit() {
       body: {
         type: 'group',
         locale: locale.value,
+        attribution: attribution.value,
         visitDate: form.visitDate || null,
         visitTime: form.visitTime || null,
         guests: form.guests,

@@ -44,6 +44,12 @@ export const adminNav: AdminNavGroup[] = [
         access: ['orders'],
         count: 'orders',
       },
+      {
+        to: '/admin/summary',
+        label: 'Сводка',
+        icon: 'summary',
+        access: [...requestSections, 'orders'],
+      },
     ],
   },
   {

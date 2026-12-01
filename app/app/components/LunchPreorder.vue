@@ -15,6 +15,7 @@ const money = (v: number) => formatPrice(Math.round(v))
 const moneyOrDash = (v: number) => (v ? money(v) : '—')
 
 const { t, locale } = useI18n()
+const attribution = useAttribution()
 const localePath = useLocalePath()
 
 // «Сейчас»: на сервере — его часы, в браузере — пересчитываем по часам гостя (страница могла
@@ -127,6 +128,7 @@ async function submit() {
       body: {
         type: 'lunch',
         locale: locale.value,
+        attribution: attribution.value,
         visitDate: form.date,
         visitTime: form.time,
         mode: form.mode,

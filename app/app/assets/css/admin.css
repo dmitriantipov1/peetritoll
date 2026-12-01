@@ -1224,3 +1224,84 @@ button.adm-lang:hover { outline: 2px solid var(--c-gold); outline-offset: 1px; }
 .adm-scroll-x { overflow-x: auto; }
 /* Панель в колонке не шире колонки: широкая таблица внутри прокручивается, а не раздвигает панель */
 .adm-stack > .adm-panel { min-width: 0; }
+
+/* ---------- Сводка: графики (8.10, 01.12.2026) ---------- */
+.adm-sum-year { display: flex; align-items: center; gap: 10px; }
+.adm-sum-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.adm-sum-grid > * { min-width: 0; }
+.adm-stat__delta { font-variant-numeric: tabular-nums; }
+.adm-stat__delta--up { color: #2f6b3a; }
+.adm-stat__delta--down { color: var(--c-red); }
+.adm-panel .chips { margin: 0 0 16px; gap: 6px; }
+.adm-panel .chip { min-height: 34px; padding: 4px 12px; font-size: 14px; }
+
+.adm-chart__plot { position: relative; margin-left: 56px; }
+.adm-chart__grid { position: absolute; inset: 0; list-style: none; pointer-events: none; }
+.adm-chart__grid li { position: absolute; left: 0; right: 0; border-top: 1px solid var(--adm-line); }
+.adm-chart__grid li:last-child { border-top-color: rgba(111, 108, 108, .7); }
+.adm-chart__grid span {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 0;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #4d4842;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.adm-chart__cols { position: absolute; inset: 0; display: grid; }
+.adm-chart__col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; outline: 0; }
+.adm-chart__col:focus-visible { box-shadow: inset 0 0 0 2px var(--c-gold); }
+.adm-chart__col.is-active { background: rgba(203, 170, 88, .12); }
+.adm-chart__bars { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
+.adm-chart__bar {
+  width: min(18px, 36%);
+  min-height: 0;
+  background: var(--c-gold-dark);
+  border-radius: 3px 3px 0 0;
+}
+.adm-chart__bar--prev { background: var(--c-light); }
+.adm-chart__label {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+  color: #4d4842;
+}
+.adm-chart__tip {
+  position: absolute;
+  bottom: calc(100% - 20px);
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  min-width: 160px;
+  padding: 8px 12px;
+  transform: translateX(-50%);
+  background: var(--c-ink);
+  color: var(--bg-2);
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.adm-chart__tip b { font-family: var(--f-head); font-size: 14px; }
+.adm-chart__key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+  background: var(--c-gold-dark);
+  vertical-align: -1px;
+}
+.adm-chart__key--prev { background: var(--c-light); }
+.adm-chart__foot { display: flex; align-items: flex-start; gap: 24px; margin-top: 34px; }
+.adm-chart__legend { display: flex; gap: 18px; font-size: 13px; color: #4d4842; }
+.adm-chart__table { margin-left: auto; font-size: 13px; }
+.adm-chart__table summary { cursor: pointer; color: var(--c-gold-text); text-align: right; }
+.adm-chart__table[open] { flex-basis: 100%; }
+.adm-chart__table .adm-table { margin-top: 10px; font-size: 14px; }
+.adm-chart__table .adm-table td, .adm-chart__table .adm-table th { padding: 6px 10px; }
+ul.adm-stats { list-style: none; }

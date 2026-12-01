@@ -13,6 +13,7 @@ import {
   boolean,
 } from 'drizzle-orm/pg-core'
 import { relations, sql } from 'drizzle-orm'
+import type { Attribution } from '../../../shared/attribution'
 import type { ContentLocale } from '../../../shared/locales'
 import type {
   DeliveryMethod,
@@ -63,6 +64,8 @@ export const orders = pgTable(
     policyVersion: text('policy_version').notNull(),
     marketingOptIn: boolean('marketing_opt_in').notNull().default(false),
 
+    // Откуда пришёл покупатель (8.10): UTM, домен, страница входа. Пусто — до 01.12.2026
+    attribution: jsonb('attribution').$type<Attribution>(),
     leadId: integer('lead_id').references(() => leads.id, { onDelete: 'set null' }),
     updatedBy: integer('updated_by').references(() => users.id, { onDelete: 'set null' }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),

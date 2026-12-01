@@ -6,6 +6,7 @@
 // поле-ловушка website и не больше 10 отправок за 10 минут с одного адреса.
 // Корзина устарела (цена, остаток, товар снят) — 409 и список расхождений в data.problems.
 import { z } from 'zod'
+import { parseAttribution } from '#shared/attribution'
 import { orderInputSchema } from '#shared/orders'
 
 const formSchema = z.object({
@@ -25,7 +26,10 @@ export default defineEventHandler(async (event) => {
     })
   }
   validateWith(formSchema)(body)
-  const order = await createOrder(validateWith(orderInputSchema)(body))
+  const order = await createOrder(
+    validateWith(orderInputSchema)(body),
+    parseAttribution(body.attribution),
+  )
 
   let payUrl: string | null = null
   if (sumupConfigured()) {

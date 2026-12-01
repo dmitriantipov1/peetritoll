@@ -14,6 +14,7 @@ import {
   timestamp,
 } from 'drizzle-orm/pg-core'
 import { relations, sql } from 'drizzle-orm'
+import type { Attribution } from '../../../shared/attribution'
 import type { ContentLocale } from '../../../shared/locales'
 import type {
   RequestCalc,
@@ -65,6 +66,9 @@ export const requests = pgTable(
     policyVersion: text('policy_version'),
     // Галочка «согласен на рассылку» в форме — отдельно от согласия на обработку (8.2)
     marketingOptIn: boolean('marketing_opt_in').notNull().default(false),
+
+    // Откуда пришёл гость (8.10): UTM, домен, страница входа. Пусто — внесена вручную или до 01.12.2026
+    attribution: jsonb('attribution').$type<Attribution>(),
 
     // Контакт в лидах (8.2): одна запись на человека, заявки — его события
     leadId: integer('lead_id').references(() => leads.id, { onDelete: 'set null' }),

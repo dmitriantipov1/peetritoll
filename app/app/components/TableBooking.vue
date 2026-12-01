@@ -21,6 +21,7 @@ const props = defineProps<{
 }>()
 
 const { t, locale } = useI18n()
+const attribution = useAttribution()
 const localePath = useLocalePath()
 const { data: contacts } = await useSiteContacts()
 
@@ -86,7 +87,7 @@ async function submit() {
   try {
     const res = await $fetch<{ id: number }>('/api/site/requests', {
       method: 'POST',
-      body: { type: 'table', locale: locale.value, ...form },
+      body: { type: 'table', locale: locale.value, attribution: attribution.value, ...form },
     })
     doneId.value = res.id
     fc.reset()
@@ -141,37 +142,81 @@ async function submit() {
         <div class="story__media">
           <div class="bk-card">
             <h3 class="bk-card__title">{{ t('booking.title') }}</h3>
-            <form v-if="doneId === null" ref="formEl" class="form" novalidate @submit.prevent="submit">
+            <form
+              v-if="doneId === null"
+              ref="formEl"
+              class="form"
+              novalidate
+              @submit.prevent="submit"
+            >
               <div class="field">
                 <label for="t-name">{{ t('events.form.name') }}</label>
-                <input id="t-name" v-model.trim="form.name" type="text" autocomplete="name" name="name" maxlength="100" required />
-<FieldError id="t-name-err" :msg="fc.error('name')" />
+                <input
+                  id="t-name"
+                  v-model.trim="form.name"
+                  type="text"
+                  autocomplete="name"
+                  name="name"
+                  maxlength="100"
+                  required
+                />
+                <FieldError id="t-name-err" :msg="fc.error('name')" />
               </div>
               <div class="field">
                 <label for="t-phone">{{ t('events.form.phone') }}</label>
-                <input id="t-phone" v-model.trim="form.phone" type="tel" autocomplete="tel" name="phone" maxlength="40" required data-check="phone" />
-<FieldError id="t-phone-err" :msg="fc.error('phone')" />
+                <input
+                  id="t-phone"
+                  v-model.trim="form.phone"
+                  type="tel"
+                  autocomplete="tel"
+                  name="phone"
+                  maxlength="40"
+                  required
+                  data-check="phone"
+                />
+                <FieldError id="t-phone-err" :msg="fc.error('phone')" />
               </div>
               <div class="field">
                 <label for="t-date">{{ t('booking.date') }}</label>
-                <input id="t-date" v-model="form.visitDate" type="date" :min="today" name="visitDate" required />
-<FieldError id="t-date-err" :msg="fc.error('visitDate')" />
+                <input
+                  id="t-date"
+                  v-model="form.visitDate"
+                  type="date"
+                  :min="today"
+                  name="visitDate"
+                  required
+                />
+                <FieldError id="t-date-err" :msg="fc.error('visitDate')" />
               </div>
               <div class="field">
                 <label for="t-time">{{ t('booking.time') }}</label>
-                <select id="t-time" v-model="form.visitTime" :disabled="!times.length" name="visitTime" required>
+                <select
+                  id="t-time"
+                  v-model="form.visitTime"
+                  :disabled="!times.length"
+                  name="visitTime"
+                  required
+                >
                   <option v-for="tm in times" :key="tm" :value="tm">{{ tm }}</option>
                   <option v-if="!times.length" value="">{{ t('booking.noTime') }}</option>
                 </select>
-<FieldError id="t-time-err" :msg="fc.error('visitTime')" />
+                <FieldError id="t-time-err" :msg="fc.error('visitTime')" />
               </div>
               <p v-if="!times.length" class="form__full form__error">
                 {{ t('booking.noTimeText') }}
               </p>
               <div class="field">
                 <label for="t-ppl">{{ t('booking.guests') }}</label>
-                <input id="t-ppl" v-model.number="form.guests" type="number" min="1" max="500" name="guests" required />
-<FieldError id="t-ppl-err" :msg="fc.error('guests')" />
+                <input
+                  id="t-ppl"
+                  v-model.number="form.guests"
+                  type="number"
+                  min="1"
+                  max="500"
+                  name="guests"
+                  required
+                />
+                <FieldError id="t-ppl-err" :msg="fc.error('guests')" />
               </div>
               <div class="field">
                 <label for="t-occ">{{ t('booking.occasion') }}</label>
@@ -189,8 +234,15 @@ async function submit() {
               </p>
               <div class="field form__full">
                 <label for="t-mail">{{ t('events.form.email') }}</label>
-                <input id="t-mail" v-model.trim="form.email" type="email" autocomplete="email" name="email" maxlength="200" />
-<FieldError id="t-mail-err" :msg="fc.error('email')" />
+                <input
+                  id="t-mail"
+                  v-model.trim="form.email"
+                  type="email"
+                  autocomplete="email"
+                  name="email"
+                  maxlength="200"
+                />
+                <FieldError id="t-mail-err" :msg="fc.error('email')" />
               </div>
               <div class="field form__full">
                 <label for="t-msg">{{ t('booking.wishes') }}</label>
@@ -199,8 +251,10 @@ async function submit() {
                   v-model="form.comment"
                   rows="3"
                   maxlength="2000"
-                  :placeholder="t('booking.wishesHint')" name="comment" />
-<FieldError id="t-msg-err" :msg="fc.error('comment')" />
+                  :placeholder="t('booking.wishesHint')"
+                  name="comment"
+                />
+                <FieldError id="t-msg-err" :msg="fc.error('comment')" />
               </div>
               <!-- Ловушка для роботов: людям не видна, заполненная — заявку не заводим -->
               <div class="visually-hidden" aria-hidden="true">
@@ -214,7 +268,13 @@ async function submit() {
                 />
               </div>
               <label class="form__check form__full">
-                <input id="t-consent" v-model="form.consent" name="consent" type="checkbox" required />
+                <input
+                  id="t-consent"
+                  v-model="form.consent"
+                  name="consent"
+                  type="checkbox"
+                  required
+                />
                 <span
                   >{{ t('lunch.order.consent') }}
                   <NuxtLink :to="localePath('/privacy')" target="_blank">{{
@@ -222,7 +282,7 @@ async function submit() {
                   }}</NuxtLink></span
                 >
               </label>
-<FieldError id="t-consent-err" :msg="fc.error('consent')" />
+              <FieldError id="t-consent-err" :msg="fc.error('consent')" />
               <div class="form__full bq-send">
                 <button
                   class="btn btn--red"

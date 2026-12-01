@@ -17,6 +17,7 @@ import type { ShopSettings } from '#shared/shop'
 import { formatPrice } from '#shared/money'
 
 const { t, locale } = useI18n()
+const attribution = useAttribution()
 const localePath = useLocalePath()
 const cart = useCart()
 
@@ -120,6 +121,7 @@ async function submit() {
         method: 'POST',
         body: {
           locale: locale.value,
+          attribution: attribution.value,
           name: form.name,
           email: form.email,
           phone: form.phone,

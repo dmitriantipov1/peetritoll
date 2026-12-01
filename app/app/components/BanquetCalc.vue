@@ -20,6 +20,7 @@ const money = (v: number) => formatPrice(Math.round(v))
 const moneyOrDash = (v: number) => (v ? money(v) : '—')
 
 const { t, locale } = useI18n()
+const attribution = useAttribution()
 const localePath = useLocalePath()
 const lang = computed(() => locale.value as ContentLocale)
 
@@ -136,6 +137,7 @@ async function submit() {
       body: {
         type: 'banquet',
         locale: locale.value,
+        attribution: attribution.value,
         ...form,
         setTier: setTier.value,
         items: picked.value.map((d) => ({ dishId: d.id, qty: q(d) })),

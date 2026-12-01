@@ -10,6 +10,7 @@ const props = defineProps<{ event: SiteEventPage; when: string }>()
 const emit = defineEmits<{ registered: [] }>()
 
 const { t, locale } = useI18n()
+const attribution = useAttribution()
 const localePath = useLocalePath()
 const { data: contacts } = await useSiteContacts()
 
@@ -48,6 +49,7 @@ async function submit() {
         type: 'event',
         materialId: props.event.id,
         locale: locale.value,
+        attribution: attribution.value,
         name: form.name,
         phone: form.phone,
         email: form.email,

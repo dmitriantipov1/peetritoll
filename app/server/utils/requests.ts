@@ -3,6 +3,7 @@
 //
 // Цены считает сервер по каталогу и меню дня: цифрам из браузера не верим.
 // Сроки (предзаказ на сегодня, за сколько дней банкет) проверят формы сайта — шаг 2.
+import type { Attribution } from '#shared/attribution'
 import { and, desc, eq, inArray, ne, sql } from 'drizzle-orm'
 import {
   catalogDishes,
@@ -272,6 +273,8 @@ export interface CreateRequestOptions {
   consent?: boolean
   /** Отправить письмо и Telegram (5.4). По умолчанию — да */
   notify?: boolean
+  /** Откуда пришёл гость (8.10) — только с сайта */
+  attribution?: Attribution | null
 }
 
 /**
@@ -452,6 +455,7 @@ export async function createRequest(input: RequestInput, opts: CreateRequestOpti
         consentAt: opts.consent ? now : null,
         policyVersion: opts.consent ? PRIVACY_POLICY_VERSION : null,
         marketingOptIn: input.marketingOptIn,
+        attribution: opts.source === 'site' ? (opts.attribution ?? null) : null,
         createdBy: opts.userId ?? null,
         updatedBy: opts.userId ?? null,
       })

@@ -12,6 +12,7 @@ const props = defineProps<{ pakri: boolean; tours: SiteTour[] }>()
 const choice = defineModel<string>('choice', { required: true })
 
 const { t, locale } = useI18n()
+const attribution = useAttribution()
 const localePath = useLocalePath()
 
 const topics = computed(() =>
@@ -51,6 +52,7 @@ async function submit() {
       body: {
         type: 'tour',
         locale: locale.value,
+        attribution: attribution.value,
         ...(choice.value.startsWith('program:')
           ? { topic: 'program', programId: Number(choice.value.slice(8)) }
           : { topic: choice.value, programId: null }),

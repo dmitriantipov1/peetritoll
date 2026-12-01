@@ -4,6 +4,7 @@
 // Заказ сохраняется «ждёт оплаты», оплата — server/utils/order-payment.ts (SumUp, 5.3).
 // Цены и наличие сервер проверяет сам — корзина в браузере могла устареть. Остаток списываем
 // сразу при оформлении, под блокировкой строки: два покупателя одну вещь не купят (7.3).
+import type { Attribution } from '#shared/attribution'
 import { count, desc, eq, inArray, sql } from 'drizzle-orm'
 import {
   orderHistory,
@@ -36,7 +37,10 @@ import {
   type SiteOrderDone,
 } from '#shared/orders'
 
-export async function createOrder(input: OrderInput): Promise<{ id: number; publicId: string }> {
+export async function createOrder(
+  input: OrderInput,
+  attribution: Attribution | null = null,
+): Promise<{ id: number; publicId: string }> {
   const { shop } = await readSections()
   if (!shop.enabled || !shop.locales[input.locale]) {
     throw createError({ statusCode: 404, message: 'Магазин сейчас закрыт' })
@@ -147,6 +151,7 @@ export async function createOrder(input: OrderInput): Promise<{ id: number; publ
         consentAt: now,
         policyVersion: PRIVACY_POLICY_VERSION,
         marketingOptIn: input.marketingOptIn,
+        attribution,
         createdAt: now,
       })
       .returning()

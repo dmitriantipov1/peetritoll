@@ -5,6 +5,7 @@
 // Защита от спама: поле-ловушка website (люди его не видят и не заполняют) и не больше
 // 10 отправок за 10 минут с одного адреса.
 import { z } from 'zod'
+import { parseAttribution } from '#shared/attribution'
 import { requestInputSchema } from '#shared/requests'
 
 const formSchema = z.object({
@@ -51,5 +52,11 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, message: 'Этот раздел сейчас не принимает заявки' })
   }
 
-  return { id: await createRequest(input, { source: 'site', consent }) }
+  return {
+    id: await createRequest(input, {
+      source: 'site',
+      consent,
+      attribution: parseAttribution(body.attribution),
+    }),
+  }
 })
