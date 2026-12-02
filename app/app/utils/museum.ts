@@ -51,13 +51,13 @@ export const museumBooks = [
  * null — записи ещё нет (кнопка неактивна). Названия — в переводах author.maljutina.*
  */
 export const maljutinaExcerpts = [
-  { key: 'excerpt1', youtube: 'sim5hUBUmlc' },
+  { key: 'happiness', youtube: 'sim5hUBUmlc' },
   { key: 'vera', youtube: '7jEjUtaAddQ' },
 ] as const
 export const maljutinaHistoryVideo = 'Qe0nLjbjo9k'
-/** Десять стихов в записи; названия и ссылки пришлёт заказчица — пока одно название, без ссылки */
+/** Десять стихов в записи; названия и ссылки присылает заказчица — пока одно (02.12.2026) */
 export const maljutinaPoems: { key: string; youtube: string | null }[] = [
-  { key: 'firstFeat', youtube: null },
+  { key: 'firstFeat', youtube: 'DuGYR9oekkc' },
   ...Array.from({ length: 9 }, (_, i) => ({ key: `poem${i + 2}`, youtube: null })),
 ]
 /** Её книги в «Книгах» — из книг издательства */

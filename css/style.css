@@ -2736,3 +2736,17 @@ fieldset[aria-invalid="true"] .chip { border-color: var(--c-red); }
 .lightbox--video .lightbox__caption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px var(--s-3); }
 .lightbox--video .lightbox__name { font-size: clamp(18px, 1.8vw, 22px); }
 @media (prefers-reduced-motion: reduce) { .video__play img { transition: none; } }
+
+/* Правки заказчицы к странице Малютиной (02.12.2026) */
+/* Длинное название раздела — в одну строку на широком экране, ниже переносится как обычно */
+@media (min-width: 1025px) {
+  .section-head__title--long { font-size: min(44px, calc(3.6vw - 8px)); }
+}
+/* Текст рядом с панелью — на всю ширину своей колонки */
+.story--wide-text .story__text p { max-width: none; }
+/* Вводный текст раздела — шире обычного */
+.intro--wide { max-width: 1040px; }
+.intro--wide p { max-width: none; }
+.tracks__head { margin-top: var(--s-4); }
+.tile__action { margin-top: var(--s-2); }
+.btn:disabled { opacity: .5; cursor: default; pointer-events: none; }

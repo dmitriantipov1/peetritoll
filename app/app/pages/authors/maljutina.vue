@@ -52,8 +52,9 @@ const bajkiCover = museumBooks.find((b) => b.key === 'bajki')!.cover
           }}</NuxtLink>
           / {{ name }}
         </p>
-        <h1 class="page-hero__title">{{ name }}</h1>
-        <p class="page-hero__lead">{{ t(`${m}.lead`) }}</p>
+        <!-- Тексты баннера — заказчица, 02.12.2026; имя — в крошках и в 01 -->
+        <h1 class="page-hero__title">{{ t(`${m}.hero.title`) }}</h1>
+        <p class="page-hero__lead">{{ t(`${m}.hero.lead`) }}</p>
       </div>
     </section>
 
@@ -62,10 +63,12 @@ const bajkiCover = museumBooks.find((b) => b.key === 'bajki')!.cover
       <div class="container">
         <SectionHead
           num="01"
+          :crumb="t(`${m}.about.crumb`)"
           :title="t(`${m}.about.title`)"
           :more="{ to: localePath('/museum') + '#avtory', label: t('author.all') }"
         />
-        <div class="story">
+        <!-- Портрет слева в треть ширины, как аудиогид на «Услугах» (заказчица, 02.12.2026) -->
+        <div class="story story--reverse story--third">
           <div class="story__text">
             <h3 class="intro__title">{{ t(`${m}.about.lead`) }}</h3>
             <p>{{ t(`${m}.about.p1`) }}</p>
@@ -84,22 +87,30 @@ const bajkiCover = museumBooks.find((b) => b.key === 'bajki')!.cover
       </div>
     </section>
 
-    <!-- 02 Байки из-за барной стойки: справа обложка и отрывки -->
+    <!-- 02 От правдивых баек до проникновенных стихов: справа обложка и отрывки; название в одну строку,
+         текст на всю колонку (заказчица, 02.12.2026) -->
     <section id="bajki" class="section section--bg2">
       <div class="container">
         <SectionHead
           num="02"
+          long
           :title="t(`${m}.bajki.title`)"
           :more="{ to: '#knigi', label: t(`${m}.bajki.buy`) }"
         />
-        <div class="story story--aside">
+        <div class="story story--aside story--wide-text">
           <div class="story__text">
             <h3 class="intro__title">{{ t(`${m}.bajki.lead`) }}</h3>
             <p>{{ t(`${m}.bajki.p1`) }}</p>
             <p>{{ t(`${m}.bajki.p2`) }}</p>
             <p>{{ t(`${m}.bajki.p3`) }}</p>
             <div class="note story__note story__note--mid">
-              <p>{{ t(`${m}.bajki.note`) }}</p>
+              <i18n-t :keypath="`${m}.bajki.note`" tag="p" scope="global">
+                <template #link>
+                  <NuxtLink :to="localePath('/contacts') + '#napisat'">{{
+                    t(`${m}.bajki.noteLink`)
+                  }}</NuxtLink>
+                </template>
+              </i18n-t>
             </div>
           </div>
           <div class="story__media">
@@ -121,10 +132,10 @@ const bajkiCover = museumBooks.find((b) => b.key === 'bajki')!.cover
       </div>
     </section>
 
-    <!-- 03 История славного города Палдиски: заставка ролика, по нажатию — проигрыватель -->
+    <!-- 03 История города: заставка ролика, по нажатию — проигрыватель -->
     <section id="istoriya" class="section section--bg1">
       <div class="container">
-        <SectionHead num="03" :title="t(`${m}.history.title`)" />
+        <SectionHead num="03" :crumb="t(`${m}.history.crumb`)" :title="t(`${m}.history.title`)" />
         <div class="story">
           <div class="story__text">
             <h3 class="intro__title">{{ t(`${m}.history.lead`) }}</h3>
@@ -132,7 +143,7 @@ const bajkiCover = museumBooks.find((b) => b.key === 'bajki')!.cover
             <p>{{ t(`${m}.history.p2`) }}</p>
           </div>
           <div class="story__media">
-            <YoutubeVideo :id="maljutinaHistoryVideo" :title="t(`${m}.history.title`)" />
+            <YoutubeVideo :id="maljutinaHistoryVideo" :title="t(`${m}.history.video`)" />
           </div>
         </div>
       </div>
@@ -141,11 +152,12 @@ const bajkiCover = museumBooks.find((b) => b.key === 'bajki')!.cover
     <!-- 04 Поэзия: десять стихов в записи, на широком экране в две колонки -->
     <section id="poeziya" class="section section--bg2">
       <div class="container">
-        <SectionHead num="04" :title="t(`${m}.poetry.title`)" />
-        <div class="intro intro--single">
+        <SectionHead num="04" :crumb="t(`${m}.poetry.crumb`)" :title="t(`${m}.poetry.title`)" />
+        <div class="intro intro--single intro--wide">
           <h3 class="intro__title">{{ t(`${m}.poetry.lead`) }}</h3>
           <p>{{ t(`${m}.poetry.text`) }}</p>
         </div>
+        <p class="h4 tracks__head">{{ t(`${m}.poetry.listen`) }}</p>
         <VideoTracks :tracks="poems" cols />
       </div>
     </section>
@@ -154,14 +166,24 @@ const bajkiCover = museumBooks.find((b) => b.key === 'bajki')!.cover
     <section id="na-zakaz" class="section section--bg1">
       <div class="container">
         <SectionHead num="05" :crumb="t(`${m}.special.crumb`)" :title="t(`${m}.special.title`)" />
-        <div class="intro intro--single">
+        <div class="intro intro--single intro--wide">
           <p>{{ t(`${m}.special.text`) }}</p>
         </div>
         <ul class="grid-2">
           <li class="tile">
             <h4 class="tile__title">{{ t(`${m}.special.songs.title`) }}</h4>
             <p class="tile__text">{{ t(`${m}.special.songs.text`) }}</p>
-            <p class="tile__meta">{{ t(`${m}.special.songs.meta`) }}</p>
+            <!-- Кнопка «Послушать» (заказчица, 02.12.2026): записи пока нет — неактивна -->
+            <p class="tile__action">
+              <button
+                class="btn btn--sm"
+                type="button"
+                disabled
+                :title="t(`${m}.special.songs.soon`)"
+              >
+                {{ t(`${m}.special.songs.listen`) }}
+              </button>
+            </p>
           </li>
           <li class="tile">
             <h4 class="tile__title">{{ t(`${m}.special.order.title`) }}</h4>

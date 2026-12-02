@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kurale&family=Lora:ital,wght@0,400;0,500;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/style.css?v=20261201">
+  <link rel="stylesheet" href="./css/style.css?v=20261202">
 </head>
 <body>
 
@@ -83,8 +83,9 @@
     <img class="hero__bg" src="./images/restaurant-hall.jpg" alt="" data-ph="restaurant-hall.jpg">
     <div class="container page-hero__content">
       <p class="page-hero__crumb"><a href="./index.html">Главная</a> / <a href="./museum.html">Музей</a> / <a href="./museum.html#avtory">Авторы</a> / Галина Малютина</p>
-      <h1 class="page-hero__title">Галина Малютина</h1>
-      <p class="page-hero__lead">Поэтесса и писатель из Палдиски, автор «Баек из-за барной стойки»</p>
+      <!-- Тексты баннера — заказчица, 02.12.2026; имя — в крошках и в 01 -->
+      <h1 class="page-hero__title">Писательница и поэтесса</h1>
+      <p class="page-hero__lead">От правдивых баек до проникновенных стихов</p>
     </div>
   </section>
 
@@ -95,11 +96,13 @@
   <section class="section section--bg1" id="ob-avtore">
     <div class="container">
       <header class="section-head">
+        <p class="section-head__crumb">Об авторе</p>
         <h2 class="section-head__title"><span class="section-head__num">01</span> Галина Малютина</h2>
         <a class="section-head__more" href="./museum.html#avtory">Все авторы</a>
       </header>
 
-      <div class="story">
+      <!-- Портрет слева в треть ширины, как аудиогид на «Услугах» (заказчица, 02.12.2026) -->
+      <div class="story story--reverse story--third">
         <div class="story__text">
           <h3 class="intro__title">Свидетельница перемен</h3>
           <p>Галина Малютина — поэтесса и современный писатель Эстонии из города Палдиски, автор суперпопулярного сборника юмористических рассказов «Байки из-за барной стойки», стихотворения «История славного города Палдиски» и многих других стихов и рассказов.</p>
@@ -115,23 +118,24 @@
     </div>
   </section>
 
-  <!-- ============ 02 БАЙКИ ИЗ-ЗА БАРНОЙ СТОЙКИ ============ -->
+  <!-- ============ 02 ОТ ПРАВДИВЫХ БАЕК ДО ПРОНИКНОВЕННЫХ СТИХОВ ============ -->
+  <!-- Название и сноска — заказчица, 02.12.2026; название в одну строку на широком экране (--long), текст на всю колонку -->
   <section class="section section--bg2" id="bajki">
     <div class="container">
       <header class="section-head">
-        <h2 class="section-head__title"><span class="section-head__num">02</span> Байки из-за барной стойки</h2>
+        <h2 class="section-head__title section-head__title--long"><span class="section-head__num">02</span> От правдивых баек до проникновенных стихов</h2>
         <a class="section-head__more" href="#knigi">Купить книгу</a>
       </header>
 
       <!-- Справа — обложка и отрывки списком, как фрагменты аудиогида; играют в окне проигрывателя YouTube -->
-      <div class="story story--aside">
+      <div class="story story--aside story--wide-text">
         <div class="story__text">
           <h3 class="intro__title">Сборник юмористических рассказов, основанных на реальных событиях</h3>
           <p>Все эти истории произошли в Палдиски — в стенах нынешней таверны «Петровская Таможня», которая с 1989 по 2010 год носила название сауна-бар «Садко» и была любимым местом встречи не только для местных жителей, но и для моряков со всего света.</p>
           <p>Галина с юмором описывает всё, что происходило у неё на глазах, превращая суету и парадоксы эпохи в живые новеллы о времени горбачёвской перестройки, ГКЧП, развала СССР, медной лихорадки и первых годах свободной Эстонии.</p>
           <p>Книга уже вышла на трёх языках — русском, эстонском и финском, а на русском доступна и аудиоверсия в неподражаемом исполнении Виктории Гутник.</p>
           <div class="note story__note story__note--mid">
-            <p>Мы планируем издать книгу и на других языках и приглашаем к сотрудничеству не лишённых чувства юмора переводчиков.</p>
+            <p>Мы планируем издать книгу и на других языках, поэтому открыты к сотрудничеству с не лишёнными чувства юмора переводчиками. В первую очередь хотелось бы перевести книгу на английский, шведский и латышский — <a href="./contacts.html#napisat">напишите нам</a>, если хотите поучаствовать в проекте.</p>
           </div>
         </div>
 
@@ -144,9 +148,9 @@
             </div>
             <ul class="tracks__list">
               <li class="track">
-                <button class="track__play" type="button" data-youtube="sim5hUBUmlc" data-title="Отрывок из сборника" aria-label="Смотреть: Отрывок из сборника"><span class="track__icon" aria-hidden="true"></span></button>
+                <button class="track__play" type="button" data-youtube="sim5hUBUmlc" data-title="Женское счастье" aria-label="Смотреть: Женское счастье"><span class="track__icon" aria-hidden="true"></span></button>
                 <div class="track__body">
-                  <p class="track__title">Отрывок из сборника</p>
+                  <p class="track__title">Женское счастье</p>
                   <p class="track__meta">YouTube · RU</p>
                 </div>
                 <span class="track__num" aria-hidden="true">01</span>
@@ -166,11 +170,12 @@
     </div>
   </section>
 
-  <!-- ============ 03 ИСТОРИЯ СЛАВНОГО ГОРОДА ПАЛДИСКИ ============ -->
+  <!-- ============ 03 ИСТОРИЯ ГОРОДА ============ -->
   <section class="section section--bg1" id="istoriya">
     <div class="container">
       <header class="section-head">
-        <h2 class="section-head__title"><span class="section-head__num">03</span> История славного города Палдиски</h2>
+        <p class="section-head__crumb">Стихотворная летопись</p>
+        <h2 class="section-head__title"><span class="section-head__num">03</span> История города</h2>
       </header>
 
       <div class="story">
@@ -197,22 +202,24 @@
   <section class="section section--bg2" id="poeziya">
     <div class="container">
       <header class="section-head">
+        <p class="section-head__crumb">Стихи</p>
         <h2 class="section-head__title"><span class="section-head__num">04</span> Поэзия</h2>
       </header>
 
-      <div class="intro intro--single">
+      <div class="intro intro--single intro--wide">
         <h3 class="intro__title">Слова и музыка, рождающие настроение</h3>
         <p>В этом разделе можно послушать другие стихотворения автора. Особую глубину и атмосферу каждой записи придаёт музыкальное сопровождение Полины Черкасовой, выполненное специально для этого проекта.</p>
       </div>
 
-      <!-- Десять стихов в записи, на широком экране в две колонки. Ссылки и названия пришлёт заказчица -->
+      <!-- Десять стихов в записи, на широком экране в две колонки. Ссылки и названия присылает заказчица -->
+      <p class="h4 tracks__head">Послушать стихотворения</p>
       <div class="tracks tracks--cols">
         <ul class="tracks__list">
               <li class="track">
-                <button class="track__play" type="button" disabled aria-label="Первый подвиг — запись скоро"><span class="track__icon" aria-hidden="true"></span></button>
+                <button class="track__play" type="button" data-youtube="DuGYR9oekkc" data-title="Первый подвиг" aria-label="Смотреть: Первый подвиг"><span class="track__icon" aria-hidden="true"></span></button>
                 <div class="track__body">
                   <p class="track__title">Первый подвиг</p>
-                  <p class="track__meta">Стихи · запись скоро</p>
+                  <p class="track__meta">Стихи · YouTube</p>
                 </div>
                 <span class="track__num" aria-hidden="true">01</span>
               </li>
@@ -301,7 +308,7 @@
         <h2 class="section-head__title"><span class="section-head__num">05</span> Песни и стихи на заказ</h2>
       </header>
 
-      <div class="intro intro--single">
+      <div class="intro intro--single intro--wide">
         <p>Кроме прозы и поэзии, в творчестве Галины есть особые направления: строки, написанные с расчётом, чтобы когда-нибудь стать песней, и личные стихотворения к важным датам, в которых оживают семейные истории.</p>
       </div>
       <!-- Две плитки, как «Архивы и документы» в «Музее» -->
@@ -309,7 +316,8 @@
         <li class="tile">
           <h4 class="tile__title">Авторские песни</h4>
           <p class="tile__text">Пока что большинство песенных строк ждут своего музыкального воплощения, но песню «Одинокая женщина» на музыку Аллы Зохиной можно послушать уже сейчас.</p>
-          <p class="tile__meta">Запись скоро появится</p>
+          <!-- Кнопка «Послушать» (заказчица, 02.12.2026): записи пока нет — неактивна; будет ссылка — data-youtube, как у стихов -->
+          <p class="tile__action"><button class="btn btn--sm" type="button" disabled title="Запись скоро появится">Послушать</button></p>
         </li>
         <li class="tile">
           <h4 class="tile__title">Стихи на заказ</h4>
