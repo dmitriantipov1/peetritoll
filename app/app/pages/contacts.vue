@@ -90,9 +90,15 @@ const social = computed(() =>
                 </dd>
               </div>
             </dl>
-            <a v-if="c.mapUrl" class="btn" :href="c.mapUrl" target="_blank" rel="noopener">{{
-              t('contacts.openMap')
-            }}</a>
+            <a
+              v-if="c.mapUrl"
+              class="btn"
+              :href="c.mapUrl"
+              target="_blank"
+              rel="noopener"
+              data-track="directions"
+              >{{ t('contacts.openMap') }}</a
+            >
           </div>
 
           <figure class="story__media">

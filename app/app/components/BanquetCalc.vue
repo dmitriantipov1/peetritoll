@@ -21,6 +21,7 @@ const moneyOrDash = (v: number) => (v ? money(v) : '—')
 
 const { t, locale } = useI18n()
 const attribution = useAttribution()
+const { $track } = useNuxtApp()
 const localePath = useLocalePath()
 const lang = computed(() => locale.value as ContentLocale)
 
@@ -145,6 +146,7 @@ async function submit() {
       },
     })
     doneId.value = res.id
+    $track('generate_lead', { form: 'banquet' })
     fc.reset()
     await nextTick()
     done.value?.focus()

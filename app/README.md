@@ -384,6 +384,26 @@ npm test               # тесты бизнес-логики (Vitest): прав
 - WebStorm: Settings → Languages & Frameworks → JavaScript → Prettier → «Automatic Prettier
   configuration» и «Run on save»; ESLint там же, «Automatic ESLint configuration».
 
+## Google Analytics
+
+- ID — `NUXT_PUBLIC_GA_ID` (боевой — `G-3HY2T69DN7`, задать только на сервере). Пусто — GA нет, баннера
+  согласия и «Настроек cookies» в подвале тоже, CSP без доменов Google
+- согласие — cookie `pt_consent` (`all` / `necessary`, полгода), `useConsent`; баннер — `CookieBanner`
+  (в макете сайта, вид — как `.consent` прототипа), «Настройки cookies» в подвале открывают его снова
+- `plugins/analytics.client.ts`: скрипт Google ставится только после «Принять» (Consent Mode v2, базовый
+  режим, реклама запрещена); просмотры — сами, на каждую смену страницы; адрес — `cleanPageLocation`
+  (только метки UTM, ключ скачивания заменён), админка не отправляется. Отказ — `consent update` и
+  удаление `_ga`, `_ga_<ID>`. Правила — `shared/analytics.ts`, тесты — `tests/analytics.test.ts`
+- события — `useNuxtApp().$track(имя, параметры)` (без согласия — ничего): `generate_lead` с `form`
+  (формы заявок и «Написать нам»), `sign_up`, `contact_click` и `directions_click` (сам по ссылкам `tel:`,
+  `mailto:`, картам и `data-track="directions"`), `view_item`, `add_to_cart`, `begin_checkout`, `purchase`,
+  `video_start`, `audio_play`, `page_not_found`
+- проверить у себя — с ненастоящим ID, не с боевым: временный файл compose с
+  `NUXT_PUBLIC_GA_ID: G-TEST000000` для `app` и `docker compose -f docker-compose.yml -f <файл> up -d app`;
+  после — `docker compose up -d app`. Что ушло — `window.dataLayer` в консоли
+- в GA: ключевые события — `generate_lead`, `contact_click`, `directions_click`, `sign_up`, `purchase`;
+  хранение данных — 14 месяцев; свой трафик — фильтр внутреннего трафика; связь с Search Console
+
 ## Безопасность
 
 Решения и что осталось на сервер — 8.7 в требованиях.
@@ -394,7 +414,8 @@ npm test               # тесты бизнес-логики (Vitest): прав
   их не шлют и проходят). Размер тела: `/api/site/**` — до 100 КБ, остальное — до 2 МБ, загрузки —
   свои пределы. Новый внешний ресурс (скрипт, шрифт, картинка с чужого адреса) — добавить в CSP там же.
   Сейчас снаружи: шрифты Google, обложки книг `images.sumup.com`, заставки `i.ytimg.com`, проигрыватель
-  `www.youtube-nocookie.com` (frame-src)
+  `www.youtube-nocookie.com` (frame-src); с `NUXT_PUBLIC_GA_ID` — домены Google Analytics (скрипт
+  `www.googletagmanager.com`, отправка — `*.google-analytics.com`, `*.analytics.google.com`)
 - адрес гостя для ограничений — `clientIp(event)` (`server/utils/client-ip.ts`), не `getRequestIP`:
   на сервере за прокси нужен `NUXT_TRUST_PROXY=1`, без прокси — не включать
 - вход: `server/utils/login-limit.ts` — 5 неудач на почту с адреса и 20 с адреса за 15 минут

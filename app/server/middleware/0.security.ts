@@ -15,20 +15,25 @@ const isUpload = (path: string) =>
   path === '/api/admin/media' || /^\/api\/admin\/products\/\d+\/variants\/\d+\/files\//.test(path)
 
 /** Content-Security-Policy: откуда странице можно брать скрипты, стили, картинки, шрифты */
-function csp(dev: boolean, https: boolean): string {
+function csp(dev: boolean, https: boolean, ga: boolean): string {
+  // Google Analytics (8.9) — только если задан ID; сам скрипт грузится после согласия гостя
+  const gaScript = ga ? ' https://www.googletagmanager.com' : ''
+  const gaHosts = ga
+    ? ' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com'
+    : ''
   return [
     "default-src 'self'",
     // Nuxt вставляет в страницу свои встроенные скрипты (данные страницы) — пока unsafe-inline
-    `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`,
+    `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}${gaScript}`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com data:",
     // Обложки книг издательства — из SumUp-магазина, заставки видео — с YouTube (страница автора)
-    "img-src 'self' data: blob: https://images.sumup.com https://i.ytimg.com",
+    `img-src 'self' data: blob: https://images.sumup.com https://i.ytimg.com${gaHosts}`,
     // Проигрыватель YouTube без cookies — на странице Галины Малютиной, по нажатию
     'frame-src https://www.youtube-nocookie.com',
     "media-src 'self'",
     // В разработке — ещё живое обновление страниц Vite по WebSocket
-    `connect-src 'self'${dev ? ' ws: wss:' : ''}`,
+    `connect-src 'self'${dev ? ' ws: wss:' : ''}${gaHosts}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -43,7 +48,7 @@ export default defineEventHandler((event) => {
   const dev = import.meta.dev
   const https = siteUrl().startsWith('https://')
   setResponseHeaders(event, {
-    'content-security-policy': csp(dev, https),
+    'content-security-policy': csp(dev, https, !!useRuntimeConfig(event).public.gaId),
     'x-content-type-options': 'nosniff',
     'x-frame-options': dev ? 'SAMEORIGIN' : 'DENY',
     'referrer-policy': 'strict-origin-when-cross-origin',

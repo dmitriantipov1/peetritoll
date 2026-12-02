@@ -3,6 +3,7 @@
 // характеристики, «Только самовывоз» у антиквариата, «О предмете», «Ещё в лавке».
 // Несколько вариантов (печатная книга и PDF) — выбор кнопками над ценой.
 // Адрес — слаг на языке страницы; переключатель языков ведёт на этот же товар.
+import { gaItem } from '#shared/analytics'
 import type { SiteProduct } from '#shared/site-shop'
 import { formatPrice } from '#shared/money'
 import { breadcrumbLd, productLd } from '#shared/schema-org'
@@ -67,7 +68,24 @@ const paragraphs = computed(() =>
     .map((p) => p.trim())
     .filter(Boolean),
 )
-onMounted(cart.load)
+// GA (8.9): просмотр товара — и при переходе на другой товар без перезагрузки
+const { $track } = useNuxtApp()
+onMounted(() => {
+  cart.load()
+  watch(
+    () => item.value?.slug,
+    () => {
+      const p = item.value
+      if (!p) return
+      $track('view_item', {
+        currency: 'EUR',
+        value: p.priceCents / 100,
+        items: [gaItem(p)],
+      })
+    },
+    { immediate: true },
+  )
+})
 </script>
 
 <template>

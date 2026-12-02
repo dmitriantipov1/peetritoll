@@ -3,6 +3,7 @@
 // почта и согласие отдельной галочкой (8.1) → письмо со ссылкой → подписка после подтверждения.
 // Ответ один для любого адреса: «проверьте почту».
 const { t, locale } = useI18n()
+const { $track } = useNuxtApp()
 const localePath = useLocalePath()
 
 const email = ref('')
@@ -31,6 +32,7 @@ async function submit() {
       },
     })
     sentTo.value = email.value
+    $track('sign_up', { method: 'newsletter' })
     fc.reset()
     email.value = ''
     consent.value = false

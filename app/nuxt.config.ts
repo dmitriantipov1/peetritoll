@@ -88,6 +88,11 @@ export default defineNuxtConfig({
       maxAge: 60 * 60 * 12,
       cookie: { sameSite: 'lax' },
     },
+    public: {
+      // Google Analytics (8.9): NUXT_PUBLIC_GA_ID=G-3HY2T69DN7 — только на боевом сервере.
+      // Пусто (разработка) — GA не грузится и статистику не засоряет
+      gaId: '',
+    },
   },
 
   // Серверные задачи: создание владельца (server/tasks/users/create-owner.ts)

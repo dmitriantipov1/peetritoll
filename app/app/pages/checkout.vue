@@ -5,6 +5,7 @@
 // Телефон обязателен. Оплата — SumUp (5.3, 28.11.2026): заказ сохраняется «ждёт оплаты», и браузер уходит на страницу
 // оплаты SumUp; оттуда покупатель возвращается на «Заказ принят». Без онлайн-оплаты (ключей SumUp
 // нет) — сразу «Заказ принят»: оплату пришлём на почту.
+import { gaItem } from '#shared/analytics'
 import {
   carriers,
   deliveryChoices,
@@ -30,9 +31,19 @@ const { data: settings } = await useFetch<ShopSettings & { onlinePayment: boolea
   },
 )
 
+const { $track } = useNuxtApp()
 onMounted(() => {
   cart.load()
-  if (!cart.items.value.length) navigateTo(localePath('/cart'), { replace: true })
+  if (!cart.items.value.length) {
+    navigateTo(localePath('/cart'), { replace: true })
+    return
+  }
+  // GA (8.9): начали оформление
+  $track('begin_checkout', {
+    currency: 'EUR',
+    value: cart.items.value.reduce((sum, i) => sum + i.priceCents * i.qty, 0) / 100,
+    items: cart.items.value.map((i) => gaItem(i)),
+  })
 })
 
 const lines = computed(() => cart.items.value)

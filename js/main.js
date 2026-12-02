@@ -1458,3 +1458,55 @@ function filterSwap(scope, itemSelector, apply) {
     });
   }, 150);
 }
+
+// ---------- Баннер согласия на cookies (8.9, 02.12.2026) ----------
+// Эскиз для согласования с заказчицей: GA в прототипе нет, баннер только показывает вид и запоминает
+// выбор (здесь — в localStorage; в приложении — cookie pt_consent на полгода). Две кнопки одного веса:
+// отказаться так же легко, как согласиться. «Настройки cookies» в подвале открывают баннер снова.
+(() => {
+  const KEY = 'pt-consent';
+  const read = () => {
+    try { return localStorage.getItem(KEY); } catch { return null; }
+  };
+  const save = (value) => {
+    try { localStorage.setItem(KEY, value); } catch { /* приватный режим — просто не помним */ }
+  };
+
+  const box = document.createElement('section');
+  box.className = 'consent';
+  box.setAttribute('aria-label', 'Cookies');
+  box.hidden = true;
+  box.innerHTML =
+    '<div class="container consent__inner">' +
+      '<div class="consent__text">' +
+        '<p class="consent__title">Cookies на этом сайте</p>' +
+        '<p>Мы хотим понимать, как гости находят сайт и что им интересно, — для этого Google Analytics. ' +
+        'Её cookies включатся, только если вы согласитесь. Без них сайт работает так же. ' +
+        '<a href="./cookies.html">Подробнее о cookies</a></p>' +
+      '</div>' +
+      '<div class="consent__actions">' +
+        '<button class="btn btn--sm" type="button" data-consent="all">Принять</button>' +
+        '<button class="btn btn--sm" type="button" data-consent="necessary">Только необходимые</button>' +
+      '</div>' +
+    '</div>';
+  document.body.append(box);
+
+  const open = () => {
+    box.hidden = false;
+    requestAnimationFrame(() => box.classList.add('is-open'));
+  };
+  const close = () => {
+    box.classList.remove('is-open');
+    setTimeout(() => { box.hidden = true; }, 300);
+  };
+
+  box.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-consent]');
+    if (!btn) return;
+    save(btn.dataset.consent);
+    close();
+  });
+  document.querySelectorAll('[data-cookie-settings]').forEach((btn) => btn.addEventListener('click', open));
+
+  if (!read()) open();
+})();

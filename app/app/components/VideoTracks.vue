@@ -15,12 +15,15 @@ defineProps<{
 }>()
 
 const { t } = useI18n()
+const { $track } = useNuxtApp()
 const dialog = ref<HTMLDialogElement | null>(null)
 const current = ref<VideoTrack | null>(null)
 
 function open(track: VideoTrack) {
   current.value = track
   dialog.value?.showModal()
+  // GA (8.9): запустили запись
+  $track('video_start', { video_title: track.title, video_id: track.youtube })
 }
 
 function onClick(e: MouseEvent) {

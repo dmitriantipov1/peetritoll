@@ -1,6 +1,7 @@
 // Корзина магазина (как в прототипе, 14.11.2026): живёт в браузере (localStorage, ключ pt-cart-app),
 // на сервер уходит только при оформлении — там цены и наличие проверяются заново.
 // В строке — снимок товара на момент «В корзину», чтобы корзина рисовалась без запроса.
+import { gaItem } from '#shared/analytics'
 import type { SiteShopCard, SiteShopVariant } from '#shared/site-shop'
 
 export interface CartItem {
@@ -36,6 +37,8 @@ export function useCart() {
   // Корзину читаем после гидрации: на сервере её нет, иначе разметка разойдётся
   const loaded = useState('cart-loaded', () => false)
   const toast = useState<string | null>('cart-toast', () => null)
+  // Событие GA «в корзину» (8.9); без согласия гостя — ничего
+  const { $track } = useNuxtApp()
 
   function load() {
     if (loaded.value) return
@@ -83,6 +86,11 @@ export function useCart() {
       })
     save()
     toast.value = variant.label ? `${product.name} · ${variant.label}` : product.name
+    $track?.('add_to_cart', {
+      currency: 'EUR',
+      value: variant.priceCents / 100,
+      items: [gaItem({ ...product, label: variant.label, priceCents: variant.priceCents })],
+    })
   }
 
   function setQty(variantId: number, qty: number) {

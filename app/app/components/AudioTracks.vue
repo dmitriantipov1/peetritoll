@@ -11,13 +11,14 @@ export interface AudioTrack {
   seconds: number
 }
 
-defineProps<{
+const props = defineProps<{
   tracks: AudioTrack[]
   /** Полный аудиогид — кнопка «Слушать» внизу панели */
   fullUrl: string
 }>()
 
 const { t, locale } = useI18n()
+const { $track } = useNuxtApp()
 const players = ref<HTMLAudioElement[]>([])
 const playing = ref(-1)
 const now = reactive<Record<number, number>>({})
@@ -31,6 +32,9 @@ function toggle(i: number) {
   if (audio.paused) {
     players.value.forEach((a, k) => k !== i && a.pause())
     void audio.play()
+    // GA (8.9): включили фрагмент (только с начала, не после паузы)
+    if (audio.currentTime === 0)
+      $track('audio_play', { audio_key: props.tracks[i]?.key, locale: locale.value })
   } else {
     audio.pause()
   }

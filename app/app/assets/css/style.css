@@ -2791,3 +2791,46 @@ a.lang__btn { display: inline-flex; align-items: center; justify-content: center
 .tracks__head { margin-top: var(--s-4); }
 .tile__action { margin-top: var(--s-2); }
 .btn:disabled { opacity: .5; cursor: default; pointer-events: none; }
+
+/* ---------- Баннер согласия на cookies (8.9, 02.12.2026) ---------- */
+/* Внизу экрана, сайт не закрывает; светлый, с золотой линией сверху. Кнопки одного веса */
+.consent {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 60;
+  background: var(--bg-2);
+  color: var(--c-ink);
+  border-top: 2px solid var(--c-gold);
+  box-shadow: 0 -8px 24px rgba(60, 31, 12, .12);
+  transform: translateY(100%);
+  transition: transform .3s ease;
+}
+.consent.is-open { transform: none; }
+.consent__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+  padding-block: 18px;
+}
+.consent__text { max-width: 760px; font-size: 15px; line-height: 1.5; }
+.consent__title { margin-bottom: 4px; font-family: var(--f-head); font-weight: 700; font-size: 17px; }
+.consent__text a { color: var(--c-gold-text); }
+.consent__actions { display: flex; flex-wrap: wrap; gap: 10px; flex-shrink: 0; }
+.footer__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.footer__link:hover { color: var(--c-gold); }
+@media (max-width: 860px) {
+  .consent__inner { flex-direction: column; align-items: stretch; }
+  .consent__actions .btn { flex: 1 1 0; }
+}
+@media (prefers-reduced-motion: reduce) { .consent { transition: none; } }
+/* В приложении баннер появляется и уходит через <Transition name="consent"> */
+.consent.consent-enter-from, .consent.consent-leave-to { transform: translateY(100%); }

@@ -11,6 +11,7 @@ const emit = defineEmits<{ registered: [] }>()
 
 const { t, locale } = useI18n()
 const attribution = useAttribution()
+const { $track } = useNuxtApp()
 const localePath = useLocalePath()
 const { data: contacts } = await useSiteContacts()
 
@@ -60,6 +61,7 @@ async function submit() {
       },
     })
     doneId.value = res.id
+    $track('generate_lead', { form: 'event' })
     fc.reset()
     emit('registered')
     await nextTick()

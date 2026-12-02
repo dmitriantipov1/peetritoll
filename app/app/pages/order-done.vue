@@ -24,6 +24,22 @@ const state = computed(() => {
   if (o.status !== 'awaiting_payment') return 'paid'
   return o.canPay ? 'unpaid' : 'manual'
 })
+// GA (8.9): покупка — один раз на заказ; повторный показ страницы GA отбросит по номеру заказа
+const { $track } = useNuxtApp()
+onMounted(() => {
+  watch(
+    state,
+    (s) => {
+      if (s !== 'paid' || !order.value) return
+      $track('purchase', {
+        transaction_id: String(order.value.id),
+        currency: 'EUR',
+        value: order.value.totalCents / 100,
+      })
+    },
+    { immediate: true },
+  )
+})
 const heroTitle = computed(() =>
   state.value && state.value !== 'manual'
     ? t(`orderDone.${state.value}.title`)

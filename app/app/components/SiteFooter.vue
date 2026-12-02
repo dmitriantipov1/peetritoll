@@ -7,6 +7,9 @@ import { phoneDigits } from '#shared/site-contacts'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
+// «Настройки cookies» — снова открыть баннер согласия (8.9); без GA не нужны
+const { reopen } = useConsent()
+const gaId = useRuntimeConfig().public.gaId
 const year = new Date().getFullYear()
 
 const { data: c } = await useSiteContacts()
@@ -50,6 +53,12 @@ const social = computed(() =>
           © {{ year }} Tavern Peetri Toll ·
           <NuxtLink :to="localePath('/privacy')">{{ t('footer.privacy') }}</NuxtLink> ·
           <NuxtLink :to="localePath('/cookies')">{{ t('footer.cookies') }}</NuxtLink>
+          <template v-if="gaId">
+            ·
+            <button class="footer__link" type="button" @click="reopen()">
+              {{ t('footer.cookieSettings') }}
+            </button>
+          </template>
         </p>
         <ul class="social">
           <li v-for="item in social" :key="item.label">

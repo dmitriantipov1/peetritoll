@@ -49,7 +49,7 @@ export const requestStatusNames: Record<RequestStatus, string> = {
 export type RequestSource = 'site' | 'admin'
 
 /** Версия политики конфиденциальности, с которой гость согласился (8.1). Новый текст — новый номер */
-export const PRIVACY_POLICY_VERSION = '1'
+export const PRIVACY_POLICY_VERSION = '2'
 
 // ---------- Справочники полей ----------
 

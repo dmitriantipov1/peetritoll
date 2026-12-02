@@ -3,6 +3,7 @@
 // нужно хотя бы одно (заказчица, 22.11.2026),
 // сообщение, согласие. Не заявка — письмо сотрудникам и Telegram (server/api/site/message.post.ts).
 const { t, locale } = useI18n()
+const { $track } = useNuxtApp()
 const localePath = useLocalePath()
 
 const form = reactive({
@@ -33,6 +34,7 @@ async function submit() {
       body: { ...form, locale: locale.value },
     })
     sent.value = true
+    $track('generate_lead', { form: 'message' })
     fc.reset()
     Object.assign(form, { name: '', phone: '', email: '', message: '', consent: false })
     await nextTick()

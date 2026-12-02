@@ -45,7 +45,16 @@
   },
   "footer": {
     "privacy": "Конфиденциальность",
-    "cookies": "Cookies"
+    "cookies": "Cookies",
+    "cookieSettings": "Настройки cookies"
+  },
+  "consent": {
+    "label": "Cookies",
+    "title": "Cookies на этом сайте",
+    "text": "Мы хотим понимать, как гости находят сайт и что им интересно, — для этого Google Analytics. Её cookies включатся, только если вы согласитесь. Без них сайт работает так же.",
+    "more": "Подробнее о cookies",
+    "accept": "Принять",
+    "necessary": "Только необходимые"
   },
   "home": {
     "meta": "Tavern Peetri Toll — ресторан и музей в Палдиски",

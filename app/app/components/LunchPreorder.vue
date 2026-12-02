@@ -16,6 +16,7 @@ const moneyOrDash = (v: number) => (v ? money(v) : '—')
 
 const { t, locale } = useI18n()
 const attribution = useAttribution()
+const { $track } = useNuxtApp()
 const localePath = useLocalePath()
 
 // «Сейчас»: на сервере — его часы, в браузере — пересчитываем по часам гостя (страница могла
@@ -142,6 +143,7 @@ async function submit() {
       },
     })
     doneId.value = res.id
+    $track('generate_lead', { form: 'lunch' })
     fc.reset()
     await nextTick()
     done.value?.focus()

@@ -12,6 +12,7 @@ const props = defineProps<{ group: SiteGroup }>()
 
 const { t, locale } = useI18n()
 const attribution = useAttribution()
+const { $track } = useNuxtApp()
 const localePath = useLocalePath()
 
 const form = reactive({
@@ -71,6 +72,7 @@ async function submit() {
       },
     })
     doneId.value = res.id
+    $track('generate_lead', { form: 'group' })
     fc.reset()
     await nextTick()
     done.value?.focus()

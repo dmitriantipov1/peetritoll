@@ -13,6 +13,7 @@ const choice = defineModel<string>('choice', { required: true })
 
 const { t, locale } = useI18n()
 const attribution = useAttribution()
+const { $track } = useNuxtApp()
 const localePath = useLocalePath()
 
 const topics = computed(() =>
@@ -62,6 +63,7 @@ async function submit() {
       },
     })
     doneId.value = res.id
+    $track('generate_lead', { form: 'tour' })
     fc.reset()
     await nextTick()
     done.value?.focus()
