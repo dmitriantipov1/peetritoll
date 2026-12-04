@@ -23,7 +23,7 @@ export async function loadSitemapEntries(): Promise<SitemapEntry[]> {
     ...(path === '' ? { xDefault: '/' } : {}),
   }))
 
-  const [materialRows, productRows] = await Promise.all([
+  const [materialRows, productRows, authorRows] = await Promise.all([
     db.query.materials.findMany({
       where: eq(materials.state, 'published'),
       with: { translations: true, event: true },
@@ -32,6 +32,7 @@ export async function loadSitemapEntries(): Promise<SitemapEntry[]> {
       where: eq(products.state, 'published'),
       with: { translations: true, category: true, variants: true },
     }),
+    db.query.authors.findMany({ with: { translations: true } }),
   ])
 
   const materialSection = { news: 'news', event: 'events', page: null } as const
@@ -63,7 +64,17 @@ export async function loadSitemapEntries(): Promise<SitemapEntry[]> {
     return [{ paths, lastmod: p.updatedAt.toISOString() }]
   })
 
-  return [...fixed, ...fromMaterials, ...fromProducts]
+  // Авторы (7.2): на языках, где автор включён и есть свой перевод, и «Музей» показан
+  const fromAuthors = authorRows.map((a): SitemapEntry => ({
+    paths: Object.fromEntries(
+      a.translations
+        .filter((t) => a.locales.includes(t.locale) && shown('museum', t.locale))
+        .map((t) => [t.locale, `/${t.locale}/authors/${a.slug}`]),
+    ),
+    lastmod: a.updatedAt.toISOString(),
+  }))
+
+  return [...fixed, ...fromMaterials, ...fromProducts, ...fromAuthors]
 }
 
 /** Адрес сайта для полных ссылок: из настроек, в разработке — из запроса */

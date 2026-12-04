@@ -125,3 +125,20 @@ export async function loadSiteProduct(
     ),
   }
 }
+
+/**
+ * Карточки товаров по id — для блока «Книги» на странице автора (7.2): только те, что сейчас
+ * в продаже на этом языке, в порядке ids. Магазин выключен на языке — пусто
+ */
+export async function loadSiteShopCards(
+  locale: ContentLocale,
+  ids: number[],
+): Promise<SiteShopCard[]> {
+  if (!ids.length || !(await shopShown(locale))) return []
+  const { visibleCats, onSale } = await loadOnSale(locale)
+  const byId = new Map(onSale.map((p) => [p.id, p]))
+  return ids.flatMap((id) => {
+    const p = byId.get(id)
+    return p ? [toCard(p, locale, visibleCats.get(p.categoryId)!.slug)] : []
+  })
+}

@@ -6,7 +6,7 @@ import type { SectionKey } from './site-settings'
 /**
  * Разделы сайта: адрес после языка и раздел настроек, который его показывает (null — всегда).
  * Корзины, оформления, «Заказ оплачен», подписки и скачивания нет — они не для поиска;
- * из страниц авторов — только Галина Малютина (01.12.2026), остальные пока заглушки.
+ * страницы авторов — из админки «Авторы» (7.2), их собирает server/utils/sitemap.ts.
  */
 export const sitemapSections: { path: string; section: SectionKey | null }[] = [
   { path: '', section: null },
@@ -16,7 +16,6 @@ export const sitemapSections: { path: string; section: SectionKey | null }[] = [
   { path: '/banquet', section: 'banquet' },
   { path: '/group', section: 'group' },
   { path: '/museum', section: 'museum' },
-  { path: '/authors/maljutina', section: 'museum' },
   { path: '/services', section: 'services' },
   { path: '/excursions', section: 'services' },
   { path: '/audioguide', section: 'services' },

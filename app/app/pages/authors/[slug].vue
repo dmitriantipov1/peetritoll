@@ -1,55 +1,56 @@
 <script setup lang="ts">
-// Страница автора (author.html прототипа, перенесено как есть 15.11.2026): одна страница-шаблон
-// на всех авторов из «Музея» — имя и род занятий настоящие, остальное пока заглушка, как в
-// прототипе (рассказ, книги, работы, тексты подставит админка). Неизвестный автор — 404.
-import { autoDescription } from '#shared/seo'
+// Страница автора из админки «Авторы» (7.2, слой 2 — 04.12.2026): баннер, «Об авторе» и разделы
+// по порядку — работы, выставки, записи, видео, книги, свободный текст. Пустые разделы сервер
+// не отдаёт, номера идут подряд. Автор выключен на этом языке или «Музей» скрыт — 404.
+// Вид — как author-kirillov.html и author-maljutina.html прототипа.
+import type { SiteAuthor, SiteAuthorBlock } from '#shared/authors'
 import type { SiteGalleryPhoto } from '#shared/site-restaurant'
+import type { VideoTrack } from '~/components/VideoTracks.vue'
+import { formatPrice } from '#shared/money'
 
 const route = useRoute()
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 
-const author = museumAuthors.find((a) => a.slug === route.params.slug)
-if (!author) throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
-
-const name = computed(() => t(`museum.authors.items.${author.slug}.name`))
-useSeo(() => ({
-  title: name.value,
-  description: autoDescription(t(`museum.authors.items.${author.slug}.text`)),
-}))
-
-// Раздел «Музей» выключен в настройках сайта — страницы нет
-const { error: sectionOff } = await useFetch('/api/site/museum', { query: { locale } })
-if (sectionOff.value?.statusCode === 404) {
+const slug = computed(() => String(route.params.slug))
+const { data: author, error } = await useFetch<SiteAuthor>('/api/site/authors/item', {
+  query: { locale, slug },
+})
+if (error.value || !author.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
+// Адрес один на все языки; на языке, где автора нет, переключатель ведёт в «Музей»
+setLangFallback(author.value.locales, (l) => localePath('/museum', l))
 
-const books = [1, 2, 3] as const
-const works = [1, 2, 3, 4] as const
+useSeo(() => ({
+  title: author.value?.name,
+  seo: author.value?.seo,
+  image: author.value?.photo ?? author.value?.legacyPhoto,
+}))
 
-// Художник (04.12.2026, Андрей Кириллов): «Работы» с картинами вместо «Книг» и «Текстов», постеры
-// в магазине — как author-kirillov.html прототипа. Картины крупно — то же окно, что у галереи ресторана
-const artistWorks = authorWorks[author.slug as MuseumAuthorSlug]
-const isArtist = !!artistWorks
-const artPhotos = computed<SiteGalleryPhoto[]>(() =>
-  (artistWorks ?? []).map((w, i) => ({
-    id: i + 1,
+const a = computed(() => author.value!)
+/** Баннер показывает не имя — тогда имя заголовком первого раздела, иначе «Об авторе» */
+const aboutTitle = computed(() => (a.value.heroTitle ? a.value.name : t('author.about')))
+const num = (i: number) => String(i + 2).padStart(2, '0')
+const photoSrc = computed(() => a.value.photo?.url ?? a.value.legacyPhoto ?? '')
+
+// Окна с фото: картины — обычное, афиши — узкое. Ключ — номер раздела
+type Box = { open: (id: number) => void } | null
+const boxes = ref<Record<number, Box>>({})
+const photos = (b: SiteAuthorBlock): SiteGalleryPhoto[] =>
+  b.items.map((i, n) => ({
+    id: n + 1,
     categoryId: 0,
-    image: { id: w.key, url: w.src, srcset: '', width: w.width, height: w.height },
-    caption: t(`author.works.${w.key}`),
-  })),
-)
-const lightbox = ref<{ open: (id: number) => void } | null>(null)
-// Афиши выставок — своё окно, узкое, как у афиш мероприятий
-const posterPhotos = computed<SiteGalleryPhoto[]>(() =>
-  (authorPosters[author.slug as MuseumAuthorSlug] ?? []).map((w, i) => ({
-    id: i + 1,
-    categoryId: 0,
-    image: { id: w.key, url: w.src, srcset: '', width: w.width, height: w.height },
-    caption: t(`author.posters.${w.key}`),
-  })),
-)
-const posterBox = ref<{ open: (id: number) => void } | null>(null)
+    image: i.image ?? { id: '', url: i.legacyImage ?? '', srcset: '', width: 0, height: 0 },
+    caption: i.caption,
+  }))
+
+const tracks = (b: SiteAuthorBlock): VideoTrack[] =>
+  b.items.map((i) => ({
+    title: i.caption,
+    meta: i.youtube ? t('author.records.ready') : t('author.records.soon'),
+    youtube: i.youtube,
+  }))
 </script>
 
 <template>
@@ -63,190 +64,172 @@ const posterBox = ref<{ open: (id: number) => void } | null>(null)
           <NuxtLink :to="localePath('/museum') + '#avtory'">{{
             t('museum.authors.title')
           }}</NuxtLink>
+          / {{ a.name }}
         </p>
-        <h1 class="page-hero__title">{{ name }}</h1>
-        <p class="page-hero__lead">{{ t(`museum.authors.items.${author.slug}.role`) }}</p>
+        <h1 class="page-hero__title">{{ a.heroTitle || a.name }}</h1>
+        <p v-if="a.heroLead || a.role" class="page-hero__lead">{{ a.heroLead || a.role }}</p>
       </div>
     </section>
 
-    <!-- 01 Об авторе -->
+    <!-- 01 Об авторе: портрет слева в треть ширины, 3:4 -->
     <section id="ob-avtore" class="section section--bg1">
       <div class="container">
         <SectionHead
           num="01"
-          :crumb="t('museum.authors.crumb')"
-          :title="t('author.about')"
+          :crumb="a.aboutCrumb || undefined"
+          :title="aboutTitle"
           :more="{ to: localePath('/museum') + '#avtory', label: t('author.all') }"
         />
-        <!-- Портрет вертикальный — слева в треть ширины, кадр 3:4, как у Малютиной (04.12.2026) -->
         <div class="story story--reverse story--third">
           <div class="story__text">
-            <h3 class="intro__title">{{ t('author.lead') }}</h3>
-            <p>{{ t(`museum.authors.items.${author.slug}.text`) }}</p>
-            <p>{{ t('author.text2') }}</p>
-            <dl v-if="isArtist" class="facts">
-              <div v-for="f in ['who', 'works'] as const" :key="f" class="facts__row">
-                <dt>{{ t(`author.facts.${f}.title`) }}</dt>
-                <dd>{{ t(`author.artist.facts.${f}`) }}</dd>
-              </div>
-              <div class="facts__row">
-                <dt>{{ t('author.artist.showsFact') }}</dt>
-                <dd>{{ t('author.artist.facts.shows') }}</dd>
-              </div>
-            </dl>
-            <dl v-else class="facts">
-              <div v-for="f in ['who', 'works', 'langs'] as const" :key="f" class="facts__row">
-                <dt>{{ t(`author.facts.${f}.title`) }}</dt>
-                <dd>{{ t(`author.facts.${f}.text`) }}</dd>
+            <h3 v-if="a.aboutLead" class="intro__title">{{ a.aboutLead }}</h3>
+            <!-- eslint-disable-next-line vue/no-v-html -- HTML очищен при сохранении (cleanRichText) -->
+            <div v-if="a.about" class="author-text" v-html="a.about" />
+            <p v-else-if="a.summary">{{ a.summary }}</p>
+            <dl v-if="a.facts.length" class="facts">
+              <div v-for="f in a.facts" :key="f.label" class="facts__row">
+                <dt>{{ f.label }}</dt>
+                <dd>{{ f.value }}</dd>
               </div>
             </dl>
           </div>
           <figure class="story__media">
-            <PhotoFrame :src="author.photo" :alt="name" />
-            <figcaption class="quote story__quote">
-              {{ t('author.quote1') }}<br /><span class="quote__indent">{{
-                t('author.quote2')
-              }}</span>
-            </figcaption>
+            <PhotoFrame :src="photoSrc" :alt="a.name" />
+            <figcaption v-if="a.quote" class="quote story__quote">{{ a.quote }}</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- 02 Работы художника: картины целиком, по нажатию — крупно -->
-    <section v-if="isArtist" id="raboty" class="section section--bg2">
+    <section
+      v-for="(b, i) in a.blocks"
+      :key="i"
+      class="section"
+      :class="[
+        b.kind === 'books' ? 'section--shop' : i % 2 ? 'section--bg1' : 'section--bg2',
+        `author-block author-block--${b.kind}`,
+      ]"
+    >
       <div class="container">
         <SectionHead
-          num="02"
-          :crumb="t('author.artist.worksCrumb')"
-          :title="t('author.worksTitle')"
+          :num="num(i)"
+          :crumb="b.crumb || undefined"
+          :title="b.title"
+          :long="b.title.length > 36"
+          :mid="b.title.length > 22 && b.title.length <= 36"
         />
-        <ul class="gallery gallery--works">
-          <li v-for="p in artPhotos" :key="p.id">
-            <button
-              class="photo__frame gallery__open"
-              type="button"
-              :aria-label="t('restaurant.gallery.open', { caption: p.caption })"
-              @click="lightbox?.open(p.id)"
-            >
-              <img
-                :src="p.image.url"
-                :alt="p.caption"
-                :width="p.image.width"
-                :height="p.image.height"
-                loading="lazy"
-              />
-            </button>
-          </li>
-        </ul>
-        <GalleryLightbox ref="lightbox" :photos="artPhotos" />
-      </div>
-    </section>
 
-    <!-- 03 Выставки: афиши целиком, по нажатию — крупно в узком окне -->
-    <section v-if="posterPhotos.length" id="vystavki" class="section section--bg1">
-      <div class="container">
-        <SectionHead
-          num="03"
-          :crumb="t('author.artist.showsCrumb')"
-          :title="t('author.artist.showsTitle')"
-        />
-        <ul class="gallery gallery--posters">
-          <li v-for="p in posterPhotos" :key="p.id">
-            <button
-              class="photo__frame gallery__open"
-              type="button"
-              :aria-label="t('restaurant.gallery.open', { caption: p.caption })"
-              @click="posterBox?.open(p.id)"
-            >
-              <img
-                :src="p.image.url"
-                :alt="p.caption"
-                :width="p.image.width"
-                :height="p.image.height"
-                loading="lazy"
-              />
-            </button>
-          </li>
-        </ul>
-        <GalleryLightbox ref="posterBox" :photos="posterPhotos" poster />
-      </div>
-    </section>
-
-    <!-- Остальные авторы — шаблон: книги, работы, тексты -->
-    <template v-else>
-      <!-- 02 Книги -->
-      <section id="knigi" class="section section--bg2">
-        <div class="container">
-          <SectionHead
-            num="02"
-            :crumb="t('author.booksCrumb')"
-            :title="t('author.books')"
-            :more="{ to: 'https://peetritoll.sumupstore.com/tooted', label: t('museum.books.all') }"
-          />
-          <ul class="cards cards--5">
-            <li v-for="b in books" :key="b" class="card">
-              <div class="card__img">
-                <PhotoFrame :src="`/images/author-book-${b}.jpg`" :alt="t('author.bookAlt')" />
-              </div>
-              <h4 class="card__title">{{ t(`author.book${b}.title`) }}</h4>
-              <p class="card__meta">{{ t(`author.book${b}.meta`) }}</p>
-              <p class="card__desc">{{ t(`author.book${b}.desc`) }}</p>
-              <p class="card__price">0,00 €</p>
-              <a
-                class="btn btn--sm"
-                href="https://peetritoll.sumupstore.com/tooted"
-                target="_blank"
-                rel="noopener"
-                >{{ t('museum.books.buy') }}</a
+        <!-- Работы и выставки: целиком, крупно по нажатию -->
+        <template v-if="b.kind === 'works' || b.kind === 'shows'">
+          <ul class="gallery" :class="b.kind === 'works' ? 'gallery--works' : 'gallery--posters'">
+            <li v-for="p in photos(b)" :key="p.id">
+              <button
+                class="photo__frame gallery__open"
+                type="button"
+                :aria-label="t('restaurant.gallery.open', { caption: p.caption })"
+                @click="boxes[i]?.open(p.id)"
               >
+                <img
+                  :src="p.image.url"
+                  :srcset="p.image.srcset || undefined"
+                  :alt="p.caption"
+                  loading="lazy"
+                />
+              </button>
             </li>
           </ul>
-        </div>
-      </section>
+          <GalleryLightbox
+            :ref="(el) => (boxes[i] = el as Box)"
+            :photos="photos(b)"
+            :poster="b.kind === 'shows'"
+          />
+        </template>
 
-      <!-- 03 Работы -->
-      <section id="raboty" class="section section--bg1">
-        <div class="container">
-          <SectionHead num="03" :crumb="t('author.worksCrumb')" :title="t('author.worksTitle')" />
-          <div class="intro intro--single">
-            <h3 class="intro__title">{{ t('author.galleryTitle') }}</h3>
-            <p>{{ t('author.galleryText') }}</p>
+        <!-- Записи: с обложкой — текст слева, список справа; без — текст над списком -->
+        <template v-else-if="b.kind === 'records'">
+          <div v-if="b.cover || b.legacyCover" class="story story--aside story--wide-text">
+            <div class="story__text">
+              <h3 v-if="b.lead" class="intro__title">{{ b.lead }}</h3>
+              <!-- eslint-disable-next-line vue/no-v-html -- HTML очищен при сохранении -->
+              <div v-if="b.text" class="author-text" v-html="b.text" />
+            </div>
+            <div class="story__media">
+              <p v-if="b.listTitle" class="h4">{{ b.listTitle }}</p>
+              <VideoTracks :tracks="tracks(b)">
+                <div class="tracks__book">
+                  <img
+                    :src="b.cover?.url ?? b.legacyCover ?? ''"
+                    :alt="b.coverCaption"
+                    loading="lazy"
+                  />
+                  <p>{{ b.coverCaption }}</p>
+                </div>
+              </VideoTracks>
+            </div>
           </div>
-          <ul class="gallery">
-            <li v-for="w in works" :key="w">
-              <PhotoFrame :src="`/images/author-work-${w}.jpg`" :alt="t('author.workAlt')" />
-            </li>
-          </ul>
-        </div>
-      </section>
+          <template v-else>
+            <div v-if="b.lead || b.text" class="intro intro--single intro--wide">
+              <h3 v-if="b.lead" class="intro__title">{{ b.lead }}</h3>
+              <!-- eslint-disable-next-line vue/no-v-html -- HTML очищен при сохранении -->
+              <div v-if="b.text" class="author-text" v-html="b.text" />
+            </div>
+            <p v-if="b.listTitle" class="h4 tracks__head">{{ b.listTitle }}</p>
+            <VideoTracks :tracks="tracks(b)" :cols="b.items.length > 4" />
+          </template>
+        </template>
 
-      <!-- 04 Тексты -->
-      <section id="teksty" class="section section--bg2">
-        <div class="container">
-          <SectionHead num="04" :crumb="t('author.textsCrumb')" :title="t('author.texts')" />
-          <ul class="grid-2">
-            <li v-for="x in [1, 2] as const" :key="x" class="review">
-              <p class="review__text">{{ t(`author.excerpt${x}`) }}</p>
-              <p class="review__source">{{ t('author.excerptSource') }}</p>
-            </li>
-          </ul>
-          <div class="cta-row">
-            <p class="quote">
-              {{ t('author.shopQuote1') }}<br /><span class="quote__indent">{{
-                t('author.shopQuote2')
-              }}</span>
-            </p>
-            <a
-              class="btn btn--red"
-              href="https://peetritoll.sumupstore.com/tooted"
-              target="_blank"
-              rel="noopener"
-              >{{ t('author.toShop') }}</a
-            >
+        <!-- Видео: текст слева, заставка ролика справа -->
+        <div v-else-if="b.kind === 'video'" class="story">
+          <div class="story__text">
+            <h3 v-if="b.lead" class="intro__title">{{ b.lead }}</h3>
+            <!-- eslint-disable-next-line vue/no-v-html -- HTML очищен при сохранении -->
+            <div v-if="b.text" class="author-text" v-html="b.text" />
+          </div>
+          <div class="story__media">
+            <YoutubeVideo :id="b.youtube!" :title="b.lead || b.title" />
           </div>
         </div>
-      </section>
-    </template>
+
+        <!-- Книги — карточки магазина, только те, что в продаже на этом языке -->
+        <ul v-else-if="b.kind === 'books'" class="products">
+          <li v-for="p in b.books" :key="p.id" class="product">
+            <div class="product__img">
+              <img
+                v-if="p.photo"
+                :src="p.photo.url"
+                :srcset="p.photo.srcset"
+                sizes="(max-width: 640px) 50vw, 280px"
+                :alt="p.name"
+                loading="lazy"
+              />
+            </div>
+            <div class="product__body">
+              <p v-if="p.lead" class="product__cat">{{ p.lead }}</p>
+              <h3 class="product__name">
+                <NuxtLink class="product__link" :to="localePath(`/shop/${p.slug}`)">{{
+                  p.name
+                }}</NuxtLink>
+              </h3>
+            </div>
+            <div class="product__foot">
+              <p class="product__price">
+                <template v-if="p.priceFrom">{{ t('shop.from') }} </template
+                >{{ formatPrice(p.priceCents) }}
+              </p>
+              <NuxtLink class="btn btn--sm" :to="localePath(`/shop/${p.slug}`)">{{
+                t('museum.books.buy')
+              }}</NuxtLink>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Свободный раздел -->
+        <div v-else class="intro intro--single intro--wide">
+          <h3 v-if="b.lead" class="intro__title">{{ b.lead }}</h3>
+          <!-- eslint-disable-next-line vue/no-v-html -- HTML очищен при сохранении -->
+          <div v-if="b.text" class="author-text" v-html="b.text" />
+        </div>
+      </div>
+    </section>
   </div>
 </template>

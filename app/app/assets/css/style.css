@@ -2866,3 +2866,15 @@ a.lang__btn { display: inline-flex; align-items: center; justify-content: center
   .lightbox__figure { transition: opacity .16s ease; }
   .lightbox.is-swapping .lightbox__figure { opacity: 0; }
 }
+
+/* ---------- Страница автора из админки (7.2, 04.12.2026): текст из редактора ---------- */
+.author-text p { margin-bottom: var(--s-3); max-width: 62ch; }
+.story--wide-text .author-text p, .intro--wide .author-text p { max-width: none; }
+.author-text h2, .author-text h3 { font-family: var(--f-head); font-weight: 700; font-size: 19px; margin: var(--s-4) 0 8px; }
+.author-text a { color: var(--c-gold-text); }
+.author-text ul, .author-text ol { margin: 0 0 var(--s-3) 1.2em; }
+/* Цитата в редакторе — сноска, как у «Баек» */
+.author-text blockquote { margin: var(--s-3) 0; padding: var(--s-3); border-left: 3px solid var(--c-gold); background: var(--bg-2); }
+.section--bg2 .author-text blockquote { background: var(--bg-1); }
+.author-text blockquote p:last-child { margin-bottom: 0; }
+.author-text > :last-child { margin-bottom: 0; }

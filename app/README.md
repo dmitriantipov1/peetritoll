@@ -34,8 +34,7 @@ docker compose up
 | `/et/services`, `/en/services`, `/ru/services`       | «Экскурсии и поездки»: экскурсии, гиды, аудиогид, радиогиды, Pakri Express (если включён), банкетный зал, заявка «Экскурсия» (`/api/site/services`, `/api/site/requests`)       |
 | `/et/about`, `/en/about`, `/ru/about`                | «О нас»: семья, история здания и Палдиски, новости из базы, спонсоры и партнёры                                                                                                 |
 | `/et/museum`, `/en/museum`, `/ru/museum`             | «Музей»: выставка, экспонаты, визит, мероприятия из базы, архивы, книги (SumUp), авторы                                                                                         |
-| `/ru/authors/kirillov` и т. д.                       | страница автора — шаблон (авторы — `app/utils/museum.ts`); у художника (Кириллов) — «Работы» и «Выставки» вместо книг и текстов (`authorWorks`, `authorPosters`)                |
-| `/ru/authors/maljutina`                              | Галина Малютина — своя страница: тексты в переводах (`author.maljutina.*`), записи на YouTube — `app/utils/museum.ts`, `VideoTracks`, `YoutubeVideo`                            |
+| `/ru/authors/<slug>`                                 | страница автора из админки «Авторы»: «Об авторе» и разделы-блоки (`pages/authors/[slug].vue`, `/api/site/authors/item`)                                                         |
 | `/et/shop`, `/en/shop`, `/ru/shop`                   | магазин «Музейная лавка»: фильтр по категориям, карточки из базы, «В корзину»; `#books` — сразу категория                                                                       |
 | `/ru/shop/<slug>`                                    | страница товара: фото, варианты, цена, характеристики, «Ещё в лавке»                                                                                                            |
 | `/ru/cart`                                           | корзина (в браузере, localStorage)                                                                                                                                              |
@@ -329,7 +328,12 @@ Hosted Checkout (5.3 в требованиях): покупатель плати
   можно загрузить пачкой. Разделы сворачиваются (у сохранённого автора — свёрнуты, в заголовке — что внутри);
   раздел с ошибкой при сохранении раскрывается сам
 - перенос из кода: `docker compose exec app npx nuxi task run seed:authors` — заводит автора, только если
-  адрес свободен. Сайт («Музей», `/authors/*`) пока берёт авторов из `app/utils/museum.ts` — слой 2
+  адрес свободен
+- сайт (слой 2): «Музей» — `/api/site/authors`, страница `/authors/<slug>` — `/api/site/authors/item`
+  (`loadSiteAuthors`, `loadSiteAuthor`; книги — `loadSiteShopCards`), страница — `pages/authors/[slug].vue`;
+  пустые разделы сервер не отдаёт (`isEmptyBlock`), тексты — `pickLocalized`. Выключен на языке или «Музей»
+  скрыт — 404. Карта сайта — авторы из базы. Все авторы, и Малютина, — на этих блоках (слой 3); в коде
+  (`app/utils/museum.ts`, переводы) авторов больше нет — только книги издательства «Музея»
 
 ## Галерея
 

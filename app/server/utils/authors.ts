@@ -1,7 +1,7 @@
 // Авторы «Музея» (7.2, решение 04.12.2026): список для админки, сохранение целиком (автор, тексты,
 // блоки и их элементы), удаление и книги для блока «Книги». Доступно в серверном коде без импорта.
 // Сохранение заменяет блоки и элементы: ссылок на них снаружи нет.
-import { asc, eq, inArray, max, ne, and } from 'drizzle-orm'
+import { and, arrayContains, asc, eq, inArray, max, ne } from 'drizzle-orm'
 import {
   authorBlockItems,
   authorBlocks,
@@ -12,15 +12,22 @@ import {
   productTranslations,
 } from '../db/schema'
 import {
+  authorBlockKindInfo,
   blockItemType,
+  isEmptyBlock,
+  pickLocalized,
   type AdminAuthor,
   type AdminAuthorBlock,
   type AuthorBookOption,
   type AuthorInput,
   type AuthorTexts,
+  type SiteAuthor,
+  type SiteAuthorBlock,
+  type SiteAuthorCard,
 } from '#shared/authors'
+import { autoDescription } from '#shared/seo'
 import type { Localized } from '#shared/menu'
-import { contentLocales, type ContentLocale } from '#shared/locales'
+import { contentLocales, pickTranslation, type ContentLocale } from '#shared/locales'
 import { toMediaImage } from '#shared/media'
 
 type Db = ReturnType<typeof useDb>
@@ -256,4 +263,109 @@ export async function deleteAuthor(id: number) {
     .where(eq(authors.id, id))
     .returning({ id: authors.id })
   if (!row) throw createError({ statusCode: 404, message: 'Автор не найден' })
+}
+
+// ---------- Сайт ----------
+
+/** Раздел «Музей» показывается на этом языке */
+async function museumShown(locale: ContentLocale) {
+  const { museum } = await readSections()
+  return museum.enabled && museum.locales[locale]
+}
+
+/** Авторы для «Музея» в порядке из админки — только включённые на этом языке */
+export async function loadSiteAuthors(locale: ContentLocale): Promise<SiteAuthorCard[]> {
+  if (!(await museumShown(locale))) return []
+  const rows = await useDb().query.authors.findMany({
+    where: arrayContains(authors.locales, [locale]),
+    orderBy: [asc(authors.sort), asc(authors.id)],
+    with: { translations: true, photo: true },
+  })
+  return rows.flatMap((a) => {
+    const t = pickTranslation(a.translations, locale)
+    if (!t) return []
+    return [
+      {
+        slug: a.slug,
+        name: t.name,
+        role: t.role,
+        photo: a.photo ? toMediaImage(a.photo) : null,
+        legacyPhoto: a.photo ? null : a.legacyPhoto,
+      },
+    ]
+  })
+}
+
+/** Страница автора на языке; нет автора, выключен на языке или «Музей» скрыт — null */
+export async function loadSiteAuthor(
+  slug: string,
+  locale: ContentLocale,
+): Promise<SiteAuthor | null> {
+  if (!(await museumShown(locale))) return null
+  const [row] = (await findAll()).filter((a) => a.slug === slug)
+  if (!row || !row.locales.includes(locale)) return null
+  const t = pickTranslation(row.translations, locale)
+  if (!t) return null
+
+  const productIds = row.blocks.flatMap((b) =>
+    b.kind === 'books' ? b.items.flatMap((i) => (i.productId ? [i.productId] : [])) : [],
+  )
+  const cards = await loadSiteShopCards(locale, [...new Set(productIds)])
+  const cardById = new Map(cards.map((c) => [c.id, c]))
+
+  const blocks = row.blocks
+    .map((b): SiteAuthorBlock => {
+      const bt = pickLocalized(b.texts, locale) ?? {}
+      return {
+        kind: b.kind,
+        crumb: bt.crumb ?? '',
+        title: bt.title || authorBlockKindInfo[b.kind].name,
+        lead: bt.lead ?? '',
+        text: bt.text ?? '',
+        listTitle: bt.listTitle ?? '',
+        cover: b.cover ? toMediaImage(b.cover) : null,
+        legacyCover: b.cover ? null : b.legacyCover,
+        coverCaption: pickLocalized(b.coverCaption, locale) ?? '',
+        youtube: b.youtube,
+        items:
+          b.kind === 'books'
+            ? []
+            : b.items.map((i) => ({
+                image: i.media ? toMediaImage(i.media) : null,
+                legacyImage: i.media ? null : i.legacyImage,
+                youtube: i.youtube,
+                caption: pickLocalized(i.caption, locale) ?? '',
+              })),
+        books:
+          b.kind === 'books'
+            ? b.items.flatMap((i) => {
+                const card = i.productId ? cardById.get(i.productId) : undefined
+                return card ? [card] : []
+              })
+            : [],
+      }
+    })
+    .filter((b) => !isEmptyBlock(b))
+
+  return {
+    slug: row.slug,
+    name: t.name,
+    role: t.role,
+    photo: row.photo ? toMediaImage(row.photo) : null,
+    legacyPhoto: row.photo ? null : row.legacyPhoto,
+    summary: t.summary,
+    heroTitle: t.heroTitle,
+    heroLead: t.heroLead,
+    aboutCrumb: t.aboutCrumb,
+    aboutLead: t.aboutLead,
+    about: t.about,
+    quote: t.quote,
+    facts: t.facts,
+    seo: {
+      title: t.seoTitle || null,
+      description: t.seoDescription || autoDescription(t.summary, t.about),
+    },
+    blocks,
+    locales: contentLocales.filter((l) => row.locales.includes(l)),
+  }
 }

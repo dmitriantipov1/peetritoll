@@ -5,6 +5,8 @@ import { z } from 'zod'
 import { contentLocales, type ContentLocale } from './locales'
 import type { Localized } from './menu'
 import type { MediaImage } from './media'
+import type { SiteSeo } from './seo'
+import type { SiteShopCard } from './site-shop'
 
 // ---------- Блоки ----------
 
@@ -211,3 +213,75 @@ export const authorInputSchema = z
     path: ['texts'],
   })
 export type AuthorInput = z.infer<typeof authorInputSchema>
+
+// ---------- Сайт ----------
+
+/** Карточка автора в «Музее»: тексты уже на языке страницы (иначе эстонский, иначе любой) */
+export interface SiteAuthorCard {
+  slug: string
+  name: string
+  role: string
+  photo: MediaImage | null
+  legacyPhoto: string | null
+}
+
+export interface SiteAuthorItem {
+  image: MediaImage | null
+  legacyImage: string | null
+  youtube: string | null
+  caption: string
+}
+
+/** Раздел страницы на языке страницы. Пустые разделы сервер не отдаёт */
+export interface SiteAuthorBlock {
+  kind: AuthorBlockKind
+  crumb: string
+  title: string
+  lead: string
+  /** HTML из редактора, уже очищенный при сохранении */
+  text: string
+  listTitle: string
+  cover: MediaImage | null
+  legacyCover: string | null
+  coverCaption: string
+  youtube: string | null
+  items: SiteAuthorItem[]
+  /** Книги — карточки магазина, только те, что в продаже на этом языке */
+  books: SiteShopCard[]
+}
+
+export interface SiteAuthor extends SiteAuthorCard {
+  summary: string
+  heroTitle: string
+  heroLead: string
+  aboutCrumb: string
+  aboutLead: string
+  about: string
+  quote: string
+  facts: AuthorFact[]
+  seo: SiteSeo
+  blocks: SiteAuthorBlock[]
+  /** На каких языках страница есть — для переключателя языков */
+  locales: ContentLocale[]
+}
+
+/** Текст на языке страницы из jsonb по языкам: свой, иначе эстонский, иначе любой */
+export function pickLocalized<T>(values: Localized<T>, locale: ContentLocale): T | undefined {
+  return values[locale] ?? values.et ?? Object.values(values).find((v) => v !== undefined)
+}
+
+/** Раздел пустой — на сайте его нет */
+export function isEmptyBlock(b: SiteAuthorBlock): boolean {
+  switch (b.kind) {
+    case 'works':
+    case 'shows':
+    case 'records':
+      return !b.items.length
+    case 'books':
+      return !b.books.length
+    case 'video':
+      return !b.youtube
+    case 'text':
+      return !b.text && !b.lead
+  }
+}

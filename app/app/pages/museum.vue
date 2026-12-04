@@ -2,8 +2,9 @@
 // «Музей живой истории» (museum.html прототипа, перенесено как есть 15.11.2026): выставка,
 // экспонаты, визит, мероприятия (из базы — тот же блок, что на главной; раздел выключен —
 // блока нет, номера сдвигаются), архивы, книги издательства (как в прототипе — со ссылками
-// в SumUp-магазин), авторы со страницами-шаблонами. Тексты — в переводах (пока русские).
+// в SumUp-магазин), авторы — из админки «Авторы» (7.2, 04.12.2026). Тексты — в переводах (пока русские).
 import type { SiteEvents } from '#shared/site-events'
+import type { SiteAuthorCard } from '#shared/authors'
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
@@ -23,6 +24,12 @@ const { data: events } = await useFetch<SiteEvents | null>('/api/site/events', {
   default: () => null,
 })
 
+// Авторы — из админки («Авторы», 7.2): порядок оттуда, только включённые на этом языке
+const { data: authors } = await useFetch<SiteAuthorCard[]>('/api/site/authors', {
+  query: { locale },
+  default: () => [],
+})
+
 // Номера разделов по порядку показанных
 const order = computed(() =>
   [
@@ -32,7 +39,7 @@ const order = computed(() =>
     events.value && 'events',
     'archives',
     'books',
-    'authors',
+    authors.value.length && 'authors',
   ].filter(Boolean),
 )
 const num = (key: string) => String(order.value.indexOf(key) + 1).padStart(2, '0')
@@ -224,8 +231,8 @@ const visitFacts = ['where', 'when', 'ticket', 'labels', 'tour'] as const
       </div>
     </section>
 
-    <!-- Авторы -->
-    <section id="avtory" class="section section--bg1">
+    <!-- Авторы — из админки; ни одного на этом языке — раздела нет -->
+    <section v-if="authors.length" id="avtory" class="section section--bg1">
       <div class="container">
         <SectionHead
           :num="num('authors')"
@@ -239,18 +246,18 @@ const visitFacts = ['where', 'when', 'ticket', 'labels', 'tour'] as const
         <!-- Четыре автора карточками, как гиды на «Услугах»: фото, имя, профессия курсивом, «Подробнее»;
              описаний, цитаты и кнопки «Заказать экскурсию» внизу нет (заказчица, 23.11.2026) -->
         <ul class="guides" :aria-label="t('museum.authors.title')">
-          <li v-for="a in museumAuthors" :key="a.slug" class="guide">
+          <li v-for="a in authors" :key="a.slug" class="guide">
             <NuxtLink
               class="author__photo"
               :to="localePath(`/authors/${a.slug}`)"
               tabindex="-1"
               aria-hidden="true"
             >
-              <PhotoFrame :src="a.photo" :alt="t(`museum.authors.items.${a.slug}.name`)" />
+              <PhotoFrame :src="a.photo?.url ?? a.legacyPhoto ?? ''" :alt="a.name" />
             </NuxtLink>
             <div class="guide__body">
-              <h3 class="guide__name">{{ t(`museum.authors.items.${a.slug}.name`) }}</h3>
-              <p class="guide__role">{{ t(`museum.authors.items.${a.slug}.role`) }}</p>
+              <h3 class="guide__name">{{ a.name }}</h3>
+              <p class="guide__role">{{ a.role }}</p>
               <NuxtLink class="link-caps" :to="localePath(`/authors/${a.slug}`)">{{
                 t('museum.authors.more')
               }}</NuxtLink>

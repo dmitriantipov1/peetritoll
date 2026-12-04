@@ -1,6 +1,6 @@
 // Авторы «Музея» (7.2): ссылки YouTube и проверка формы
 import { describe, expect, it } from 'vitest'
-import { authorInputSchema, youtubeId } from '../shared/authors'
+import { authorInputSchema, isEmptyBlock, pickLocalized, youtubeId } from '../shared/authors'
 
 describe('ссылка YouTube', () => {
   it('id из любой ссылки на ролик', () => {
@@ -76,5 +76,41 @@ describe('форма автора', () => {
     expect(authorInputSchema.safeParse(withRecord('DuGYR9oekkc')).success).toBe(true)
     expect(authorInputSchema.safeParse(withRecord(null)).success).toBe(true)
     expect(authorInputSchema.safeParse(withRecord('https://youtu.be/x')).success).toBe(false)
+  })
+})
+
+describe('страница автора на сайте', () => {
+  it('текст на языке страницы: свой, иначе эстонский, иначе любой', () => {
+    expect(pickLocalized({ ru: 'Работы', et: 'Tööd' }, 'ru')).toBe('Работы')
+    expect(pickLocalized({ ru: 'Работы', et: 'Tööd' }, 'en')).toBe('Tööd')
+    expect(pickLocalized({ ru: 'Работы' }, 'en')).toBe('Работы')
+    expect(pickLocalized({}, 'en')).toBeUndefined()
+  })
+
+  it('пустой раздел не показывается', () => {
+    const b = {
+      kind: 'works' as const,
+      crumb: '',
+      title: 'Работы',
+      lead: '',
+      text: '',
+      listTitle: '',
+      cover: null,
+      legacyCover: null,
+      coverCaption: '',
+      youtube: null,
+      items: [],
+      books: [],
+    }
+    expect(isEmptyBlock(b)).toBe(true)
+    expect(isEmptyBlock({ ...b, kind: 'video' })).toBe(true)
+    expect(isEmptyBlock({ ...b, kind: 'video', youtube: 'Qe0nLjbjo9k' })).toBe(false)
+    expect(isEmptyBlock({ ...b, kind: 'text', lead: 'Песни на заказ' })).toBe(false)
+    expect(
+      isEmptyBlock({
+        ...b,
+        items: [{ image: null, legacyImage: '/images/x.jpg', youtube: null, caption: '' }],
+      }),
+    ).toBe(false)
   })
 })
