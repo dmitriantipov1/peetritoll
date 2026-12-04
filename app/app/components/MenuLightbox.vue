@@ -19,9 +19,11 @@ function open(id: number) {
   dialog.value?.showModal()
 }
 
+// Листание — с плавной сменой фото (usePhotoSwap)
+const { swapping, swap } = usePhotoSwap(dialog)
 function step(by: number) {
   const n = props.dishes.length
-  current.value = (current.value + by + n) % n
+  swap(() => (current.value = (current.value + by + n) % n))
 }
 
 function onKey(e: KeyboardEvent) {
@@ -41,7 +43,7 @@ defineExpose({ open })
   <dialog
     ref="dialog"
     class="lightbox lightbox--dish"
-    :class="{ 'is-single': dishes.length < 2 }"
+    :class="{ 'is-single': dishes.length < 2, 'is-swapping': swapping }"
     aria-labelledby="lightbox-name"
     @keydown="onKey"
     @click="onClick"

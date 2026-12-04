@@ -3,7 +3,11 @@
 // Стрелки и ← → листают фото, которые сейчас видны (с учётом фильтра); Esc и клик мимо закрывают.
 import type { SiteGalleryPhoto } from '#shared/site-restaurant'
 
-const props = defineProps<{ photos: SiteGalleryPhoto[] }>()
+const props = defineProps<{
+  photos: SiteGalleryPhoto[]
+  /** Афиши — узкое окно (.lightbox--poster), как у афиш мероприятий */
+  poster?: boolean
+}>()
 
 const { t } = useI18n()
 const dialog = ref<HTMLDialogElement | null>(null)
@@ -17,9 +21,11 @@ function open(id: number) {
   dialog.value?.showModal()
 }
 
+// Листание — с плавной сменой фото (usePhotoSwap)
+const { swapping, swap } = usePhotoSwap(dialog)
 function step(by: number) {
   const n = props.photos.length
-  current.value = (current.value + by + n) % n
+  swap(() => (current.value = (current.value + by + n) % n))
 }
 
 function onKey(e: KeyboardEvent) {
@@ -38,7 +44,7 @@ defineExpose({ open })
   <dialog
     ref="dialog"
     class="lightbox"
-    :class="{ 'is-single': photos.length < 2 }"
+    :class="{ 'is-single': photos.length < 2, 'lightbox--poster': poster, 'is-swapping': swapping }"
     :aria-label="photo?.caption || t('restaurant.gallery.photo')"
     @keydown="onKey"
     @click="onClick"

@@ -76,6 +76,24 @@ document.querySelectorAll('img[data-ph]').forEach((img) => {
 
 // Фото блюда крупно: клик по миниатюре в меню открывает окно с фото, названием и ценой.
 // Стрелки листают блюда, у которых есть фото; Esc и клик мимо окна закрывают.
+// Смена фото в открытом окне (04.12.2026): старое гаснет, новое проявляется, когда загрузилось.
+// Окно ещё закрыто или «уменьшить движение» — сразу. Открытие и закрытие окна — в style.css
+const calmMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function swapPhoto(box, update) {
+  if (!box.open || calmMotion.matches) { update(); return; }
+  clearTimeout(box.swapTimer);
+  box.classList.add('is-swapping');
+  box.swapTimer = setTimeout(() => {
+    update();
+    const img = box.querySelector('.lightbox__img');
+    const done = () => box.classList.remove('is-swapping');
+    if (img && !img.complete) {
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    } else done();
+  }, 160);
+}
+
 const lightbox = document.querySelector('.lightbox');
 if (lightbox) {
   const thumbs = document.querySelectorAll('.menu-root .dish__img');
@@ -88,6 +106,10 @@ if (lightbox) {
 
   function show(i) {
     current = (i + list.length) % list.length;
+    swapPhoto(lightbox, fill);
+  }
+
+  function fill() {
     const dish = list[current].closest('.dish');
     const photo = list[current].querySelector('img');
     const desc = dish.querySelector('.dish__desc');
@@ -326,15 +348,18 @@ document.querySelectorAll('.gallery, [data-zoom]').forEach((gallery) => {
   function show(i) {
     current = (i + list.length) % list.length;
     const img = list[current].querySelector('img');
-    box.querySelector('.lightbox__img').src = img.currentSrc || img.src;
-    box.querySelector('.lightbox__img').alt = img.alt;
-    box.querySelector('.lightbox__name').textContent = img.alt;
+    swapPhoto(box, () => {
+      box.querySelector('.lightbox__img').src = img.currentSrc || img.src;
+      box.querySelector('.lightbox__img').alt = img.alt;
+      box.querySelector('.lightbox__name').textContent = img.alt;
+    });
   }
 
   function open(frame) {
     if (!box) {
       box = document.createElement('dialog');
-      box.className = 'lightbox';
+      // Афиши (.gallery--posters, страница художника) — узкое окно, как у афиш мероприятий
+      box.className = gallery.classList.contains('gallery--posters') ? 'lightbox lightbox--poster' : 'lightbox';
       box.setAttribute('aria-label', 'Фото из галереи');
       box.innerHTML = '<button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Предыдущее фото">‹</button>'
         + '<button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Следующее фото">›</button>'

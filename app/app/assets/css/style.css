@@ -2834,3 +2834,33 @@ a.lang__btn { display: inline-flex; align-items: center; justify-content: center
 @media (prefers-reduced-motion: reduce) { .consent { transition: none; } }
 /* В приложении баннер появляется и уходит через <Transition name="consent"> */
 .consent.consent-enter-from, .consent.consent-leave-to { transform: translateY(100%); }
+
+/* Работы художника (страница Андрея Кириллова, 04.12.2026): картины целиком, без обрезки, по две в ряд */
+.gallery--works { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); align-items: start; }
+.gallery--works .photo__frame { aspect-ratio: auto; }
+.gallery--works .photo__frame:hover img { transform: none; }
+@media (max-width: 640px) { .gallery--works { grid-template-columns: 1fr; } }
+/* Афиши выставок художника: целиком, по четыре в ряд, на планшете — по два */
+.gallery--posters { gap: var(--s-3); align-items: start; }
+.gallery--posters .photo__frame { aspect-ratio: auto; }
+.gallery--posters .photo__frame:hover img { transform: none; }
+
+/* ---------- Окно с фото открывается, закрывается и листается плавно (04.12.2026) ---------- */
+/* Блюда, галерея, картины, афиши, видео: окно проявляется и чуть поднимается, затемнение — вместе с ним.
+   Закрытие плавное там, где браузер это умеет (transition-behavior: allow-discrete), иначе — сразу */
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox,
+  .lightbox::backdrop {
+    transition: opacity .28s ease, transform .28s cubic-bezier(.2, .7, .2, 1),
+      overlay .28s allow-discrete, display .28s allow-discrete;
+  }
+  .lightbox:not([open]) { opacity: 0; transform: translateY(14px) scale(.97); }
+  .lightbox:not([open])::backdrop { opacity: 0; }
+  @starting-style {
+    .lightbox[open] { opacity: 0; transform: translateY(14px) scale(.97); }
+    .lightbox[open]::backdrop { opacity: 0; }
+  }
+  /* Смена фото стрелками: гаснет и проявляется (usePhotoSwap) */
+  .lightbox__figure { transition: opacity .16s ease; }
+  .lightbox.is-swapping .lightbox__figure { opacity: 0; }
+}

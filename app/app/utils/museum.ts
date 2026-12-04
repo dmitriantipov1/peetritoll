@@ -12,6 +12,34 @@ export const museumAuthors = [
 ] as const
 export type MuseumAuthorSlug = (typeof museumAuthors)[number]['slug']
 
+/**
+ * Работы художника (04.12.2026): у кого они есть, страница автора — «Работы» с картинами вместо
+ * «Книг» и «Текстов» шаблона и «Выставки» — афиши (authorPosters). Подпись — в переводах author.works.<ключ>.
+ * Картины целиком, без обрезки (.gallery--works), по нажатию — крупно
+ */
+export const authorWorks: Partial<
+  Record<MuseumAuthorSlug, { key: string; src: string; width: number; height: number }[]>
+> = {
+  kirillov: [
+    { key: 'peter', src: '/images/kirillov-work-1.jpg', width: 1400, height: 931 },
+    { key: 'tallinn', src: '/images/kirillov-work-2.jpg', width: 1400, height: 926 },
+    { key: 'sign', src: '/images/kirillov-work-3.jpg', width: 1400, height: 986 },
+    { key: 'gate', src: '/images/kirillov-work-4.jpg', width: 1400, height: 962 },
+  ],
+}
+
+/** Афиши выставок художника (04.12.2026): раздел «Выставки» на его странице. Подпись — author.posters.<ключ> */
+export const authorPosters: Partial<
+  Record<MuseumAuthorSlug, { key: string; src: string; width: number; height: number }[]>
+> = {
+  kirillov: [
+    { key: 'graafika', src: '/images/kirillov-poster-1.jpg', width: 919, height: 1300 },
+    { key: 'lisaku', src: '/images/kirillov-poster-2.jpg', width: 919, height: 1300 },
+    { key: 'portraits', src: '/images/kirillov-poster-3.jpg', width: 919, height: 1300 },
+    { key: 'tallinn', src: '/images/kirillov-poster-4.jpg', width: 919, height: 1300 },
+  ],
+}
+
 /** Книги издательства — как в прототипе: обложки и «Купить» из SumUp-магазина заказчицы */
 export const museumBooks = [
   {
