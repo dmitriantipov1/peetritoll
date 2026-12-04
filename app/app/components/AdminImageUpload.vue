@@ -13,6 +13,8 @@ const props = defineProps<{
   alt: string
   /** Узкая колонка: картинка над областью загрузки, а не слева */
   compact?: boolean
+  /** Уже этого — предупреждаем, что будет мыльным; маленькой картинке (обложка над списком) хватит меньше */
+  goodWidth?: number
 }>()
 
 const input = ref<HTMLInputElement>()
@@ -90,7 +92,11 @@ function clear() {
         />
       </div>
     </div>
-    <p v-if="image && image.width < GOOD_WIDTH" class="adm-note adm-danger" style="margin-top: 8px">
+    <p
+      v-if="image && image.width < (goodWidth ?? GOOD_WIDTH)"
+      class="adm-note adm-danger"
+      style="margin-top: 8px"
+    >
       Фото маленькое ({{ image.width }}×{{ image.height }}) — на сайте будет мыльным. Загрузите
       крупнее, лучше от 1200 px.
     </p>

@@ -2782,6 +2782,8 @@ a.lang__btn { display: inline-flex; align-items: center; justify-content: center
 /* Длинное название раздела — в одну строку на широком экране, ниже переносится как обычно */
 @media (min-width: 1025px) {
   .section-head__title--long { font-size: min(44px, calc(3.6vw - 8px)); }
+  /* Название средней длины («Книги нашего издательства», 04.12.2026) — чуть мельче, тоже в одну строку */
+  .section-head__title--mid { font-size: min(68px, calc(5.3vw - 8px)); }
 }
 /* Текст рядом с панелью — на всю ширину своей колонки */
 .story--wide-text .story__text p { max-width: none; }

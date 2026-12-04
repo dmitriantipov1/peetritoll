@@ -1,7 +1,8 @@
 // Порядок категорий, блюд в категории и отметок (поле sort), в том числе банкетного
-// и группового каталогов, фото галереи и экскурсионных программ. Доступно без импорта.
+// и группового каталогов, фото галереи, экскурсионных программ и авторов «Музея». Доступно без импорта.
 import { eq, type SQL } from 'drizzle-orm'
 import {
+  authors,
   catalogCategories,
   catalogDishes,
   dietTags,
@@ -27,6 +28,7 @@ type Sortable =
   | typeof galleryCategories
   | typeof galleryPhotos
   | typeof tours
+  | typeof authors
 
 /**
  * Записать порядок: ids — все записи списка в новой последовательности.
@@ -70,3 +72,5 @@ export const orderGalleryCategories = (ids: number[]) => applyOrder(galleryCateg
 export const orderGalleryPhotos = (ids: number[]) => applyOrder(galleryPhotos, ids)
 
 export const orderTours = (ids: number[]) => applyOrder(tours, ids)
+
+export const orderAuthors = (ids: number[]) => applyOrder(authors, ids)

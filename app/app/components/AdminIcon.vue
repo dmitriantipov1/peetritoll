@@ -8,6 +8,8 @@ const icons = {
   menu: '<path d="M7 3v18M5 3v5a2 2 0 0 0 4 0V3"/><path d="M17 21V3c-2 0-3 3-3 6s1 4 3 4"/>',
   tours: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
   materials: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/>',
+  authors:
+    '<path d="M4 20c1.5-4 4-6 8-6s6.5 2 8 6"/><circle cx="12" cy="8" r="4"/><path d="M17 3l3 3-6 6h-3V9z"/>',
   products: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
   gallery: '<rect x="3" y="5" width="18" height="14"/><path d="M3 16l5-5 4 4 3-3 6 6"/>',
   leads:

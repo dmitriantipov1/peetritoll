@@ -190,6 +190,7 @@ const visitFacts = ['where', 'when', 'ticket', 'labels', 'tour'] as const
       <div class="container">
         <SectionHead
           :num="num('books')"
+          mid
           :crumb="t('museum.books.crumb')"
           :title="t('museum.books.title')"
           :more="{ to: 'https://peetritoll.sumupstore.com/tooted', label: t('museum.books.all') }"

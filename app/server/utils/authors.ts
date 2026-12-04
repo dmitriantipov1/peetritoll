@@ -1,0 +1,259 @@
+// Авторы «Музея» (7.2, решение 04.12.2026): список для админки, сохранение целиком (автор, тексты,
+// блоки и их элементы), удаление и книги для блока «Книги». Доступно в серверном коде без импорта.
+// Сохранение заменяет блоки и элементы: ссылок на них снаружи нет.
+import { asc, eq, inArray, max, ne, and } from 'drizzle-orm'
+import {
+  authorBlockItems,
+  authorBlocks,
+  authors,
+  authorTranslations,
+  media,
+  products,
+  productTranslations,
+} from '../db/schema'
+import {
+  blockItemType,
+  type AdminAuthor,
+  type AdminAuthorBlock,
+  type AuthorBookOption,
+  type AuthorInput,
+  type AuthorTexts,
+} from '#shared/authors'
+import type { Localized } from '#shared/menu'
+import { contentLocales, type ContentLocale } from '#shared/locales'
+import { toMediaImage } from '#shared/media'
+
+type Db = ReturnType<typeof useDb>
+type Tx = Parameters<Parameters<Db['transaction']>[0]>[0]
+
+async function findAll(db: Db | Tx = useDb()) {
+  return await db.query.authors.findMany({
+    orderBy: [asc(authors.sort), asc(authors.id)],
+    with: {
+      translations: true,
+      photo: true,
+      blocks: {
+        orderBy: [asc(authorBlocks.sort), asc(authorBlocks.id)],
+        with: {
+          cover: true,
+          items: {
+            orderBy: [asc(authorBlockItems.sort), asc(authorBlockItems.id)],
+            with: { media: true },
+          },
+        },
+      },
+    },
+  })
+}
+type AuthorFull = Awaited<ReturnType<typeof findAll>>[number]
+
+function toAdmin(row: AuthorFull): AdminAuthor {
+  const texts: Localized<AuthorTexts> = {}
+  for (const t of row.translations) {
+    texts[t.locale] = {
+      name: t.name,
+      role: t.role,
+      summary: t.summary,
+      heroTitle: t.heroTitle,
+      heroLead: t.heroLead,
+      aboutCrumb: t.aboutCrumb,
+      aboutLead: t.aboutLead,
+      about: t.about,
+      quote: t.quote,
+      facts: t.facts,
+      seoTitle: t.seoTitle ?? '',
+      seoDescription: t.seoDescription ?? '',
+    }
+  }
+  return {
+    id: row.id,
+    slug: row.slug,
+    locales: contentLocales.filter((l) => row.locales.includes(l)),
+    photo: row.photo ? toMediaImage(row.photo) : null,
+    legacyPhoto: row.legacyPhoto,
+    texts,
+    blocks: row.blocks.map((b): AdminAuthorBlock => ({
+      kind: b.kind,
+      texts: b.texts,
+      cover: b.cover ? toMediaImage(b.cover) : null,
+      legacyCover: b.legacyCover,
+      coverCaption: b.coverCaption,
+      youtube: b.youtube,
+      items: b.items.map((i) => ({
+        image: i.media ? toMediaImage(i.media) : null,
+        legacyImage: i.legacyImage,
+        youtube: i.youtube,
+        productId: i.productId,
+        caption: i.caption,
+      })),
+    })),
+  }
+}
+
+export async function loadAuthors(): Promise<AdminAuthor[]> {
+  return (await findAll()).map(toAdmin)
+}
+
+/** Книги для блока «Книги»: все товары магазина, название по-русски (иначе любое) */
+export async function loadAuthorBookOptions(): Promise<AuthorBookOption[]> {
+  const rows = await useDb()
+    .select({ id: products.id, locale: productTranslations.locale, name: productTranslations.name })
+    .from(products)
+    .innerJoin(productTranslations, eq(productTranslations.productId, products.id))
+  const byId = new Map<number, Partial<Record<ContentLocale, string>>>()
+  for (const r of rows) byId.set(r.id, { ...byId.get(r.id), [r.locale]: r.name })
+  return [...byId]
+    .map(([id, n]) => ({ id, name: n.ru || n.et || n.en || `Товар ${id}` }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'ru'))
+}
+
+const bad = (message: string): never => {
+  throw createError({ statusCode: 400, message })
+}
+
+/** Все фото и книги, на которые ссылается форма, должны существовать */
+async function checkRefs(tx: Tx, input: AuthorInput) {
+  const mediaIds = new Set<string>()
+  const productIds = new Set<number>()
+  if (input.photoId) mediaIds.add(input.photoId)
+  for (const b of input.blocks) {
+    if (b.coverId) mediaIds.add(b.coverId)
+    for (const i of b.items) {
+      if (i.imageId) mediaIds.add(i.imageId)
+      if (i.productId) productIds.add(i.productId)
+    }
+  }
+  if (mediaIds.size) {
+    const found = await tx
+      .select({ id: media.id })
+      .from(media)
+      .where(inArray(media.id, [...mediaIds]))
+    if (found.length !== mediaIds.size) bad('Фото не найдено — загрузите заново')
+  }
+  if (productIds.size) {
+    const found = await tx
+      .select({ id: products.id })
+      .from(products)
+      .where(inArray(products.id, [...productIds]))
+    if (found.length !== productIds.size) bad('Книга не найдена — выберите заново')
+  }
+}
+
+async function replaceContent(tx: Tx, id: number, input: AuthorInput) {
+  await tx.delete(authorTranslations).where(eq(authorTranslations.authorId, id))
+  // Язык без имени не сохраняем — автора без имени гостю не показать
+  const rows = Object.entries(input.texts)
+    .filter(([, t]) => t?.name)
+    .map(([l, t]) => ({
+      authorId: id,
+      locale: l as ContentLocale,
+      ...t!,
+      // Рассказ — HTML из редактора: тот же белый список, что у материалов
+      about: cleanRichText(t!.about),
+      facts: t!.facts.filter((f) => f.label && f.value),
+      seoTitle: t!.seoTitle || null,
+      seoDescription: t!.seoDescription || null,
+    }))
+  if (rows.length) await tx.insert(authorTranslations).values(rows)
+
+  await tx.delete(authorBlocks).where(eq(authorBlocks.authorId, id))
+  for (const [sort, b] of input.blocks.entries()) {
+    const [block] = await tx
+      .insert(authorBlocks)
+      .values({
+        authorId: id,
+        sort,
+        kind: b.kind,
+        texts: Object.fromEntries(
+          Object.entries(b.texts).map(([l, t]) => [
+            l,
+            { ...t, text: t?.text ? cleanRichText(t.text) : '' },
+          ]),
+        ),
+        coverId: b.kind === 'records' ? b.coverId : null,
+        legacyCover: b.kind === 'records' && !b.coverId ? b.legacyCover : null,
+        coverCaption: b.kind === 'records' ? b.coverCaption : {},
+        youtube: b.kind === 'video' ? b.youtube : null,
+      })
+      .returning({ id: authorBlocks.id })
+    // Только элементы, подходящие блоку: фото — у работ и выставок, записи — у записей, книги — у книг
+    const type = blockItemType[b.kind]
+    const items = b.items.filter((i) =>
+      type === 'image'
+        ? i.imageId || i.legacyImage
+        : type === 'record'
+          ? Object.values(i.caption).some(Boolean)
+          : type === 'book'
+            ? i.productId
+            : false,
+    )
+    if (items.length) {
+      await tx.insert(authorBlockItems).values(
+        items.map((i, n) => ({
+          blockId: block!.id,
+          sort: n,
+          mediaId: type === 'image' ? i.imageId : null,
+          legacyImage: type === 'image' && !i.imageId ? i.legacyImage : null,
+          youtube: type === 'record' ? i.youtube : null,
+          productId: type === 'book' ? i.productId : null,
+          caption: type === 'book' ? {} : i.caption,
+        })),
+      )
+    }
+  }
+}
+
+/** Создать (id = null) или сохранить автора целиком. Новый — в конец списка. Возвращает id */
+export async function saveAuthor(id: number | null, input: AuthorInput, userId: number | null) {
+  return await useDb().transaction(async (tx) => {
+    await checkRefs(tx, input)
+    const [taken] = await tx
+      .select({ id: authors.id })
+      .from(authors)
+      .where(
+        id === null
+          ? eq(authors.slug, input.slug)
+          : and(eq(authors.slug, input.slug), ne(authors.id, id)),
+      )
+    if (taken) {
+      throw createError({
+        statusCode: 409,
+        message: `Адрес /authors/${input.slug} уже занят другим автором`,
+      })
+    }
+    const fields = {
+      slug: input.slug,
+      locales: contentLocales.filter((l) => input.locales.includes(l)),
+      photoId: input.photoId,
+      // Загрузили новый портрет — старая картинка больше не нужна
+      legacyPhoto: input.photoId ? null : input.legacyPhoto,
+      updatedBy: userId,
+    }
+    let authorId = id
+    if (authorId === null) {
+      const [last] = await tx.select({ value: max(authors.sort) }).from(authors)
+      const [row] = await tx
+        .insert(authors)
+        .values({ ...fields, sort: (last?.value ?? -1) + 1 })
+        .returning({ id: authors.id })
+      authorId = row!.id
+    } else {
+      const [row] = await tx
+        .update(authors)
+        .set(fields)
+        .where(eq(authors.id, authorId))
+        .returning({ id: authors.id })
+      if (!row) throw createError({ statusCode: 404, message: 'Автор не найден' })
+    }
+    await replaceContent(tx, authorId, input)
+    return authorId
+  })
+}
+
+export async function deleteAuthor(id: number) {
+  const [row] = await useDb()
+    .delete(authors)
+    .where(eq(authors.id, id))
+    .returning({ id: authors.id })
+  if (!row) throw createError({ statusCode: 404, message: 'Автор не найден' })
+}

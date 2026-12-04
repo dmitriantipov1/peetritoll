@@ -1305,3 +1305,84 @@ button.adm-lang:hover { outline: 2px solid var(--c-gold); outline-offset: 1px; }
 .adm-chart__table .adm-table { margin-top: 10px; font-size: 14px; }
 .adm-chart__table .adm-table td, .adm-chart__table .adm-table th { padding: 6px 10px; }
 ul.adm-stats { list-style: none; }
+
+/* ---------- Авторы «Музея» (7.2, 04.12.2026): карточка автора с разделами ---------- */
+.adm-author-lang { margin-bottom: 0; }
+.adm-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.adm-grid-2 > * { min-width: 0; }
+.adm-facts-edit { border: 0; padding: 0; margin: 0; min-width: 0; }
+.adm-fact-row { display: grid; grid-template-columns: 180px minmax(0, 1fr) auto; gap: 10px; align-items: center; margin-bottom: 8px; }
+.adm-fact-row input, .adm-item input {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid rgba(111, 108, 108, .5);
+  background: var(--bg-1);
+  font: 15px var(--f-body);
+  color: var(--c-ink);
+}
+.adm-blocks { display: grid; gap: 16px; }
+.adm-block {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  background: var(--bg-1);
+  border: 1px solid var(--adm-line);
+}
+.adm-block .field input, .adm-block .field textarea { background: var(--bg-2); }
+.adm-block__head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: start; }
+.adm-block__drag { padding-top: 4px; }
+.adm-block__kind { font-family: var(--f-head); font-weight: 700; font-size: 17px; }
+.adm-items { display: grid; gap: 8px; }
+.adm-item {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--adm-line);
+}
+.adm-item:has(> input + input) { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; }
+.adm-item:has(> select) { grid-template-columns: auto minmax(0, 1fr) auto; }
+.adm-item__img { width: 96px; height: 64px; object-fit: contain; background: rgba(60, 31, 12, .08); }
+.adm-item input { background: var(--bg-1); }
+.adm-block__add { margin: 0; }
+.adm-block__add label.btn { cursor: pointer; }
+.adm-block-new { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--adm-line); }
+.adm-block-new .adm-legend-title { margin: 0; }
+/* Обложка над записями: превью небольшое и целиком — это обложка книги, не фото */
+.adm-block__cover { display: grid; gap: 10px; }
+.adm-block__cover .adm-upload img { width: 120px; aspect-ratio: auto; max-height: 160px; object-fit: contain; }
+.adm-block__cover .adm-upload { grid-template-columns: 120px minmax(0, 1fr); }
+.adm-block__cover .adm-upload__empty { width: 120px; aspect-ratio: 3 / 4; }
+/* Разделы автора сворачиваются: в заголовке — что внутри; свёрнутые удобнее перетаскивать */
+.adm-block__toggle {
+  display: grid;
+  gap: 2px;
+  padding: 0 0 0 22px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+}
+.adm-block__toggle::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--c-gold-dark);
+  border-bottom: 2px solid var(--c-gold-dark);
+  transform: rotate(-45deg);
+  transition: transform .2s;
+}
+.adm-block__toggle[aria-expanded="true"]::before { transform: rotate(45deg); top: 4px; }
+.adm-block__toggle:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 4px; }
+.adm-block__head { align-items: center; }
+.adm-block__body { display: grid; gap: 14px; }
+.adm-block:has(.adm-block__toggle[aria-expanded="false"]) { padding-block: 12px; }
+.adm-blocks-toggle { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }

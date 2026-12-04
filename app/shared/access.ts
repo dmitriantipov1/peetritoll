@@ -24,6 +24,7 @@ export const sections = {
   },
   'menu.lunch': { label: 'Меню: дневное', group: 'Содержимое', note: 'обеды недели' },
   tours: { label: 'Экскурсионные программы', group: 'Содержимое', note: 'цены, гиды, языки' },
+  authors: { label: 'Авторы «Музея»', group: 'Содержимое', note: 'страницы авторов' },
   materials: { label: 'Новости и мероприятия', group: 'Содержимое' },
   products: { label: 'Товары', group: 'Содержимое' },
   gallery: { label: 'Галерея', group: 'Содержимое' },

@@ -6,6 +6,10 @@ import { readdir, rm, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import { eq, isNotNull, like } from 'drizzle-orm'
 import {
+  authorBlockItems,
+  authorBlocks,
+  authors,
+  authorTranslations,
   dishes,
   galleryPhotos,
   materials,
@@ -25,28 +29,62 @@ const DAY_MS = 24 * 60 * 60 * 1000
  */
 export async function usedMedia() {
   const db = useDb()
-  const [dishRows, galleryRows, materialRows, productRows, tourRows, eventsRow, bodies] =
-    await Promise.all([
-      db.select({ id: dishes.photoId }).from(dishes).where(isNotNull(dishes.photoId)),
-      db.select({ id: galleryPhotos.mediaId }).from(galleryPhotos),
-      db.select({ id: materials.coverId }).from(materials).where(isNotNull(materials.coverId)),
-      db.select({ id: productPhotos.mediaId }).from(productPhotos),
-      db.select({ id: tours.photoId }).from(tours).where(isNotNull(tours.photoId)),
-      // Афиша по умолчанию — в настройках «Мероприятия» (5.2)
-      db.select({ value: settings.value }).from(settings).where(eq(settings.key, 'events')),
-      // Картинки, вставленные в текст материала
-      db
-        .select({ body: materialTranslations.body })
-        .from(materialTranslations)
-        .where(like(materialTranslations.body, '%/uploads/%')),
-    ])
+  const [
+    dishRows,
+    galleryRows,
+    materialRows,
+    productRows,
+    tourRows,
+    eventsRow,
+    bodies,
+    authorRows,
+    coverRows,
+    itemRows,
+    aboutRows,
+  ] = await Promise.all([
+    db.select({ id: dishes.photoId }).from(dishes).where(isNotNull(dishes.photoId)),
+    db.select({ id: galleryPhotos.mediaId }).from(galleryPhotos),
+    db.select({ id: materials.coverId }).from(materials).where(isNotNull(materials.coverId)),
+    db.select({ id: productPhotos.mediaId }).from(productPhotos),
+    db.select({ id: tours.photoId }).from(tours).where(isNotNull(tours.photoId)),
+    // Афиша по умолчанию — в настройках «Мероприятия» (5.2)
+    db.select({ value: settings.value }).from(settings).where(eq(settings.key, 'events')),
+    // Картинки, вставленные в текст материала
+    db
+      .select({ body: materialTranslations.body })
+      .from(materialTranslations)
+      .where(like(materialTranslations.body, '%/uploads/%')),
+    // Авторы «Музея» (7.2): портрет, обложка над записями, картины и афиши, картинки в рассказе
+    db.select({ id: authors.photoId }).from(authors).where(isNotNull(authors.photoId)),
+    db
+      .select({ id: authorBlocks.coverId })
+      .from(authorBlocks)
+      .where(isNotNull(authorBlocks.coverId)),
+    db
+      .select({ id: authorBlockItems.mediaId })
+      .from(authorBlockItems)
+      .where(isNotNull(authorBlockItems.mediaId)),
+    db
+      .select({ body: authorTranslations.about })
+      .from(authorTranslations)
+      .where(like(authorTranslations.about, '%/uploads/%')),
+  ])
   const ids = new Set(
-    [...dishRows, ...galleryRows, ...materialRows, ...productRows, ...tourRows].map((r) => r.id!),
+    [
+      ...dishRows,
+      ...galleryRows,
+      ...materialRows,
+      ...productRows,
+      ...tourRows,
+      ...authorRows,
+      ...coverRows,
+      ...itemRows,
+    ].map((r) => r.id!),
   )
   const poster = (eventsRow[0]?.value as { defaultPosterId?: string | null } | undefined)
     ?.defaultPosterId
   if (poster) ids.add(poster)
-  const folders = new Set(bodies.flatMap((b) => mediaFoldersInHtml(b.body)))
+  const folders = new Set([...bodies, ...aboutRows].flatMap((b) => mediaFoldersInHtml(b.body)))
   return { ids, folders }
 }
 
