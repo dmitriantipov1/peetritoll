@@ -2794,11 +2794,16 @@ fieldset[aria-invalid="true"] .chip { border-color: var(--c-red); }
 }
 @media (prefers-reduced-motion: reduce) { .consent { transition: none; } }
 
-/* Работы художника (страница Андрея Кириллова, 04.12.2026): картины целиком, без обрезки, по две в ряд */
-.gallery--works { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); align-items: start; }
+/* Работы художника (страница Андрея Кириллова): картины целиком, без обрезки, по четыре в ряд с подписью
+   под каждой (08.12.2026; до того — по две без подписи), на планшете по две, на телефоне по одной */
+.gallery--works { gap: var(--s-3); align-items: end; }
 .gallery--works .photo__frame { aspect-ratio: auto; }
+.gallery--works .photo__frame.is-missing { aspect-ratio: 3 / 2; }
 .gallery--works .photo__frame:hover img { transform: none; }
+.gallery__caption { margin-top: var(--s-2); font-family: var(--f-head); font-weight: 700; font-size: 18px; text-align: center; }
 @media (max-width: 640px) { .gallery--works { grid-template-columns: 1fr; } }
+/* «Мастерская» художника: карточки как новости, но без ссылки — фото, заголовок, текст */
+.workshop .news__title { margin-top: 0; }
 /* Афиши выставок художника: целиком, по четыре в ряд, на планшете — по два */
 .gallery--posters { gap: var(--s-3); align-items: start; }
 .gallery--posters .photo__frame { aspect-ratio: auto; }
