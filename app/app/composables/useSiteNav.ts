@@ -3,6 +3,9 @@ export interface SiteNav {
   news: boolean
   services: boolean
   pakri: boolean
+  /** Мероприятия и авторы в «Музее» на этом языке — для выпадающего списка «Музея» */
+  events: boolean
+  authors: boolean
   menu: boolean
   booking: boolean
 }

@@ -57,7 +57,7 @@
 | about-family.jpg | **С** О нас: владельцы |
 | paldiski-history.jpg | **С** О нас: старинная карта или вид Палдиски |
 | banquet-1.jpg | **К** О нас: галерея, банкет |
-| author-kirillov.jpg, author-laan.jpg, author-maljutina.jpg | **С** Музей: портреты авторов |
+| author-kirillov.jpg, author-laan.jpg, author-maljutina.jpg, author-kats.jpg | **С** Музей: портреты авторов |
 | shop-01.jpg … shop-08.jpg | **К** Магазин: фото товаров |
 
 ## Публикация на GitHub Pages

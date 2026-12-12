@@ -8,7 +8,8 @@ const switchLocalePath = useSwitchLocalePath()
 
 // Адрес страницы один для всех языков, префикс языка добавляет localePath (5.1).
 // Выпадающие списки: у «Меню» (созвон 12.11.2026) — основное, банкетное, групповое меню;
-// у «О нас» и «Услуг» (20.11.2026) — разделы этих страниц, новости и аудиогид
+// у «О нас» и «Услуг» (20.11.2026) — разделы этих страниц, новости и аудиогид; у «Музея» (12.12.2026) —
+// разделы его страницы, без мероприятий и авторов, если на этом языке их там нет
 const items = computed(() =>
   ['about', 'restaurant', 'menu', 'museum', 'services', 'contacts', 'shop'].map((key) => ({
     key,
@@ -47,6 +48,17 @@ const subMenus = computed<Record<string, SubItem[]>>(() => ({
     note: te(`nav.sub.${key}.note`) ? t(`nav.sub.${key}.note`) : '',
     page: key,
   })),
+  museum: [
+    { key: 'exhibition', to: localePath('/museum'), page: 'museum' },
+    { key: 'exhibits', to: `${localePath('/museum')}#eksponaty` },
+    { key: 'visit', to: `${localePath('/museum')}#vizit` },
+    shown.value?.events !== false && { key: 'events', to: `${localePath('/museum')}#meropriyatiya` },
+    { key: 'archives', to: `${localePath('/museum')}#arhivy` },
+    { key: 'books', to: `${localePath('/museum')}#knigi` },
+    shown.value?.authors !== false && { key: 'authors', to: `${localePath('/museum')}#avtory` },
+  ]
+    .filter((i) => !!i)
+    .map((i) => ({ ...i, label: t(`nav.sub.museum.${i.key}`) })),
   services: [
     { key: 'all', to: localePath('/services'), page: 'services' },
     { key: 'tours', to: localePath('/excursions'), page: 'excursions' },
@@ -82,17 +94,18 @@ const langs = computed(() =>
 )
 
 const open = ref(false)
-/** Какой выпадающий список открыт: about, menu, services */
+/** Какой выпадающий список открыт: about, menu, museum, services */
 const subOpen = ref<string | null>(null)
 const routeBaseName = useRouteBaseName()
 
 // Пункт подсвечен на всех страницах своего списка: «Меню» — и на дневном (lunch), у него ссылки
-// в списке нет; «О нас» — и на новостях; «Услуги» — и на аудиогиде и программах
+// в списке нет; «О нас» — и на новостях; «Услуги» — и на аудиогиде и программах; «Музей» — и на страницах авторов
 const pageName = computed(() => String(routeBaseName(route) ?? ''))
 const currentGroup = computed(() => {
   const p = pageName.value
   if ([...menuPages, 'lunch'].includes(p)) return 'menu'
   if (p === 'about' || p.startsWith('news')) return 'about'
+  if (p === 'museum' || p.startsWith('authors')) return 'museum'
   if (['services', 'audioguide', 'excursions'].includes(p)) return 'services'
   return ''
 })

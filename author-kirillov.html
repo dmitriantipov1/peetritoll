@@ -46,7 +46,20 @@
             </ul>
           </div>
         </li>
-        <li><a class="nav__link is-current" href="./museum.html">Музей</a></li>
+        <li class="nav__item nav__item--sub">
+          <button class="nav__link nav__toggle is-current" type="button" aria-expanded="false" aria-controls="nav-sub-museum">Музей<span class="nav__caret" aria-hidden="true"></span></button>
+          <div class="nav__sub" id="nav-sub-museum">
+            <ul class="nav__sublist">
+              <li><a class="nav__sublink" href="./museum.html">Выставка</a></li>
+              <li><a class="nav__sublink" href="./museum.html#eksponaty">Самые интересные экспонаты</a></li>
+              <li><a class="nav__sublink" href="./museum.html#vizit">Как нас посетить</a></li>
+              <li><a class="nav__sublink" href="./museum.html#meropriyatiya">Мероприятия</a></li>
+              <li><a class="nav__sublink" href="./museum.html#arhivy">Архивы и документы</a></li>
+              <li><a class="nav__sublink" href="./museum.html#knigi">Книги издательства</a></li>
+              <li><a class="nav__sublink" href="./museum.html#avtory">Авторы</a></li>
+            </ul>
+          </div>
+        </li>
         <li class="nav__item nav__item--sub">
           <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-services">Услуги<span class="nav__caret" aria-hidden="true"></span></button>
           <div class="nav__sub" id="nav-sub-services">
@@ -148,7 +161,7 @@
 
   <!-- ============ 03 ЖИВОПИСЬ И ГРАФИКА ============ -->
   <!-- Четыре картины в ряд с подписью-направлением под каждой (заказчица, 08.12.2026); целиком, крупно по нажатию
-       (.gallery, js/main.js; в окне — alt). «Разное» (с президентами) — заглушка, картину пришлёт заказчица -->
+       (.gallery, js/main.js; в окне — alt). «Разное» — заглушка, картину уточняем у заказчицы -->
   <section class="section section--bg1" id="raboty">
     <div class="container">
       <header class="section-head">
@@ -171,7 +184,7 @@
   </section>
 
   <!-- ============ 04 МАСТЕРСКАЯ ============ -->
-  <!-- Три карточки «фото + заголовок + текст» размером как новости (заказчица, 08.12.2026). Фото — заглушки, пришлёт заказчица -->
+  <!-- Три карточки «фото + заголовок + текст» размером как новости (заказчица, 08.12.2026). Картина с президентами для «Сувенирной продукции» и фото здания для «Консультаций» — от заказчицы (12.12.2026), столы — заглушка -->
   <section class="section section--bg2" id="masterskaya">
     <div class="container">
       <header class="section-head">
@@ -180,7 +193,7 @@
       </header>
       <ul class="grid-3 news workshop">
         <li>
-          <div class="photo__frame"><img src="./images/kirillov-workshop-1.jpg" alt="Открытки и магниты по картинам Андрея Кириллова" loading="lazy" data-ph="kirillov-workshop-1.jpg"></div>
+          <div class="photo__frame"><img src="./images/kirillov-workshop-1.jpg" alt="Картина Андрея Кириллова с президентами Эстонии" loading="lazy" data-ph="kirillov-workshop-1.jpg"></div>
           <h3 class="news__title">Сувенирная продукция</h3>
           <p>Частичку Палдиски можно унести с собой: по мотивам картин и графики Андрея мы выпускаем авторские открытки и магниты — памятные сувениры с видами города.</p>
         </li>
@@ -190,7 +203,7 @@
           <p>Если вам близок стиль, в котором оформлены наши интерьеры, Андрей может создать похожие предметы и для вашего дома. С учётом индивидуальных пожеланий он берёт заказы на изготовление столов, подоконников и полок из спилов американского дуба.</p>
         </li>
         <li>
-          <div class="photo__frame"><img src="./images/kirillov-workshop-3.jpg" alt="Кровельные и реставрационные работы" loading="lazy" data-ph="kirillov-workshop-3.jpg"></div>
+          <div class="photo__frame"><img src="./images/kirillov-workshop-3.jpg" alt="Здание таверны «Петровская Таможня»" loading="lazy" data-ph="kirillov-workshop-3.jpg"></div>
           <h3 class="news__title">Консультации</h3>
           <p>По основной специальности Андрей — кровельщик, а за его плечами — многолетний практический опыт восстановления исторических зданий. К нему часто обращаются за консультациями по реставрационным и кровельным работам. Он может помочь оценить состояние крыши, подсказать проверенные решения для старых домов и разобраться в нюансах реставрации (услуга платная).</p>
         </li>
