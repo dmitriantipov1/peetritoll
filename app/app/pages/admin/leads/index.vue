@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Лиды (8.2): все, кто оставлял заявки, — один человек, один контакт.
-// Разметка и классы — из прототипа (admin/leads.html). Экспорт CSV и Mautic — этап 5.
+// Разметка и классы — из прототипа (admin/leads.html). Экспорт CSV — этап 5.
 import { todayInTallinn } from '#shared/dates'
 import { plural } from '#shared/plural'
 import {
@@ -129,7 +129,7 @@ const shortDate = (iso: string) =>
         <div class="adm-stat">
           <p class="adm-stat__label">Согласны на рассылку</p>
           <p class="adm-stat__num">{{ agreed }}</p>
-          <p class="adm-stat__note">только они уедут в Mautic</p>
+          <p class="adm-stat__note">только им можно слать рассылку</p>
         </div>
         <div class="adm-stat">
           <p class="adm-stat__label">Новых за {{ monthName }}</p>

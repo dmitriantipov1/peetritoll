@@ -28,9 +28,18 @@ import {
 import { autoDescription } from '#shared/seo'
 import type { Localized } from '#shared/menu'
 import { contentLocales, pickTranslation, type ContentLocale } from '#shared/locales'
-import { toMediaImage } from '#shared/media'
+import { toMediaImage, type MediaImage } from '#shared/media'
 
 type Db = ReturnType<typeof useDb>
+
+/** Картины «Работ» на сайте — не крупнее 1200 px (решение 08.12.2026, 7.2): версию 1600 не отдаём */
+function capWorks(image: MediaImage): MediaImage {
+  const srcset = image.srcset
+    .split(', ')
+    .filter((s) => Number(s.split(' ').pop()?.replace('w', '')) <= 1200)
+    .join(', ')
+  return { ...image, srcset }
+}
 type Tx = Parameters<Parameters<Db['transaction']>[0]>[0]
 
 async function findAll(db: Db | Tx = useDb()) {
@@ -92,6 +101,7 @@ function toAdmin(row: AuthorFull): AdminAuthor {
         youtube: i.youtube,
         productId: i.productId,
         caption: i.caption,
+        body: i.body,
       })),
     })),
   }
@@ -183,27 +193,36 @@ async function replaceContent(tx: Tx, id: number, input: AuthorInput) {
         youtube: b.kind === 'video' ? b.youtube : null,
       })
       .returning({ id: authorBlocks.id })
-    // Только элементы, подходящие блоку: фото — у работ и выставок, записи — у записей, книги — у книг
+    // Только элементы, подходящие блоку: фото — у работ, выставок и карточек, записи — у записей,
+    // книги — у книг; отзыв — с текстом
     const type = blockItemType[b.kind]
+    const filled = (v: Localized<string>) => Object.values(v).some(Boolean)
     const items = b.items.filter((i) =>
       type === 'image'
         ? i.imageId || i.legacyImage
         : type === 'record'
-          ? Object.values(i.caption).some(Boolean)
+          ? filled(i.caption)
           : type === 'book'
             ? i.productId
-            : false,
+            : type === 'card'
+              ? i.imageId || i.legacyImage || filled(i.caption) || filled(i.body)
+              : type === 'review'
+                ? filled(i.body)
+                : false,
     )
+    const withImage = type === 'image' || type === 'card'
     if (items.length) {
       await tx.insert(authorBlockItems).values(
         items.map((i, n) => ({
           blockId: block!.id,
           sort: n,
-          mediaId: type === 'image' ? i.imageId : null,
-          legacyImage: type === 'image' && !i.imageId ? i.legacyImage : null,
+          mediaId: withImage ? i.imageId : null,
+          legacyImage: withImage && !i.imageId ? i.legacyImage : null,
           youtube: type === 'record' ? i.youtube : null,
           productId: type === 'book' ? i.productId : null,
           caption: type === 'book' ? {} : i.caption,
+          // Текст — у карточек и отзывов, у картин — описание для окна
+          body: type === 'card' || type === 'review' || b.kind === 'works' ? i.body : {},
         })),
       )
     }
@@ -331,10 +350,15 @@ export async function loadSiteAuthor(
           b.kind === 'books'
             ? []
             : b.items.map((i) => ({
-                image: i.media ? toMediaImage(i.media) : null,
+                image: i.media
+                  ? b.kind === 'works'
+                    ? capWorks(toMediaImage(i.media))
+                    : toMediaImage(i.media)
+                  : null,
                 legacyImage: i.media ? null : i.legacyImage,
                 youtube: i.youtube,
                 caption: pickLocalized(i.caption, locale) ?? '',
+                body: pickLocalized(i.body, locale) ?? '',
               })),
         books:
           b.kind === 'books'

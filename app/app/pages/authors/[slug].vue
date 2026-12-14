@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Страница автора из админки «Авторы» (7.2, слой 2 — 04.12.2026): баннер, «Об авторе» и разделы
-// по порядку — работы, выставки, записи, видео, книги, свободный текст. Пустые разделы сервер
+// по порядку — работы, выставки, записи, видео, книги, карточки, отзывы, свободный текст. Пустые разделы сервер
 // не отдаёт, номера идут подряд. Автор выключен на этом языке или «Музей» скрыт — 404.
 // Вид — как author-kirillov.html и author-maljutina.html прототипа.
 import type { SiteAuthor, SiteAuthorBlock } from '#shared/authors'
@@ -42,7 +42,8 @@ const photos = (b: SiteAuthorBlock): SiteGalleryPhoto[] =>
     id: n + 1,
     categoryId: 0,
     image: i.image ?? { id: '', url: i.legacyImage ?? '', srcset: '', width: 0, height: 0 },
-    caption: i.caption,
+    // У картины в окне — описание, если есть; подпись видна под ней (14.12.2026)
+    caption: i.body || i.caption,
   }))
 
 const tracks = (b: SiteAuthorBlock): VideoTrack[] =>
@@ -119,7 +120,17 @@ const tracks = (b: SiteAuthorBlock): VideoTrack[] =>
           :mid="b.title.length > 22 && b.title.length <= 36"
         />
 
-        <!-- Работы и выставки: целиком, крупно по нажатию -->
+        <!-- Вводный текст над картинами, афишами, карточками и отзывами (14.12.2026) -->
+        <div
+          v-if="['works', 'shows', 'cards', 'reviews'].includes(b.kind) && (b.lead || b.text)"
+          class="intro intro--single intro--wide"
+        >
+          <h3 v-if="b.lead" class="intro__title">{{ b.lead }}</h3>
+          <!-- eslint-disable-next-line vue/no-v-html -- HTML очищен при сохранении -->
+          <div v-if="b.text" class="author-text" v-html="b.text" />
+        </div>
+
+        <!-- Работы и выставки: крупно по нажатию; у работ — подпись под картиной -->
         <template v-if="b.kind === 'works' || b.kind === 'shows'">
           <ul class="gallery" :class="b.kind === 'works' ? 'gallery--works' : 'gallery--posters'">
             <li v-for="p in photos(b)" :key="p.id">
@@ -136,6 +147,9 @@ const tracks = (b: SiteAuthorBlock): VideoTrack[] =>
                   loading="lazy"
                 />
               </button>
+              <p v-if="b.kind === 'works' && b.items[p.id - 1]?.caption" class="gallery__caption">
+                {{ b.items[p.id - 1]!.caption }}
+              </p>
             </li>
           </ul>
           <GalleryLightbox
@@ -220,6 +234,27 @@ const tracks = (b: SiteAuthorBlock): VideoTrack[] =>
                 t('museum.books.buy')
               }}</NuxtLink>
             </div>
+          </li>
+        </ul>
+
+        <!-- Карточки: фото, заголовок, текст — как новости, без ссылки -->
+        <ul v-else-if="b.kind === 'cards'" class="grid-3 news workshop">
+          <li v-for="(c, k) in b.items" :key="k">
+            <PhotoFrame
+              v-if="c.image || c.legacyImage"
+              :src="c.image?.url ?? c.legacyImage ?? ''"
+              :alt="c.caption"
+            />
+            <h3 v-if="c.caption" class="news__title">{{ c.caption }}</h3>
+            <p v-if="c.body">{{ c.body }}</p>
+          </li>
+        </ul>
+
+        <!-- Отзывы: по два в ряд, без звёзд -->
+        <ul v-else-if="b.kind === 'reviews'" class="grid-2">
+          <li v-for="(r, k) in b.items" :key="k" class="review">
+            <p class="review__text">{{ r.body }}</p>
+            <p v-if="r.caption" class="review__source">{{ r.caption }}</p>
           </li>
         </ul>
 

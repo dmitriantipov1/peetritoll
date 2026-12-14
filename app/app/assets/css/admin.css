@@ -1346,6 +1346,22 @@ ul.adm-stats { list-style: none; }
 .adm-item:has(> select) { grid-template-columns: auto minmax(0, 1fr) auto; }
 .adm-item__img { width: 96px; height: 64px; object-fit: contain; background: rgba(60, 31, 12, .08); }
 .adm-item input { background: var(--bg-1); }
+/* Картина с описанием, карточка, отзыв (14.12.2026): поля столбиком */
+.adm-item--rows { align-items: start; }
+.adm-item--noimg { grid-template-columns: auto minmax(0, 1fr) auto; }
+.adm-item__fields { display: grid; gap: 6px; min-width: 0; }
+.adm-item textarea {
+  min-height: 72px;
+  padding: 6px 10px;
+  border: 1px solid rgba(111, 108, 108, .5);
+  background: var(--bg-1);
+  font: 15px/1.4 var(--f-body);
+  color: var(--c-ink);
+  resize: vertical;
+}
+.adm-item__pick { cursor: pointer; }
+.adm-item__noimg { display: grid; place-items: center; font-size: 13px; color: var(--c-muted, #6f6c6c); border: 1px dashed rgba(111, 108, 108, .5); }
+.adm-block__add { display: flex; gap: 14px; align-items: center; }
 .adm-block__add { margin: 0; }
 .adm-block__add label.btn { cursor: pointer; }
 .adm-block-new { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--adm-line); }

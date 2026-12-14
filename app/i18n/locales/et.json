@@ -1,4 +1,5 @@
 {
+  "toTop": "Üles",
   "nav": {
     "home": "Avaleht",
     "main": "Peamenüü",
@@ -13,6 +14,7 @@
     "close": "Sulge menüü",
     "language": "Keel",
     "logo": "Peetri Toll — avalehele",
+    "subToggle": "Jaotised: {name}",
     "sub": {
       "menu": {
         "title": "Restorani menüü"

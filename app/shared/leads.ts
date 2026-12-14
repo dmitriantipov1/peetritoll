@@ -31,7 +31,7 @@ export const requestCategory: Record<RequestType, LeadCategory> = {
   event: 'events',
 }
 
-/** Автотег по виду заявки. Названия уедут в Mautic как есть (8.2) — менять осторожно */
+/** Автотег по виду заявки (8.2): по нему отбирают контакты — менять осторожно */
 export function autoTagFor(
   type: RequestType,
   extra: { topic?: TourTopic; eventTitle?: string },
@@ -53,6 +53,9 @@ export function autoTagFor(
       return extra.eventTitle ? `мероприятие: ${extra.eventTitle}` : 'мероприятие'
   }
 }
+
+/** Автотег того, кто написал через «Написать нам» (14.12.2026). Сообщение в базе не храним */
+export const MESSAGE_LEAD_TAG = 'сообщение с сайта'
 
 /** Телефон для склейки: только цифры. «+372 5390-4478» → «37253904478» */
 export function phoneKey(phone: string | null | undefined): string | null {

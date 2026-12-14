@@ -6,6 +6,9 @@ export interface SiteNav {
   /** Мероприятия и авторы в «Музее» на этом языке — для выпадающего списка «Музея» */
   events: boolean
   authors: boolean
+  /** Галерея на странице «Ресторан» и категории магазина с товарами — для списков «Ресторана» и «Магазина» */
+  gallery: boolean
+  shopCategories: { slug: string; name: string }[]
   menu: boolean
   booking: boolean
 }

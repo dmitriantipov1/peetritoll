@@ -9,7 +9,9 @@ const switchLocalePath = useSwitchLocalePath()
 // Адрес страницы один для всех языков, префикс языка добавляет localePath (5.1).
 // Выпадающие списки: у «Меню» (созвон 12.11.2026) — основное, банкетное, групповое меню;
 // у «О нас» и «Услуг» (20.11.2026) — разделы этих страниц, новости и аудиогид; у «Музея» (12.12.2026) —
-// разделы его страницы, без мероприятий и авторов, если на этом языке их там нет
+// разделы его страницы, без мероприятий и авторов, если на этом языке их там нет; у «Ресторана», «Контактов»
+// и «Магазина» (14.12.2026) — разделы страниц и категории магазина. Название пункта — ссылка на страницу,
+// список открывает стрелка рядом (на компьютере — и наведение)
 const items = computed(() =>
   ['about', 'restaurant', 'menu', 'museum', 'services', 'contacts', 'shop'].map((key) => ({
     key,
@@ -31,6 +33,28 @@ interface SubItem {
   page?: string
 }
 const subMenus = computed<Record<string, SubItem[]>>(() => ({
+  restaurant: [
+    { key: 'halls', to: localePath('/restaurant'), page: 'restaurant' },
+    !!shown.value?.gallery && { key: 'gallery', to: `${localePath('/restaurant')}#galereya` },
+    { key: 'reviews', to: `${localePath('/restaurant')}#otzyvy` },
+    shown.value?.booking !== false && { key: 'booking', to: `${localePath('/restaurant')}#bron` },
+  ]
+    .filter((i) => !!i)
+    .map((i) => ({ ...i, label: t(`nav.sub.restaurant.${i.key}`) })),
+  contacts: [
+    { key: 'find', to: localePath('/contacts'), page: 'contacts' },
+    { key: 'hours', to: `${localePath('/contacts')}#chasy` },
+    { key: 'road', to: `${localePath('/contacts')}#doroga` },
+    { key: 'write', to: `${localePath('/contacts')}#napisat` },
+  ].map((i) => ({ ...i, label: t(`nav.sub.contacts.${i.key}`) })),
+  shop: [
+    { key: 'all', to: localePath('/shop'), label: t('nav.sub.shop.all'), page: 'shop' },
+    ...(shown.value?.shopCategories ?? []).map((c) => ({
+      key: `cat-${c.slug}`,
+      to: `${localePath('/shop')}#${c.slug}`,
+      label: c.name,
+    })),
+  ],
   about: [
     { key: 'family', to: localePath('/about') },
     { key: 'building', to: `${localePath('/about')}#zdanie` },
@@ -94,7 +118,7 @@ const langs = computed(() =>
 )
 
 const open = ref(false)
-/** Какой выпадающий список открыт: about, menu, museum, services */
+/** Какой выпадающий список открыт: ключ пункта шапки */
 const subOpen = ref<string | null>(null)
 const routeBaseName = useRouteBaseName()
 
@@ -106,6 +130,9 @@ const currentGroup = computed(() => {
   if ([...menuPages, 'lunch'].includes(p)) return 'menu'
   if (p === 'about' || p.startsWith('news')) return 'about'
   if (p === 'museum' || p.startsWith('authors')) return 'museum'
+  if (p === 'restaurant') return 'restaurant'
+  if (p === 'contacts') return 'contacts'
+  if (p.startsWith('shop') || ['cart', 'checkout', 'order-done'].includes(p)) return 'shop'
   if (['services', 'audioguide', 'excursions'].includes(p)) return 'services'
   return ''
 })
@@ -136,7 +163,8 @@ function onKey(e: KeyboardEvent) {
 // адрес меняется только якорем, и watch выше не срабатывает); бургер — тоже
 function onClick(e: MouseEvent) {
   const target = e.target as Element
-  if (target.closest?.('.nav__sublink')) {
+  // Название пункта — тоже ссылка (14.12.2026): на той же странице адрес не меняется, закрываем сами
+  if (target.closest?.('.nav__sublink, .nav__link')) {
     subOpen.value = null
     open.value = false
   } else if (subOpen.value && !target.closest?.('.nav__item--sub')) subOpen.value = null
@@ -167,16 +195,25 @@ onBeforeUnmount(() => {
               class="nav__item nav__item--sub"
               :class="{ 'is-open': subOpen === item.key }"
             >
-              <button
-                class="nav__link nav__toggle"
-                :class="{ 'is-current': currentGroup === item.key }"
-                type="button"
-                :aria-expanded="subOpen === item.key"
-                :aria-controls="`nav-sub-${item.key}`"
-                @click="subOpen = subOpen === item.key ? null : item.key"
-              >
-                {{ item.label }}<span class="nav__caret" aria-hidden="true" />
-              </button>
+              <div class="nav__head">
+                <NuxtLink
+                  class="nav__link"
+                  :class="{ 'is-current': currentGroup === item.key }"
+                  :to="item.to"
+                >
+                  {{ item.label }}
+                </NuxtLink>
+                <button
+                  class="nav__toggle"
+                  type="button"
+                  :aria-expanded="subOpen === item.key"
+                  :aria-controls="`nav-sub-${item.key}`"
+                  :aria-label="t('nav.subToggle', { name: item.label })"
+                  @click="subOpen = subOpen === item.key ? null : item.key"
+                >
+                  <span class="nav__caret" aria-hidden="true" />
+                </button>
+              </div>
               <div :id="`nav-sub-${item.key}`" class="nav__sub">
                 <ul class="nav__sublist">
                   <li v-for="s in subMenus[item.key]" :key="s.key">

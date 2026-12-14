@@ -18,7 +18,7 @@ import {
 } from '#shared/subscriptions'
 import type { Letter } from './mail-layout'
 
-/** Автотег подписчика. Уедет в Mautic как есть (8.2) — менять осторожно */
+/** Автотег подписчика (8.2): по нему отбирают контакты — менять осторожно */
 export const SUBSCRIBE_TAG = 'подписка с сайта'
 
 const hashToken = (token: string) => createHash('sha256').update(token).digest('hex')

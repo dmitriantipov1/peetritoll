@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Автор «Музея» (7.2, решение 04.12.2026): «Об авторе» на трёх языках, портрет, адрес страницы,
 // языки показа и разделы страницы — блоки по порядку (работы, выставки, записи, видео, книги,
-// свободный раздел). Новый (authorId = null) или существующий. Список — pages/admin/authors/index.vue
+// карточки, отзывы, свободный раздел). Новый (authorId = null) или существующий. Список — pages/admin/authors/index.vue
 import { VueDraggable } from 'vue-draggable-plus'
 import {
   authorBlockKindInfo,
@@ -53,6 +53,8 @@ interface FormItem {
   youtube: string
   productId: number | null
   caption: PerLang<string>
+  /** Текст карточки или отзыва; у картины — описание для окна с фото */
+  body: PerLang<string>
 }
 interface FormBlock {
   uid: number
@@ -112,6 +114,7 @@ const form = reactive({
       youtube: i.youtube ?? '',
       productId: i.productId,
       caption: perLang((l) => i.caption[l] ?? ''),
+      body: perLang((l) => i.body[l] ?? ''),
     })),
   })),
 })
@@ -121,8 +124,8 @@ const error = ref('')
 const issues = ref<Record<string, string>>({})
 const saving = ref(false)
 
-/** Какие поля текста есть у раздела этого вида */
-const hasText = (k: AuthorBlockKind) => k === 'records' || k === 'video' || k === 'text'
+/** Какие поля текста есть у раздела этого вида: вводный текст — у всех, кроме книг (14.12.2026) */
+const hasText = (k: AuthorBlockKind) => k !== 'books'
 
 // ---------- Факты ----------
 
@@ -167,7 +170,11 @@ function blockSummary(b: FormBlock): string {
         ? plural(n, ['афиша', 'афиши', 'афиш'])
         : b.kind === 'records'
           ? plural(n, ['запись', 'записи', 'записей'])
-          : plural(n, ['книга', 'книги', 'книг'])
+          : b.kind === 'cards'
+            ? plural(n, ['карточка', 'карточки', 'карточек'])
+            : b.kind === 'reviews'
+              ? plural(n, ['отзыв', 'отзыва', 'отзывов'])
+              : plural(n, ['книга', 'книги', 'книг'])
   const inside = blockItemType[b.kind]
     ? `${n} ${word}`
     : b.kind === 'video'
@@ -194,6 +201,7 @@ const emptyItem = (): FormItem => ({
   youtube: '',
   productId: null,
   caption: perLang(() => ''),
+  body: perLang(() => ''),
 })
 function addItem(b: FormBlock) {
   b.items.push(emptyItem())
@@ -202,7 +210,7 @@ function removeItem(b: FormBlock, i: FormItem) {
   b.items.splice(b.items.indexOf(i), 1)
 }
 
-// Картины и афиши: можно выбрать сразу несколько файлов — каждый станет элементом
+// Картины, афиши и карточки: можно выбрать сразу несколько файлов — каждый станет элементом
 const uploading = ref<number | null>(null)
 async function uploadImages(b: FormBlock, files: FileList | null) {
   if (!files?.length) return
@@ -215,6 +223,24 @@ async function uploadImages(b: FormBlock, files: FileList | null) {
       const image = await $fetch<MediaImage>('/api/admin/media', { method: 'POST', body })
       b.items.push({ ...emptyItem(), image })
     }
+  } catch (e) {
+    error.value = apiErrorMessage(e, 'Не удалось загрузить фото. Попробуйте ещё раз.')
+  } finally {
+    uploading.value = null
+  }
+}
+
+// Карточка: фото можно поставить или заменить у готовой карточки
+async function uploadItemImage(i: FormItem, files: FileList | null) {
+  const file = files?.[0]
+  if (!file) return
+  error.value = ''
+  uploading.value = i.uid
+  try {
+    const body = new FormData()
+    body.append('file', file)
+    i.image = await $fetch<MediaImage>('/api/admin/media', { method: 'POST', body })
+    i.legacyImage = null
   } catch (e) {
     error.value = apiErrorMessage(e, 'Не удалось загрузить фото. Попробуйте ещё раз.')
   } finally {
@@ -284,6 +310,7 @@ function body() {
         youtube: b.kind === 'records' ? (ytOrError(i.youtube, where) ?? null) : null,
         productId: i.productId,
         caption: clean(i.caption),
+        body: clean(i.body),
       })),
     }
     // Ошибка в этом разделе — раскрыть его, чтобы было видно, что поправить
@@ -684,7 +711,11 @@ const title = computed(() => form.name.ru || form.name.et || form.name.en || 'Н
                             : 'Картины'
                           : blockItemType[b.kind] === 'record'
                             ? 'Записи'
-                            : 'Книги'
+                            : blockItemType[b.kind] === 'card'
+                              ? 'Карточки'
+                              : blockItemType[b.kind] === 'review'
+                                ? 'Отзывы'
+                                : 'Книги'
                       }}
                     </p>
                     <VueDraggable
@@ -694,7 +725,16 @@ const title = computed(() => form.name.ru || form.name.et || form.name.en || 'Н
                       :animation="150"
                       :disabled="!canEdit"
                     >
-                      <div v-for="(i, k) in b.items" :key="i.uid" class="adm-item">
+                      <div
+                        v-for="(i, k) in b.items"
+                        :key="i.uid"
+                        class="adm-item"
+                        :class="{
+                          'adm-item--rows':
+                            b.kind === 'works' || b.kind === 'cards' || b.kind === 'reviews',
+                          'adm-item--noimg': b.kind === 'reviews',
+                        }"
+                      >
                         <span
                           class="adm-drag adm-item__drag"
                           title="Перетащите, чтобы поменять порядок"
@@ -710,13 +750,96 @@ const title = computed(() => form.name.ru || form.name.et || form.name.en || 'Н
                             alt=""
                           />
                           <input
+                            v-if="b.kind !== 'works'"
                             v-model="i.caption[lang]"
                             type="text"
                             maxlength="300"
                             placeholder="Подпись: название, техника, год"
                             :aria-label="`Подпись ${k + 1}`"
                           />
+                          <!-- Работы: подпись видна под картиной, описание — в окне с фото (14.12.2026) -->
+                          <div v-else class="adm-item__fields">
+                            <input
+                              v-model="i.caption[lang]"
+                              type="text"
+                              maxlength="300"
+                              placeholder="Подпись под картиной: «Портреты»"
+                              :aria-label="`Картина ${k + 1}: подпись`"
+                            />
+                            <input
+                              v-model="i.body[lang]"
+                              type="text"
+                              maxlength="2000"
+                              placeholder="Описание в окне: название, техника, год"
+                              :aria-label="`Картина ${k + 1}: описание`"
+                            />
+                          </div>
                         </template>
+                        <!-- Карточка: фото (нажать — поставить или заменить), заголовок, текст -->
+                        <template v-else-if="blockItemType[b.kind] === 'card'">
+                          <label
+                            class="adm-item__pick"
+                            :title="i.image || i.legacyImage ? 'Заменить фото' : 'Поставить фото'"
+                          >
+                            <img
+                              v-if="i.image || i.legacyImage"
+                              class="adm-item__img"
+                              :src="i.image?.url ?? i.legacyImage ?? ''"
+                              :srcset="i.image?.srcset"
+                              sizes="96px"
+                              alt=""
+                            />
+                            <span v-else class="adm-item__img adm-item__noimg">{{
+                              uploading === i.uid ? 'Загружаем…' : 'Фото'
+                            }}</span>
+                            <input
+                              type="file"
+                              accept="image/jpeg,image/png,image/webp"
+                              hidden
+                              :disabled="!canEdit || uploading !== null"
+                              @change="
+                                uploadItemImage(i, ($event.target as HTMLInputElement).files)
+                                ;($event.target as HTMLInputElement).value = ''
+                              "
+                            />
+                          </label>
+                          <div class="adm-item__fields">
+                            <input
+                              v-model="i.caption[lang]"
+                              type="text"
+                              maxlength="300"
+                              placeholder="Заголовок карточки"
+                              :aria-label="`Карточка ${k + 1}: заголовок`"
+                            />
+                            <textarea
+                              v-model="i.body[lang]"
+                              rows="3"
+                              maxlength="2000"
+                              placeholder="Текст карточки"
+                              :aria-label="`Карточка ${k + 1}: текст`"
+                            />
+                          </div>
+                        </template>
+                        <!-- Отзыв: текст и подпись -->
+                        <div
+                          v-else-if="blockItemType[b.kind] === 'review'"
+                          class="adm-item__fields"
+                        >
+                          <textarea
+                            v-model="i.body[lang]"
+                            rows="3"
+                            maxlength="2000"
+                            placeholder="Текст отзыва"
+                            :aria-label="`Отзыв ${k + 1}: текст`"
+                          />
+                          <input
+                            v-model="i.caption[lang]"
+                            type="text"
+                            maxlength="300"
+                            placeholder="Подпись: «Посетитель выставки»"
+                            :aria-label="`Отзыв ${k + 1}: подпись`"
+                          />
+                        </div>
                         <template v-else-if="blockItemType[b.kind] === 'record'">
                           <input
                             v-model="i.caption[lang]"
@@ -754,8 +877,17 @@ const title = computed(() => form.name.ru || form.name.et || form.name.en || 'Н
                       </div>
                     </VueDraggable>
                     <p class="adm-block__add">
-                      <label v-if="blockItemType[b.kind] === 'image'" class="btn btn--sm">
-                        {{ uploading === b.uid ? 'Загружаем…' : 'Добавить фото' }}
+                      <label
+                        v-if="blockItemType[b.kind] === 'image' || blockItemType[b.kind] === 'card'"
+                        class="btn btn--sm"
+                      >
+                        {{
+                          uploading === b.uid
+                            ? 'Загружаем…'
+                            : b.kind === 'cards'
+                              ? 'Добавить карточки с фото'
+                              : 'Добавить фото'
+                        }}
                         <input
                           type="file"
                           accept="image/jpeg,image/png,image/webp"
@@ -768,9 +900,20 @@ const title = computed(() => form.name.ru || form.name.et || form.name.en || 'Н
                           "
                         />
                       </label>
-                      <button v-else class="btn btn--sm" type="button" @click="addItem(b)">
+                      <button
+                        v-if="blockItemType[b.kind] !== 'image'"
+                        :class="blockItemType[b.kind] === 'card' ? 'adm-link-btn' : 'btn btn--sm'"
+                        type="button"
+                        @click="addItem(b)"
+                      >
                         {{
-                          blockItemType[b.kind] === 'record' ? 'Добавить запись' : 'Добавить книгу'
+                          blockItemType[b.kind] === 'record'
+                            ? 'Добавить запись'
+                            : blockItemType[b.kind] === 'card'
+                              ? 'Карточка без фото'
+                              : blockItemType[b.kind] === 'review'
+                                ? 'Добавить отзыв'
+                                : 'Добавить книгу'
                         }}
                       </button>
                     </p>

@@ -196,7 +196,7 @@ const eventsHint = computed(() => {
           <section class="adm-panel" aria-labelledby="p-tags">
             <div class="adm-panel__head">
               <h2 id="p-tags" class="adm-panel__title">Теги</h2>
-              <p class="adm-panel__hint">Перейдут в Mautic как есть — называйте осмысленно</p>
+              <p class="adm-panel__hint">По тегам отбирают контакты — называйте осмысленно</p>
             </div>
             <label class="adm-vh" for="t-input">Добавить тег</label>
             <div class="adm-tag-input">
@@ -295,16 +295,6 @@ const eventsHint = computed(() => {
                     {{ lead.consent.requestId }} · политика, версия {{ lead.consent.policyVersion }}
                   </template>
                   <template v-else>Нет — заявки внесены вручную</template>
-                </dd>
-              </div>
-              <div>
-                <dt>Mautic</dt>
-                <dd>
-                  {{
-                    lead.marketing === 'yes'
-                      ? 'Уедет при выгрузке · этап 5'
-                      : 'Не выгружается — нет согласия на рассылку · этап 5'
-                  }}
                 </dd>
               </div>
             </dl>

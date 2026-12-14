@@ -10,12 +10,24 @@ import type { SiteShopCard } from './site-shop'
 
 // ---------- Блоки ----------
 
-export const authorBlockKinds = ['works', 'shows', 'records', 'video', 'books', 'text'] as const
+export const authorBlockKinds = [
+  'works',
+  'shows',
+  'records',
+  'video',
+  'books',
+  'cards',
+  'reviews',
+  'text',
+] as const
 export type AuthorBlockKind = (typeof authorBlockKinds)[number]
 
 /** Название и подсказка блока в админке */
 export const authorBlockKindInfo: Record<AuthorBlockKind, { name: string; hint: string }> = {
-  works: { name: 'Работы', hint: 'Картины и рисунки целиком, крупно по нажатию' },
+  works: {
+    name: 'Работы',
+    hint: 'Картины по четыре в ряд, одного размера, с подписью под каждой; целиком — по нажатию',
+  },
   shows: { name: 'Выставки', hint: 'Афиши, по четыре в ряд, крупно по нажатию' },
   records: {
     name: 'Записи',
@@ -23,16 +35,23 @@ export const authorBlockKindInfo: Record<AuthorBlockKind, { name: string; hint: 
   },
   video: { name: 'Видео', hint: 'Одно видео YouTube с заставкой рядом с текстом' },
   books: { name: 'Книги', hint: 'Товары магазина; на сайте — только те, что видны на этом языке' },
+  cards: { name: 'Карточки', hint: 'Фото, заголовок и текст, по три в ряд — как новости' },
+  reviews: { name: 'Отзывы', hint: 'Текст отзыва и подпись, по два в ряд' },
   text: { name: 'Свободный раздел', hint: 'Заголовок и текст в редакторе' },
 }
 
-/** У каких блоков элементы — фото, записи или книги */
-export const blockItemType: Record<AuthorBlockKind, 'image' | 'record' | 'book' | null> = {
+/** У каких блоков элементы — фото, записи, книги, карточки или отзывы */
+export const blockItemType: Record<
+  AuthorBlockKind,
+  'image' | 'record' | 'book' | 'card' | 'review' | null
+> = {
   works: 'image',
   shows: 'image',
   records: 'record',
   video: null,
   books: 'book',
+  cards: 'card',
+  reviews: 'review',
   text: null,
 }
 
@@ -80,6 +99,8 @@ export interface AdminAuthorItem {
   youtube: string | null
   productId: number | null
   caption: Localized<string>
+  /** Текст карточки или отзыва; у картины — описание для окна с фото */
+  body: Localized<string>
 }
 
 export interface AdminAuthorBlock {
@@ -180,6 +201,7 @@ export const authorItemSchema = z.object({
   youtube,
   productId: z.number().int().positive().nullable(),
   caption: localized(str(300)),
+  body: localized(str(2000)).default({}),
 })
 
 export const authorBlockSchema = z.object({
@@ -230,6 +252,8 @@ export interface SiteAuthorItem {
   legacyImage: string | null
   youtube: string | null
   caption: string
+  /** Текст карточки или отзыва; у картины — описание для окна с фото */
+  body: string
 }
 
 /** Раздел страницы на языке страницы. Пустые разделы сервер не отдаёт */
@@ -276,6 +300,8 @@ export function isEmptyBlock(b: SiteAuthorBlock): boolean {
     case 'works':
     case 'shows':
     case 'records':
+    case 'cards':
+    case 'reviews':
       return !b.items.length
     case 'books':
       return !b.books.length

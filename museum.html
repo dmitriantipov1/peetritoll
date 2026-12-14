@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kurale&family=Lora:ital,wght@0,400;0,500;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/style.css?v=20261208">
+  <link rel="stylesheet" href="./css/style.css?v=20261214-2">
 </head>
 <body>
 
@@ -24,7 +24,10 @@
     <nav class="nav" id="nav" aria-label="Главное меню">
       <ul class="nav__list">
         <li class="nav__item nav__item--sub">
-          <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-about">О нас<span class="nav__caret" aria-hidden="true"></span></button>
+          <div class="nav__head">
+            <a class="nav__link" href="./about.html">О нас</a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-about" aria-label="Разделы: О нас"><span class="nav__caret" aria-hidden="true"></span></button>
+          </div>
           <div class="nav__sub" id="nav-sub-about">
             <ul class="nav__sublist">
               <li><a class="nav__sublink" href="./about.html">Семейное дело</a></li>
@@ -35,9 +38,25 @@
             </ul>
           </div>
         </li>
-        <li><a class="nav__link" href="./restaurant.html">Ресторан</a></li>
         <li class="nav__item nav__item--sub">
-          <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-menu">Меню<span class="nav__caret" aria-hidden="true"></span></button>
+          <div class="nav__head">
+            <a class="nav__link" href="./restaurant.html">Ресторан</a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-restaurant" aria-label="Разделы: Ресторан"><span class="nav__caret" aria-hidden="true"></span></button>
+          </div>
+          <div class="nav__sub" id="nav-sub-restaurant">
+            <ul class="nav__sublist">
+              <li><a class="nav__sublink" href="./restaurant.html">Залы и события</a></li>
+              <li><a class="nav__sublink" href="./restaurant.html#galereya">Галерея</a></li>
+              <li><a class="nav__sublink" href="./restaurant.html#otzyvy">Отзывы гостей</a></li>
+              <li><a class="nav__sublink" href="./restaurant.html#bron">Забронировать стол</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--sub">
+          <div class="nav__head">
+            <a class="nav__link" href="./menu.html">Меню</a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-menu" aria-label="Разделы: Меню"><span class="nav__caret" aria-hidden="true"></span></button>
+          </div>
           <div class="nav__sub" id="nav-sub-menu">
             <ul class="nav__sublist">
               <li><a class="nav__sublink" href="./menu.html">Роспись кушаньям<small>Основное меню</small></a></li>
@@ -47,7 +66,10 @@
           </div>
         </li>
         <li class="nav__item nav__item--sub">
-          <button class="nav__link nav__toggle is-current" type="button" aria-expanded="false" aria-controls="nav-sub-museum">Музей<span class="nav__caret" aria-hidden="true"></span></button>
+          <div class="nav__head">
+            <a class="nav__link is-current" href="./museum.html">Музей</a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-museum" aria-label="Разделы: Музей"><span class="nav__caret" aria-hidden="true"></span></button>
+          </div>
           <div class="nav__sub" id="nav-sub-museum">
             <ul class="nav__sublist">
               <li><a class="nav__sublink" href="./museum.html" aria-current="page">Выставка</a></li>
@@ -61,7 +83,10 @@
           </div>
         </li>
         <li class="nav__item nav__item--sub">
-          <button class="nav__link nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-services">Услуги<span class="nav__caret" aria-hidden="true"></span></button>
+          <div class="nav__head">
+            <a class="nav__link" href="./services.html">Услуги</a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-services" aria-label="Разделы: Услуги"><span class="nav__caret" aria-hidden="true"></span></button>
+          </div>
           <div class="nav__sub" id="nav-sub-services">
             <ul class="nav__sublist">
               <li><a class="nav__sublink" href="./services.html">Все услуги</a></li>
@@ -73,8 +98,36 @@
             </ul>
           </div>
         </li>
-        <li><a class="nav__link" href="./contacts.html">Контакты</a></li>
-        <li><a class="nav__link" href="./shop.html">Магазин</a></li>
+        <li class="nav__item nav__item--sub">
+          <div class="nav__head">
+            <a class="nav__link" href="./contacts.html">Контакты</a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-contacts" aria-label="Разделы: Контакты"><span class="nav__caret" aria-hidden="true"></span></button>
+          </div>
+          <div class="nav__sub" id="nav-sub-contacts">
+            <ul class="nav__sublist">
+              <li><a class="nav__sublink" href="./contacts.html">Как нас найти</a></li>
+              <li><a class="nav__sublink" href="./contacts.html#chasy">Часы работы</a></li>
+              <li><a class="nav__sublink" href="./contacts.html#doroga">Как добраться</a></li>
+              <li><a class="nav__sublink" href="./contacts.html#napisat">Написать нам</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--sub">
+          <div class="nav__head">
+            <a class="nav__link" href="./shop.html">Магазин</a>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sub-shop" aria-label="Разделы: Магазин"><span class="nav__caret" aria-hidden="true"></span></button>
+          </div>
+          <div class="nav__sub" id="nav-sub-shop">
+            <ul class="nav__sublist">
+              <li><a class="nav__sublink" href="./shop.html">Вся лавка</a></li>
+              <li><a class="nav__sublink" href="./shop.html#antique">Антиквариат</a></li>
+              <li><a class="nav__sublink" href="./shop.html#books">Книги</a></li>
+              <li><a class="nav__sublink" href="./shop.html#photos">Фото и карты</a></li>
+              <li><a class="nav__sublink" href="./shop.html#art">Картины и открытки</a></li>
+              <li><a class="nav__sublink" href="./shop.html#souvenirs">Сувениры</a></li>
+            </ul>
+          </div>
+        </li>
       </ul>
     </nav>
 
@@ -413,7 +466,7 @@
           <a class="author__photo" href="./author-kirillov.html" tabindex="-1" aria-hidden="true"><div class="photo__frame"><img src="./images/author-kirillov.jpg" alt="Андрей Кириллов" loading="lazy" data-ph="author-kirillov.jpg"></div></a>
           <div class="guide__body">
             <h3 class="guide__name">Андрей Кириллов</h3>
-            <p class="guide__role">Художник, график</p>
+            <p class="guide__role">Художник, краевед</p>
             <a class="link-caps" href="./author-kirillov.html">Подробнее</a>
           </div>
         </li>
@@ -421,7 +474,7 @@
           <a class="author__photo" href="./author.html" tabindex="-1" aria-hidden="true"><div class="photo__frame"><img src="./images/author-laan.jpg" alt="Пауль Лаан" loading="lazy" data-ph="author-laan.jpg"></div></a>
           <div class="guide__body">
             <h3 class="guide__name">Пауль Лаан</h3>
-            <p class="guide__role">Филолог, архивист</p>
+            <p class="guide__role">Филолог, общественный деятель</p>
             <a class="link-caps" href="./author.html">Подробнее</a>
           </div>
         </li>
@@ -429,7 +482,7 @@
           <a class="author__photo" href="./author-maljutina.html" tabindex="-1" aria-hidden="true"><div class="photo__frame"><img src="./images/author-maljutina.jpg" alt="Галина Малютина" loading="lazy" data-ph="author-maljutina.jpg"></div></a>
           <div class="guide__body">
             <h3 class="guide__name">Галина Малютина</h3>
-            <p class="guide__role">Писательница</p>
+            <p class="guide__role">Писательница, поэтесса</p>
             <a class="link-caps" href="./author-maljutina.html">Подробнее</a>
           </div>
         </li>
@@ -437,7 +490,7 @@
           <a class="author__photo" href="./author.html" tabindex="-1" aria-hidden="true"><div class="photo__frame"><img src="./images/author-kats.jpg" alt="Йосеф Кац" loading="lazy" data-ph="author-kats.jpg"></div></a>
           <div class="guide__body">
             <h3 class="guide__name">Йосеф Кац</h3>
-            <p class="guide__role">Писатель</p>
+            <p class="guide__role">Писатель, краевед</p>
             <a class="link-caps" href="./author.html">Подробнее</a>
           </div>
         </li>
@@ -471,6 +524,6 @@
   </div>
 </footer>
 
-<script src="./js/main.js?v=20261204-2"></script>
+<script src="./js/main.js?v=20261214"></script>
 </body>
 </html>

@@ -1,7 +1,8 @@
 // Авторы «Музея» (7.2, решение 04.12.2026): ведутся в админке, страница автора собирается из блоков.
 // Автор — карточка в «Музее» и страница /authors/<slug>; языки показа — как у товаров (8.5).
-// Блоки — разделы страницы по порядку: работы, выставки, записи, видео, книги, свободный текст.
-// У блока — элементы (картина, афиша, запись YouTube, книга из магазина). Типы — shared/authors.ts.
+// Блоки — разделы страницы по порядку: работы, выставки, записи, видео, книги, свободный текст,
+// карточки и отзывы (14.12.2026, страница Кириллова).
+// У блока — элементы (картина, афиша, запись YouTube, книга из магазина, карточка, отзыв). Типы — shared/authors.ts.
 import {
   check,
   index,
@@ -104,12 +105,13 @@ export const authorBlocks = pgTable(
     index('author_blocks_author').on(t.authorId, t.sort),
     check(
       'author_blocks_kind',
-      sql`${t.kind} in ('works', 'shows', 'records', 'video', 'books', 'text')`,
+      sql`${t.kind} in ('works', 'shows', 'records', 'video', 'books', 'text', 'cards', 'reviews')`,
     ),
   ],
 )
 
-// Элементы блока: картина или афиша (фото), запись (YouTube), книга (товар магазина)
+// Элементы блока: картина или афиша (фото), запись (YouTube), книга (товар магазина),
+// карточка (фото, заголовок, текст), отзыв (текст и подпись)
 export const authorBlockItems = pgTable(
   'author_block_items',
   {
@@ -123,8 +125,11 @@ export const authorBlockItems = pgTable(
     // Запись: id ролика; пусто — «запись скоро»
     youtube: text('youtube'),
     productId: integer('product_id').references(() => products.id, { onDelete: 'cascade' }),
-    // Подпись картины, афиши или название записи на каждом языке
+    // Подпись картины, афиши или название записи на каждом языке; у карточки — заголовок,
+    // у отзыва — кто написал
     caption: jsonb('caption').$type<Localized<string>>().notNull().default({}),
+    // Текст карточки или отзыва; у картины — описание для окна с фото (14.12.2026)
+    body: jsonb('body').$type<Localized<string>>().notNull().default({}),
   },
   (t) => [index('author_block_items_block').on(t.blockId, t.sort)],
 )

@@ -211,6 +211,13 @@
       "when": 1796406933267,
       "tag": "0029_authors",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1797239575825,
+      "tag": "0030_author-cards-reviews",
+      "breakpoints": true
     }
   ]
 }

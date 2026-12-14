@@ -118,8 +118,8 @@ const social = computed(() =>
       <div class="container">
         <SectionHead num="02" :crumb="t('contacts.hoursCrumb')" :title="t('contacts.hoursTitle')" />
 
-        <!-- Текст во всю колонку, до блока особых дней (заказчица, 22.11.2026) -->
-        <div class="intro intro--wide" :class="{ 'intro--single': !c.specialDays.length }">
+        <!-- Текст во всю колонку, до блока особых дней (заказчица, 22.11.2026); блок во всю ширину, как другие (14.12.2026) -->
+        <div class="intro intro--full" :class="{ 'intro--single': !c.specialDays.length }">
           <div class="intro__text">
             <h3 class="intro__title">{{ t('contacts.hoursLead') }}</h3>
             <p>{{ t('contacts.hoursText') }}</p>

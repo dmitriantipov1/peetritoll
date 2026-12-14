@@ -21,8 +21,8 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && nav.classList.contains('is-open')) setMenu(false);
 });
 
-// Выпадающие списки в шапке: «Меню» (созвон 12.11.2026), «О нас» и «Услуги» (20.11.2026).
-// По нажатию, закрывается кликом мимо, по пункту (ссылки на разделы той же страницы) и Esc.
+// Выпадающие списки в шапке — у всех пунктов (14.12.2026). Название — ссылка на страницу, список открывает
+// стрелка рядом (.nav__toggle); закрывается кликом мимо, по пункту (ссылки на разделы той же страницы) и Esc.
 // На компьютере открывается и при наведении — это в CSS
 document.querySelectorAll('.nav__item--sub').forEach((item) => {
   const toggle = item.querySelector('.nav__toggle');
@@ -470,9 +470,14 @@ document.querySelectorAll('[data-filter-group]').forEach((group) => {
       });
     });
   });
-  // Ссылка сразу на категорию: shop.html#books
-  const fromHash = group.querySelector('[data-filter="' + location.hash.slice(1) + '"]');
-  if (location.hash && fromHash) fromHash.click();
+  // Ссылка сразу на категорию: shop.html#books. Категории есть и в списке «Магазин» в шапке (14.12.2026) —
+  // на самой странице магазина меняется только якорь, поэтому слушаем и его смену
+  const applyHash = () => {
+    const fromHash = group.querySelector('[data-filter="' + location.hash.slice(1) + '"]');
+    if (location.hash && fromHash) fromHash.click();
+  };
+  applyHash();
+  window.addEventListener('hashchange', applyHash);
 });
 
 // «Показать ещё» (17.11.2026): видно первые data-page карточек, кнопка — только если есть ещё;
@@ -1534,4 +1539,27 @@ function filterSwap(scope, itemSelector, apply) {
   document.querySelectorAll('[data-cookie-settings]').forEach((btn) => btn.addEventListener('click', open));
 
   if (!read()) open();
+})();
+
+// ---------- Кнопка «Наверх» (14.12.2026) ----------
+// На всех страницах: появляется, когда страницу прокрутили примерно на экран, плавно поднимает к началу
+// (при «уменьшить движение» — сразу). Создаётся здесь, в разметке страниц её нет
+(() => {
+  const btn = document.createElement('button');
+  btn.className = 'to-top';
+  btn.type = 'button';
+  btn.setAttribute('aria-label', 'Наверх');
+  btn.innerHTML = '<span class="to-top__arrow" aria-hidden="true"></span>';
+  document.body.append(btn);
+
+  const update = () => btn.classList.toggle('is-shown', window.scrollY > window.innerHeight * 0.8);
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+
+  btn.addEventListener('click', () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    // Фокус — на начало страницы, чтобы с клавиатуры не остаться внизу
+    document.querySelector('.header__logo')?.focus({ preventScroll: true });
+  });
 })();

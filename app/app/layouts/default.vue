@@ -34,6 +34,7 @@ useHead(() => ({
     </main>
     <SiteFooter />
     <CartToast />
+    <ToTop />
     <CookieBanner />
   </div>
 </template>

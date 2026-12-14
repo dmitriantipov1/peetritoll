@@ -3,9 +3,12 @@
 // оставил почту) и сообщение в Telegram, если бот настроен. В базе не храним — поэтому если
 // не ушло ни письмо, ни Telegram, говорим гостю об этом, а не делаем вид, что всё в порядке.
 // Защита от спама — как у заявок: ловушка website и не больше 10 отправок за 10 минут с адреса.
+// Человек — в лиды (8.2, 14.12.2026: все формы пишут в лиды), с автотегом «сообщение с сайта»;
+// само сообщение — нет. Согласия на рассылку в этой форме нет.
 import { contactMessageSchema } from '#shared/contact-message'
 import { PRIVACY_POLICY_VERSION } from '#shared/requests'
 import { defaultNotifications, notificationsSchema } from '#shared/site-settings'
+import { MESSAGE_LEAD_TAG } from '#shared/leads'
 
 const localeNames = { et: 'эстонская', en: 'английская', ru: 'русская' } as const
 
@@ -22,7 +25,26 @@ export default defineEventHandler(async (event) => {
   }
 
   const msg = validateWith(contactMessageSchema)(body)
-  const sentAt = new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Tallinn' })
+  const now = new Date()
+  const sentAt = now.toLocaleString('ru-RU', { timeZone: 'Europe/Tallinn' })
+
+  // Контакт в лиды. Сбой здесь не мешает отправить само сообщение
+  try {
+    await useDb().transaction((tx) =>
+      upsertLead(tx, {
+        name: msg.name,
+        email: msg.email?.toLowerCase() ?? null,
+        phone: msg.phone,
+        locale: msg.locale,
+        at: now,
+        optIn: false,
+        source: MESSAGE_LEAD_TAG,
+        tag: MESSAGE_LEAD_TAG,
+      }),
+    )
+  } catch (e) {
+    console.error('Сообщение с сайта: контакт не записан в лиды', e)
+  }
 
   let delivered = false
 
