@@ -239,6 +239,16 @@ const social = computed(() =>
           <div class="prose">
             <h3 class="intro__title">{{ t('contacts.writeLead') }}</h3>
             <p>{{ t('contacts.writeText') }}</p>
+            <!-- Мессенджер — WhatsApp из настроек контактов, кнопка сразу открывает чат (14.12.2026) -->
+            <p v-if="c.whatsapp" class="prose__action">
+              <a
+                class="btn btn--sm"
+                :href="`https://wa.me/${phoneDigits(c.whatsapp).replace('+', '')}`"
+                target="_blank"
+                rel="noopener"
+                >{{ t('contacts.writeWhatsapp') }}</a
+              >
+            </p>
             <p class="quote">
               {{ t('contacts.writeQuote1') }}<br /><span class="quote__indent">{{
                 t('contacts.writeQuote2')

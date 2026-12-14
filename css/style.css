@@ -1122,6 +1122,8 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 }
 .two-col--reverse > :first-child { order: 2; }
 .prose p { margin-bottom: var(--s-2); max-width: 62ch; }
+/* Кнопка под текстом (WhatsApp в «Написать нам», 14.12.2026) — с отступом до цитаты */
+.prose .prose__action { margin: var(--s-3) 0 var(--s-5); }
 
 .chips { display: flex; flex-wrap: wrap; gap: var(--s-1); margin-bottom: var(--s-4); list-style: none; }
 /* li — тоже flex, иначе ссылка внутри остаётся строчной и её padding наезжает на соседний ряд */
