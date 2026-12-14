@@ -111,7 +111,8 @@ export async function linkRequestToLead(tx: Tx, row: RequestRow): Promise<number
     phone: row.phone,
     locale: row.locale,
     at: row.createdAt,
-    optIn: row.source === 'site' && row.marketingOptIn,
+    // Без почты рассылку слать некуда — согласие не ставим (14.12.2026)
+    optIn: row.source === 'site' && row.marketingOptIn && !!row.email,
     source: `заявка № ${row.id}`,
     tag: requestTag(row),
   })
@@ -202,6 +203,23 @@ export async function loadLeadList(): Promise<AdminLeadRow[]> {
   })
   const [stats, dupes] = await Promise.all([statsFor(list.map((l) => l.id)), dupePhones()])
   return list.map((l) => toRow(l, stats.get(l.id), dupes))
+}
+
+/** Для выгрузки в Excel: строки списка по номерам (порядок — как в списке) и откуда согласие */
+export async function loadLeadsForExport(
+  ids: number[],
+): Promise<(AdminLeadRow & { marketingSource: string | null })[]> {
+  if (!ids.length) return []
+  const list = await useDb().query.leads.findMany({
+    where: inArray(leads.id, ids),
+    with: { tags: true },
+    orderBy: [desc(leads.lastEventAt)],
+  })
+  const [stats, dupes] = await Promise.all([statsFor(list.map((l) => l.id)), dupePhones()])
+  return list.map((l) => ({
+    ...toRow(l, stats.get(l.id), dupes),
+    marketingSource: l.marketingSource,
+  }))
 }
 
 /** Карточка: контакт, события, согласия, возможные дубли */

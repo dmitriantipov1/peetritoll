@@ -4,7 +4,8 @@
 // не ушло ни письмо, ни Telegram, говорим гостю об этом, а не делаем вид, что всё в порядке.
 // Защита от спама — как у заявок: ловушка website и не больше 10 отправок за 10 минут с адреса.
 // Человек — в лиды (8.2, 14.12.2026: все формы пишут в лиды), с автотегом «сообщение с сайта»;
-// само сообщение — нет. Согласия на рассылку в этой форме нет.
+// само сообщение — нет. Галочка «Хочу получать новости» (14.12.2026) — согласие на рассылку в лидах,
+// только если оставлен e-mail: без почты слать некуда.
 import { contactMessageSchema } from '#shared/contact-message'
 import { PRIVACY_POLICY_VERSION } from '#shared/requests'
 import { defaultNotifications, notificationsSchema } from '#shared/site-settings'
@@ -37,7 +38,7 @@ export default defineEventHandler(async (event) => {
         phone: msg.phone,
         locale: msg.locale,
         at: now,
-        optIn: false,
+        optIn: msg.marketingOptIn && !!msg.email,
         source: MESSAGE_LEAD_TAG,
         tag: MESSAGE_LEAD_TAG,
       }),
@@ -69,6 +70,7 @@ export default defineEventHandler(async (event) => {
           msg.message,
           '',
           `Согласие на обработку данных: да, политика версии ${PRIVACY_POLICY_VERSION}, ${sentAt}`,
+          `Согласие на рассылку: ${msg.marketingOptIn && msg.email ? 'да' : 'нет'}`,
           msg.email
             ? 'Ответ на это письмо уйдёт гостю.'
             : 'Гость оставил телефон — ответьте звонком или сообщением.',

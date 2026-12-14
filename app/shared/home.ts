@@ -6,6 +6,8 @@ import type { SiteEvents } from './site-events'
 export interface HomeShopCategory {
   slug: string
   name: string
+  /** Строка под названием; только на языке страницы, без подстановки другого */
+  description: string | null
 }
 
 export interface HomeProduct {

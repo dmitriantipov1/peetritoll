@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Лиды (8.2): все, кто оставлял заявки, — один человек, один контакт.
-// Разметка и классы — из прототипа (admin/leads.html). Экспорт CSV — этап 5.
+// Разметка и классы — из прототипа (admin/leads.html). Экспорт в Excel — то, что видно с фильтрами (14.12.2026).
 import { todayInTallinn } from '#shared/dates'
 import { plural } from '#shared/plural'
 import {
@@ -83,6 +83,34 @@ const newThisMonth = computed(
 )
 const dupes = computed(() => rows.value.filter((r) => r.possibleDupe).length)
 
+// ---------- Выгрузка в Excel ----------
+
+const { can } = useAdminUser()
+const canExport = computed(() => can('leads', 'edit'))
+const exporting = ref(false)
+const exportError = ref('')
+
+async function exportExcel() {
+  exportError.value = ''
+  exporting.value = true
+  try {
+    const blob = await $fetch<Blob>('/api/admin/leads/export', {
+      method: 'POST',
+      body: { ids: shown.value.map((r) => r.id) },
+      responseType: 'blob',
+    })
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = `leads-${todayInTallinn()}.xlsx`
+    a.click()
+    URL.revokeObjectURL(a.href)
+  } catch (e) {
+    exportError.value = apiErrorMessage(e, 'Не удалось выгрузить. Попробуйте ещё раз.')
+  } finally {
+    exporting.value = false
+  }
+}
+
 const date = (iso: string) =>
   new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Tallinn' }).format(new Date(iso))
 const shortDate = (iso: string) =>
@@ -109,12 +137,20 @@ const shortDate = (iso: string) =>
           </svg>
           <input v-model="search" type="search" placeholder="Имя, e-mail или телефон" />
         </label>
-        <button class="btn btn--sm" type="button" disabled title="Этап 5">
-          Экспорт CSV · этап 5
+        <button
+          v-if="canExport"
+          class="btn btn--sm"
+          type="button"
+          :disabled="exporting || !shown.length"
+          :title="`Выгрузить в Excel то, что видно в списке: ${shown.length}`"
+          @click="exportExcel"
+        >
+          {{ exporting ? 'Выгружаем…' : `Экспорт в Excel · ${shown.length}` }}
         </button>
       </div>
     </header>
 
+    <p v-if="exportError" class="adm-alert" role="alert">{{ exportError }}</p>
     <p v-if="error" class="adm-alert" role="alert">
       {{ apiErrorMessage(error, 'Не удалось загрузить лиды.') }}
     </p>

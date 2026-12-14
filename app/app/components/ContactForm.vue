@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // «Написать нам» (contacts.html прототипа, раздел 04): имя, телефон и e-mail — отдельными полями,
 // нужно хотя бы одно (заказчица, 22.11.2026),
-// сообщение, согласие. Не заявка — письмо сотрудникам и Telegram (server/api/site/message.post.ts).
+// сообщение, согласие; необязательная галочка рассылки (14.12.2026). Не заявка — письмо сотрудникам и Telegram (server/api/site/message.post.ts).
 const { t, locale } = useI18n()
 const { $track } = useNuxtApp()
 const localePath = useLocalePath()
@@ -12,6 +12,7 @@ const form = reactive({
   email: '',
   message: '',
   consent: false,
+  marketingOptIn: false,
   website: '',
 })
 
@@ -36,7 +37,14 @@ async function submit() {
     sent.value = true
     $track('generate_lead', { form: 'message' })
     fc.reset()
-    Object.assign(form, { name: '', phone: '', email: '', message: '', consent: false })
+    Object.assign(form, {
+      name: '',
+      phone: '',
+      email: '',
+      message: '',
+      consent: false,
+      marketingOptIn: false,
+    })
     await nextTick()
     done.value?.focus()
   } catch (e) {
@@ -111,6 +119,10 @@ async function submit() {
       >
     </label>
     <FieldError id="c-consent-err" :msg="fc.error('consent')" />
+    <label class="form__check form__full">
+      <input v-model="form.marketingOptIn" name="news" type="checkbox" />
+      <span>{{ t('checkout.news') }}</span>
+    </label>
     <div class="form__full">
       <button class="btn btn--red" type="submit" :disabled="sending">
         {{ sending ? t('lunch.order.sending') : t('contacts.form.send') }}

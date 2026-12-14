@@ -1,0 +1,1 @@
+ALTER TABLE "shop_categories" ADD COLUMN "descriptions" jsonb DEFAULT '{}'::jsonb NOT NULL;

@@ -1,0 +1,2 @@
+ALTER TABLE "leads" ADD COLUMN "unsubscribe_key" uuid DEFAULT gen_random_uuid() NOT NULL;--> statement-breakpoint
+ALTER TABLE "leads" ADD CONSTRAINT "leads_unsubscribe_key_unique" UNIQUE("unsubscribe_key");

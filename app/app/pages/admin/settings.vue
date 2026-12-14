@@ -13,6 +13,12 @@ const { can } = useAdminUser()
 const canEdit = computed(() => can('settings', 'edit'))
 
 const { data, error } = await useFetch<AdminSiteSettings>('/api/admin/settings')
+// Telegram: подключён ли канал — задаётся на сервере, здесь только видно (14.12.2026)
+const { data: telegram } = await useFetch<{
+  connected: boolean
+  title: string | null
+  inviteUrl: string | null
+}>('/api/admin/settings/telegram', { lazy: true, server: false })
 
 const form = ref<AdminSiteSettings | null>(data.value ? structuredClone(toRaw(data.value)) : null)
 const saved = ref(JSON.stringify(form.value))
@@ -166,9 +172,29 @@ async function save() {
               </div>
               <div class="field">
                 <span class="adm-legend-title">Канал в Telegram</span>
-                <span class="adm-note">
-                  Подключим вместе с заявками: каждая заявка — отдельным сообщением
-                </span>
+                <span v-if="!telegram" class="adm-note">Проверяем…</span>
+                <template v-else-if="telegram.connected">
+                  <span>
+                    Подключён<template v-if="telegram.title">: «{{ telegram.title }}»</template>
+                  </span>
+                  <span class="adm-note">
+                    Приходят заявки, заказы и сообщения с сайта — каждое отдельным сообщением
+                  </span>
+                  <a
+                    v-if="telegram.inviteUrl"
+                    class="adm-link-btn"
+                    :href="telegram.inviteUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >Вступить в канал</a
+                  >
+                </template>
+                <template v-else>
+                  <span>Не подключён</span>
+                  <span class="adm-note">
+                    Бот и канал задаются на сервере — обратитесь к разработчику
+                  </span>
+                </template>
               </div>
             </div>
           </section>

@@ -11,6 +11,7 @@ import {
   serial,
   text,
   timestamp,
+  uuid,
 } from 'drizzle-orm/pg-core'
 import { relations, sql } from 'drizzle-orm'
 import type { ContentLocale } from '../../../shared/locales'
@@ -34,6 +35,9 @@ export const leads = pgTable(
     // Когда и где дал согласие на рассылку или отписался — доказательство (8.2)
     marketingAt: timestamp('marketing_at', { withTimezone: true }),
     marketingSource: text('marketing_source'),
+    // Ключ ссылки «Отписаться» в письмах рассылки (этап 5, 14.12.2026). Постоянный: ссылка из старого
+    // письма тоже должна работать. Даёт только отписку, поэтому хранится как есть
+    unsubscribeKey: uuid('unsubscribe_key').notNull().defaultRandom().unique(),
     lastEventAt: timestamp('last_event_at', { withTimezone: true }).notNull().defaultNow(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true })

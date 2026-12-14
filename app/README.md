@@ -67,6 +67,7 @@ docker compose up
 | `/admin/password?token=…`                            | задать пароль по ссылке из «Сотрудников» — без входа                                                                                                                            |
 | `/admin`                                             | заявки: сводка, вкладки по видам, статус, дата визита, поиск                                                                                                                    |
 | `/admin/requests/:id`                                | карточка заявки: визит, расчёт, гость, история, статус                                                                                                                          |
+| `/admin/newsletters`, `/admin/newsletters/:id`       | рассылка: письма подписчикам на трёх языках, просмотр, пробное письмо себе (этап 5)                                                                                             |
 | `/admin/leads`, `/admin/leads/:id`                   | лиды: контакты из заявок, теги, события, рассылка, возможные дубли                                                                                                              |
 | `/admin/products`                                    | товары: категории, языки показа кликом, категории магазина, цены доставки                                                                                                       |
 | `/admin/products/:id`, `/admin/products/new`         | карточка товара: переводы, фото, варианты, файлы цифровых вариантов по языкам                                                                                                   |
@@ -199,13 +200,14 @@ npm run dev
 ## Магазин
 
 - схема — `server/db/schema/shop.ts`, правила и подписи — `shared/shop.ts`
-- категория (переводы, порядок, «скрыта») → товар (категория, состояние, языки показа — 8.5,
+- категория (переводы, порядок, «скрыта», описания для главной — `descriptions` по языкам, только
+  на своём языке, без подстановки русского) → товар (категория, состояние, языки показа — 8.5,
   переводы, фото) → **варианты** (то, что кладут в корзину: физический или цифровой, цена,
   остаток, получение, подпись) → файлы цифрового варианта по языкам (`product_files`, закрытая папка)
 - начальный каталог из прототипа (только в пустой магазин):
   `docker compose exec app npx nuxi task run seed:shop`; данные — `server/db/seed/shop.json`
 - API админки: `GET /api/admin/shop` (товары, категории, настройки, раздел), `PATCH /api/admin/products/:id/locales`,
-  категории — `/api/admin/shop/categories` (POST, PUT/DELETE `:id`, PUT `order`), `PUT /api/admin/shop/settings`,
+  категории — `/api/admin/shop/categories` (POST, PUT/DELETE `:id`, PUT `order`, PUT `:id/descriptions`), `PUT /api/admin/shop/settings`,
   `PUT /api/admin/shop/section`; право — раздел «Товары» (`products`)
 - карточка товара сохраняется целиком (`saveProduct`, `server/utils/products.ts`): переводы и фото заменяются,
   варианты — по номеру (новые добавляются, пропавшие удаляются вместе с файлами)
@@ -274,6 +276,10 @@ Hosted Checkout (5.3 в требованиях): покупатель плати
 
 ### Бот Telegram и канал для заявок
 
+- в «Настройках сайта» видно, подключён ли канал и как он называется (`/api/admin/settings/telegram`);
+  ссылка «Вступить в канал» — из `NUXT_TELEGRAM_INVITE_URL` в `.env`, видна только тем, кто может
+  менять настройки. В код и `.env.example` саму ссылку не класть: репозиторий публичный
+
 1. В Telegram открыть **@BotFather** → `/newbot` → имя («Peetri Toll — заявки») и адрес бота,
    который кончается на `bot` (например, `peetritoll_requests_bot`). BotFather пришлёт **токен**
    вида `123456789:AA…` — это пароль бота: только в `.env`, не в чат и не в репозиторий.
@@ -297,6 +303,23 @@ Hosted Checkout (5.3 в требованиях): покупатель плати
 - автотег по виду заявки — `autoTagFor`; согласие на рассылку переносится только из заявки с сайта,
   в админке его можно снять (`marketingOff`), но не включить
 - привязать заявки без контакта (заведённые до лидов): `npx nuxi task run leads:link-requests`
+- выгрузка в Excel (этап 5, слой 1): `POST /api/admin/leads/export { ids }` — номера присылает список,
+  выгружается то, что видно с фильтрами; файл собирает `server/utils/leads-excel.ts` (exceljs). Право — правка лидов
+- отписка (этап 5, слой 2): у лида постоянный `unsubscribe_key` (uuid). Ссылка в тексте письма — страница
+  `/<язык>/unsubscribe?key=…` с кнопкой (`unsubscribePageUrl`); почтовым программам — заголовки
+  `List-Unsubscribe` и `List-Unsubscribe-Post` (`unsubscribeHeaders`, RFC 8058). Оба пути — `POST /api/site/unsubscribe`,
+  только POST: сканеры писем открывают ссылки сами. Отписка ставит рассылку «нет» с источником
+  «отписка по ссылке из письма» (`server/utils/subscriptions.ts`)
+- рассылка (этап 5, слой 3): `/admin/newsletters`, право `newsletter`. Таблица `newsletters` (`server/db/schema/newsletters.ts`),
+  правила и типы — `shared/newsletters.ts` (на каком языке получит — `newsletterLocaleFor`), сервер — `server/utils/newsletters.ts`:
+  письмо собирает `newsletterLetter` (блок `unsubscribe` в `mail-layout.ts`), просмотр — `POST /api/admin/newsletters/preview`,
+  пробное себе — `POST /api/admin/newsletters/:id/test`
+- отправка (слой 4): `POST /api/admin/newsletters/:id/send` фиксирует получателей в `newsletter_sends`
+  (рассылка «да» и e-mail; нет текста на его языке — эстонский, нет и его — «пропущено») и ставит письмо «Отправляется». Очередь шлёт
+  `processNewsletterQueue` — сразу первую порцию и дальше задача `newsletters:send` каждую минуту
+  (`nitro.scheduledTasks`); размер порции — `NUXT_NEWSLETTER_PER_MINUTE` (60). Перед письмом — проверка, что
+  человек не отписался. Журнал — `GET …/:id/sends`, «Повторить неудачные» — `POST …/:id/retry`.
+  В разработке все письма ловит Mailpit; вручную порция — `curl -X POST localhost:3000/_nitro/tasks/newsletters:send`
 
 ## Сводка
 

@@ -26,10 +26,17 @@ const shopPath = computed(() => localePath('/shop'))
         <p>{{ t('home.shop.text') }}</p>
       </div>
 
-      <ul v-if="shop.categories.length" class="explore">
+      <!-- Категории — все в один ряд; «Смотреть товары» — видно, что это переход в магазин (14.12.2026) -->
+      <ul
+        v-if="shop.categories.length"
+        class="explore explore--row"
+        :style="{ '--n': shop.categories.length }"
+      >
         <li v-for="c in shop.categories" :key="c.slug">
           <NuxtLink class="explore__link" :to="`${shopPath}#${c.slug}`">
             <span class="explore__title">{{ c.name }}</span>
+            <span v-if="c.description" class="explore__text">{{ c.description }}</span>
+            <span class="explore__more">{{ t('home.shop.look') }}</span>
           </NuxtLink>
         </li>
       </ul>

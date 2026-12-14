@@ -53,6 +53,7 @@ const form = reactive({
   email: '',
   comment: '',
   consent: false,
+  marketingOptIn: false,
   website: '',
 })
 
@@ -139,6 +140,7 @@ async function submit() {
         email: form.email,
         comment: form.comment,
         consent: form.consent,
+        marketingOptIn: form.marketingOptIn,
         website: form.website,
       },
     })
@@ -314,6 +316,10 @@ function again() {
             >
           </label>
 <FieldError id="l-consent-err" :msg="fc.error('consent')" />
+          <label class="form__check form__full">
+            <input v-model="form.marketingOptIn" name="news" type="checkbox" />
+            <span>{{ t('checkout.news') }}</span>
+          </label>
           <div class="form__full bq-send">
             <button
               class="btn btn--red"

@@ -70,11 +70,18 @@ export default defineNuxtConfig({
       pass: '',
       from: 'Peetri Toll <noreply@peetritoll.ee>',
     },
+    // Рассылка подписчикам (этап 5): сколько писем в минуту — NUXT_NEWSLETTER_PER_MINUTE.
+    // Почтовые сервисы режут массовую отправку разом; на боевом — по лимиту сервиса заказчицы
+    newsletter: {
+      perMinute: 60,
+    },
     // Уведомления о заявках в канал Telegram (5.4): NUXT_TELEGRAM_BOT_TOKEN, NUXT_TELEGRAM_CHAT_ID.
-    // Пусто — Telegram пропускаем, письмо уходит всё равно
+    // Пусто — Telegram пропускаем, письмо уходит всё равно. NUXT_TELEGRAM_INVITE_URL — ссылка-приглашение
+    // в канал для «Настроек сайта» (14.12.2026); в коде её нет: репозиторий публичный
     telegram: {
       botToken: '',
       chatId: '',
+      inviteUrl: '',
     },
     // Оплата SumUp Hosted Checkout (5.3): NUXT_SUMUP_API_KEY (секретный, sup_sk_…) и
     // NUXT_SUMUP_MERCHANT_CODE. Пусто — онлайн-оплаты нет, заказ «ждёт оплаты» (оплату согласуют вручную)
@@ -103,6 +110,8 @@ export default defineNuxtConfig({
     scheduledTasks: {
       '*/10 * * * *': ['orders:expire'],
       '0 4 * * *': ['media:cleanup'],
+      // Каждую минуту — следующая порция рассылки (server/tasks/newsletters/send.ts)
+      '* * * * *': ['newsletters:send'],
     },
   },
 

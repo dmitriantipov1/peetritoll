@@ -72,5 +72,25 @@
       "maxDate": "No later than {n}",
       "short": "Too short — at least {n} characters"
     }
+  },
+  "unsubscribe": {
+    "title": "Unsubscribe",
+    "lead": "Unsubscribe from our emails?",
+    "text": "Press the button and we will stop sending you news and offers from the tavern and museum. Emails about your requests and orders will still arrive as before.",
+    "confirm": "Unsubscribe",
+    "failed": "Could not unsubscribe. Please try again",
+    "done": {
+      "title": "You have unsubscribed",
+      "text": "You will not receive our newsletter any more. Changed your mind? Subscribe again on the News page."
+    },
+    "already": {
+      "title": "You are already unsubscribed",
+      "text": "We do not send our newsletter to this address."
+    },
+    "unknown": {
+      "title": "This link does not work",
+      "text": "Perhaps it was not copied in full. Write to us and we will unsubscribe you by hand."
+    },
+    "toHome": "To the home page"
   }
 }

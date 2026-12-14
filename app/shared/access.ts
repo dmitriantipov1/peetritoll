@@ -29,6 +29,7 @@ export const sections = {
   products: { label: 'Товары', group: 'Содержимое' },
   gallery: { label: 'Галерея', group: 'Содержимое' },
   leads: { label: 'Лиды', group: 'Люди и сайт', note: 'почта и телефоны гостей' },
+  newsletter: { label: 'Рассылка', group: 'Люди и сайт', note: 'письма всем подписчикам' },
   contacts: { label: 'Контакты и часы', group: 'Люди и сайт' },
   settings: { label: 'Настройки сайта', group: 'Люди и сайт', note: 'разделы, уведомления' },
   // Только админ и владелец, сотруднику не выдаётся

@@ -69,6 +69,15 @@ export interface LeadTag {
 }
 
 /** Строка списка лидов */
+/** Выгрузка в Excel: номера контактов, которые сейчас видны в списке с фильтрами */
+export const LEADS_EXPORT_MAX = 20000
+export const leadsExportSchema = z.object({
+  ids: z
+    .array(z.number().int().positive())
+    .min(1, 'Нет контактов для выгрузки')
+    .max(LEADS_EXPORT_MAX),
+})
+
 export interface AdminLeadRow {
   id: number
   name: string

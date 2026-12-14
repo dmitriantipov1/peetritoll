@@ -111,6 +111,7 @@ const contact = reactive({
   email: '',
   comment: '',
   consent: false,
+  marketingOptIn: false,
   website: '',
 })
 const outOfRange = computed(
@@ -392,6 +393,10 @@ function again() {
           >
         </label>
 <FieldError id="b-consent-err" :msg="fc.error('consent')" />
+        <label class="form__check form__full">
+          <input v-model="contact.marketingOptIn" name="news" type="checkbox" />
+          <span>{{ t('checkout.news') }}</span>
+        </label>
         <p v-if="issues.items" class="form__full form__error">{{ issues.items }}</p>
         <div class="form__full bq-send">
           <button

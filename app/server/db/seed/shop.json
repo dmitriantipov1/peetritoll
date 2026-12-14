@@ -7,6 +7,9 @@
         "et": "Raamatud",
         "en": "Books",
         "ru": "Книги"
+      },
+      "descriptions": {
+        "ru": "Краеведение, проза и поэзия о Палдиски — издания «Петровской Таможни»."
       }
     },
     {
@@ -23,7 +26,8 @@
         "et": "Antiik",
         "en": "Antiques",
         "ru": "Антиквариат"
-      }
+      },
+      "descriptions": { "ru": "Самовары, компасы и старинные ключи." }
     },
     {
       "slug": "photos",
@@ -31,6 +35,9 @@
         "et": "Fotod ja kaardid",
         "en": "Photos and maps",
         "ru": "Фото и карты"
+      },
+      "descriptions": {
+        "ru": "Копии старинных фотографий, планов крепости и карт полуострова Пакри."
       }
     },
     {
@@ -39,7 +46,8 @@
         "et": "Maalid ja postkaardid",
         "en": "Paintings and postcards",
         "ru": "Картины и открытки"
-      }
+      },
+      "descriptions": { "ru": "Работы местных художников и наборы открыток «Старый Палдиски»." }
     },
     {
       "slug": "souvenirs",
@@ -47,7 +55,8 @@
         "et": "Suveniirid",
         "en": "Souvenirs",
         "ru": "Сувениры"
-      }
+      },
+      "descriptions": { "ru": "Магниты на память." }
     }
   ],
   "products": [

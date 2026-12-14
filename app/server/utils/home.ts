@@ -39,7 +39,11 @@ async function loadShop(locale: ContentLocale): Promise<NonNullable<HomeData['sh
     // Пустую категорию на главной не показываем — переход в неё ничего не даст
     categories: categories
       .filter((c) => withProducts.has(c.id))
-      .map((c) => ({ slug: c.slug, name: pickTranslation(c.translations, locale)?.name ?? '' })),
+      .map((c) => ({
+        slug: c.slug,
+        name: pickTranslation(c.translations, locale)?.name ?? '',
+        description: c.descriptions[locale] || null,
+      })),
     books: books
       ? onSale
           .filter((p) => p.categoryId === books.id)

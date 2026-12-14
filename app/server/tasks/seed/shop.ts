@@ -40,7 +40,7 @@ interface SeedProduct {
 }
 
 interface SeedShop {
-  categories: { slug: string; names: Localized<string> }[]
+  categories: { slug: string; names: Localized<string>; descriptions?: Localized<string> }[]
   products: SeedProduct[]
 }
 
@@ -64,7 +64,7 @@ export default defineTask({
       for (const [i, c] of seed.categories.entries()) {
         const [row] = await tx
           .insert(shopCategories)
-          .values({ slug: c.slug, sort: i })
+          .values({ slug: c.slug, sort: i, descriptions: c.descriptions ?? {} })
           .returning({ id: shopCategories.id })
         categoryIds.set(c.slug, row!.id)
         await tx

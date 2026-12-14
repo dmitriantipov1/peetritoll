@@ -49,6 +49,7 @@ async function loadCategories(): Promise<AdminShopCategory[]> {
     id: c.id,
     slug: c.slug,
     names: namesOf(c.translations),
+    descriptions: c.descriptions,
     isVisible: c.isVisible,
     products: byCategory.get(c.id) ?? 0,
   }))
@@ -153,6 +154,19 @@ export async function updateShopCategory(id: number, names: Localized<string>, i
     await tx.delete(shopCategoryTranslations).where(eq(shopCategoryTranslations.categoryId, id))
     await tx.insert(shopCategoryTranslations).values(translationRows(id, names))
   })
+}
+
+/** Описания на главной; пустые строки не храним */
+export async function updateShopCategoryDescriptions(id: number, descriptions: Localized<string>) {
+  const clean = Object.fromEntries(
+    contentLocales.filter((l) => descriptions[l]).map((l) => [l, descriptions[l]!]),
+  ) as Localized<string>
+  const [row] = await useDb()
+    .update(shopCategories)
+    .set({ descriptions: clean })
+    .where(eq(shopCategories.id, id))
+    .returning({ id: shopCategories.id })
+  if (!row) throw createError({ statusCode: 404, message: 'Категория не найдена' })
 }
 
 /** Удалить можно только пустую категорию: товары сначала перенести */

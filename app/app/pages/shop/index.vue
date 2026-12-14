@@ -46,6 +46,9 @@ watch(() => route.hash, fromHash)
 
     <section class="section section--shop">
       <div class="container">
+        <!-- Якоря категорий (/shop#books — из шапки и с главной): страница открывается у фильтра,
+             а не там, где гость был на прошлой странице (14.12.2026) -->
+        <span v-for="c in shop.categories" :id="c.slug" :key="c.slug" class="shop-anchor" />
         <div class="shop-bar">
           <div class="chips" role="group" :aria-label="t('shop.categories')">
             <button

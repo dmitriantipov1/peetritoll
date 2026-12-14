@@ -72,6 +72,12 @@ export const adminNav: AdminNavGroup[] = [
     title: 'Люди',
     items: [
       { to: '/admin/leads', label: 'Лиды', icon: 'leads', access: ['leads'] },
+      {
+        to: '/admin/newsletters',
+        label: 'Рассылка',
+        icon: 'newsletter',
+        access: ['newsletter'],
+      },
       { to: '/admin/staff', label: 'Сотрудники', icon: 'staff', access: ['staff'] },
     ],
   },

@@ -48,6 +48,8 @@ export type LetterBlock =
   | { kind: 'links'; head: string; items: { name: string; url: string }[]; button: string }
   /** Одна большая кнопка; в тексте — сама ссылка */
   | { kind: 'button'; label: string; url: string }
+  /** Низ письма рассылки: почему пришло и ссылка «Отписаться» (этап 5) */
+  | { kind: 'unsubscribe'; text: string; label: string; url: string }
 
 export interface Letter {
   locale: ContentLocale
@@ -93,6 +95,8 @@ function blockText(b: LetterBlock): string[] {
       return [b.head, ...b.items.map((i) => `  ${i.name}: ${i.url}`)]
     case 'button':
       return [b.url]
+    case 'unsubscribe':
+      return [b.text, `${b.label}: ${b.url}`]
   }
 }
 
@@ -176,6 +180,11 @@ function blockHtml(b: LetterBlock): string {
     }
     case 'button':
       return `<div style="margin:8px 0 24px">${button(b.label, b.url)}</div>`
+    case 'unsubscribe':
+      return p(
+        `${esc(b.text)} <a href="${esc(b.url)}" target="_blank" style="color:${C.grey}">${esc(b.label)}</a>`,
+        `font-size:13px;color:${C.grey};margin:24px 0 0;padding-top:16px;border-top:1px solid ${C.bg4}`,
+      )
   }
 }
 
@@ -243,11 +252,16 @@ export async function letterLogo(): Promise<MailAttachment> {
 }
 
 /** Отправить письмо гостю: HTML с логотипом и текстовая версия */
-export async function sendLetter(to: string, l: Letter, opts: { replyTo?: string } = {}) {
+export async function sendLetter(
+  to: string,
+  l: Letter,
+  opts: { replyTo?: string; headers?: Record<string, string> } = {},
+) {
   await sendMail({
     to,
     ...renderLetter(l),
     replyTo: opts.replyTo,
+    headers: opts.headers,
     attachments: [await letterLogo()],
   })
 }

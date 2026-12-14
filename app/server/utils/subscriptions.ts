@@ -4,6 +4,10 @@
 // 2. confirmSubscription: гость нажал «Подтвердить» на странице из письма — запись подтверждена,
 //    у контакта (найденного по почте или нового) рассылка «да», автотег «подписка с сайта».
 //
+// 3. unsubscribe (этап 5, 14.12.2026): ссылка «Отписаться» из письма рассылки — рассылка «нет».
+//    Страница сайта с кнопкой (почтовые сканеры открывают ссылки сами) и «в один клик» для
+//    почтовых программ по заголовку List-Unsubscribe (RFC 8058).
+//
 // Ответ формы всегда одинаковый — и для нового адреса, и для уже подписанного: по форме
 // нельзя узнать, подписан ли чужой адрес.
 import { createHash, randomBytes } from 'node:crypto'
@@ -14,7 +18,9 @@ import { PRIVACY_POLICY_VERSION } from '#shared/requests'
 import {
   SUBSCRIBE_LINK_HOURS,
   SUBSCRIBE_RESEND_MINUTES,
+  UNSUBSCRIBE_SOURCE,
   type SubscribeConfirmResult,
+  type UnsubscribeResult,
 } from '#shared/subscriptions'
 import type { Letter } from './mail-layout'
 
@@ -31,7 +37,7 @@ const words: Record<
   ru: {
     subject: 'Подтвердите подписку — Tavern Peetri Toll',
     hello: 'Здравствуйте!',
-    text: 'Кто-то, вероятно вы, подписал этот адрес на новости и приглашения таверны-музея Peetri Toll в Палдиски — письмо раз в месяц.',
+    text: 'Кто-то, вероятно вы, подписал этот адрес на новости и приглашения таверны-музея Peetri Toll в Палдиски.',
     ask: 'Чтобы подписка заработала, откройте ссылку и нажмите «Подтвердить подписку»:',
     button: 'Подтвердить подписку',
     note: `Ссылка действует ${SUBSCRIBE_LINK_HOURS} часов. Если вы не подписывались, просто не обращайте внимания на это письмо — без подтверждения мы ничего не пришлём.`,
@@ -39,7 +45,7 @@ const words: Record<
   et: {
     subject: 'Kinnitage uudiskirja tellimine — Tavern Peetri Toll',
     hello: 'Tere!',
-    text: 'Keegi, tõenäoliselt teie, tellis sellele aadressile Paldiski kõrtsi-muuseumi Peetri Toll uudised ja kutsed — üks kiri kuus.',
+    text: 'Keegi, tõenäoliselt teie, tellis sellele aadressile Paldiski kõrtsi-muuseumi Peetri Toll uudised ja kutsed.',
     ask: 'Tellimuse kinnitamiseks avage link ja vajutage „Kinnitan tellimuse“:',
     button: 'Kinnitan tellimuse',
     note: `Link kehtib ${SUBSCRIBE_LINK_HOURS} tundi. Kui te ei tellinud, jätke see kiri lihtsalt tähelepanuta — ilma kinnituseta me teile midagi ei saada.`,
@@ -47,7 +53,7 @@ const words: Record<
   en: {
     subject: 'Confirm your subscription — Tavern Peetri Toll',
     hello: 'Hello!',
-    text: 'Someone, probably you, subscribed this address to news and invitations from the Peetri Toll tavern and museum in Paldiski — one email a month.',
+    text: 'Someone, probably you, subscribed this address to news and invitations from the Peetri Toll tavern and museum in Paldiski.',
     ask: 'To start the subscription, open the link and press “Confirm subscription”:',
     button: 'Confirm subscription',
     note: `The link is valid for ${SUBSCRIBE_LINK_HOURS} hours. If you did not subscribe, just ignore this email — without confirmation we will not send you anything.`,
@@ -177,4 +183,38 @@ export async function confirmSubscription(token: string): Promise<SubscribeConfi
       .where(eq(subscriptions.id, sub.id))
     return 'confirmed'
   })
+}
+
+// ---------- Отписка ----------
+
+/** Страница сайта с кнопкой «Отписаться» — ссылка в тексте письма */
+export function unsubscribePageUrl(lead: { locale: ContentLocale; unsubscribeKey: string }) {
+  return `${siteUrl()}/${lead.locale}/unsubscribe?key=${lead.unsubscribeKey}`
+}
+
+/**
+ * Заголовки письма рассылки: почтовые программы показывают свою кнопку «Отписаться»
+ * и отписывают одним POST без страницы (RFC 8058)
+ */
+export function unsubscribeHeaders(lead: { unsubscribeKey: string }): Record<string, string> {
+  return {
+    'List-Unsubscribe': `<${siteUrl()}/api/site/unsubscribe?key=${lead.unsubscribeKey}>`,
+    'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+  }
+}
+
+/** Отписать по ключу из письма: рассылка «нет», когда и откуда — в лиде */
+export async function unsubscribe(key: string): Promise<UnsubscribeResult> {
+  const [lead] = await useDb()
+    .select({ id: leads.id, marketing: leads.marketing })
+    .from(leads)
+    .where(eq(leads.unsubscribeKey, key))
+    .limit(1)
+  if (!lead) return 'unknown'
+  if (lead.marketing === 'no') return 'already'
+  await useDb()
+    .update(leads)
+    .set({ marketing: 'no', marketingAt: new Date(), marketingSource: UNSUBSCRIBE_SOURCE })
+    .where(eq(leads.id, lead.id))
+  return 'done'
 }

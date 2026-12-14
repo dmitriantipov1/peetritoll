@@ -18,6 +18,8 @@ export interface Mail {
   html?: string
   replyTo?: string
   attachments?: MailAttachment[]
+  /** Свои заголовки письма — например, List-Unsubscribe у рассылки */
+  headers?: Record<string, string>
 }
 
 let transport: Transporter | undefined

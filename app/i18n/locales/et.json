@@ -72,5 +72,25 @@
       "maxDate": "Mitte hiljem kui {n}",
       "short": "Liiga lühike — vähemalt {n} märki"
     }
+  },
+  "unsubscribe": {
+    "title": "Uudiskirjast loobumine",
+    "lead": "Kas loobute uudiskirjast?",
+    "text": "Vajutage nuppu ja me ei saada teile enam kõrtsi-muuseumi uudiseid ega pakkumisi. Kirjad teie päringute ja tellimuste kohta tulevad edasi nagu varem.",
+    "confirm": "Loobun",
+    "failed": "Loobumine ei õnnestunud. Proovige uuesti",
+    "done": {
+      "title": "Olete uudiskirjast loobunud",
+      "text": "Uudiskirju me teile enam ei saada. Kui mõtlete ümber, saate uuesti tellida lehel „Uudised“."
+    },
+    "already": {
+      "title": "Olete juba loobunud",
+      "text": "Sellele aadressile me uudiskirja ei saada."
+    },
+    "unknown": {
+      "title": "Link ei tööta",
+      "text": "Võib-olla kopeeriti see poolikult. Kirjutage meile — eemaldame teid käsitsi."
+    },
+    "toHome": "Avalehele"
   }
 }

@@ -10,6 +10,7 @@ import {
   productStateNames,
   variantKindNames,
   type AdminProductRow,
+  SHOP_CATEGORY_DESCRIPTION_MAX,
   type AdminShop,
   type ProductState,
 } from '#shared/shop'
@@ -163,6 +164,44 @@ function removeCategory(id: number, done: Done) {
       if (category.value === id) category.value = 'all'
     },
   )
+}
+
+// Описания категорий на главной (14.12.2026): все строки одной формой, уходят только изменённые
+const descriptions = ref<Record<number, Record<ContentLocale, string>>>({})
+const descSaved = ref(false)
+const descError = ref('')
+watch(
+  () => data.value?.categories,
+  (cats) => {
+    descriptions.value = Object.fromEntries(
+      (cats ?? []).map((c) => [
+        c.id,
+        Object.fromEntries(contentLocales.map((l) => [l, c.descriptions[l] ?? ''])),
+      ]),
+    ) as Record<number, Record<ContentLocale, string>>
+  },
+  { immediate: true },
+)
+
+async function saveDescriptions() {
+  if (!data.value) return
+  descSaved.value = false
+  descError.value = ''
+  const changed = data.value.categories.filter((c) =>
+    contentLocales.some((l) => (c.descriptions[l] ?? '') !== descriptions.value[c.id]?.[l].trim()),
+  )
+  try {
+    for (const c of changed) {
+      await $fetch(`/api/admin/shop/categories/${c.id}/descriptions`, {
+        method: 'PUT',
+        body: { descriptions: descriptions.value[c.id] },
+      })
+    }
+    await refresh()
+    descSaved.value = true
+  } catch (e) {
+    descError.value = apiErrorMessage(e, 'Не удалось сохранить. Попробуйте ещё раз.')
+  }
 }
 
 async function saveCategoryOrder() {
@@ -350,6 +389,47 @@ const statusClass: Record<ProductState, string> = {
             + Добавить категорию
           </button>
         </p>
+
+        <h3 class="adm-panel__title" style="margin-top: 28px">Описания на главной</h3>
+        <p class="adm-panel__hint">
+          Одна строка под названием категории в разделе «Магазин» на главной. Пусто — только
+          название
+        </p>
+        <form @submit.prevent="saveDescriptions">
+          <div class="adm-table-wrap">
+            <table class="adm-table">
+              <thead>
+                <tr>
+                  <th scope="col">Категория</th>
+                  <th scope="col">ET</th>
+                  <th scope="col">EN</th>
+                  <th scope="col">RU</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="c in data.categories" :key="c.id">
+                  <th scope="row">{{ categoryName(c.id) }}</th>
+                  <td v-for="l in contentLocales" :key="l">
+                    <div v-if="descriptions[c.id]" class="field">
+                      <input
+                        v-model="descriptions[c.id]![l]"
+                        type="text"
+                        :maxlength="SHOP_CATEGORY_DESCRIPTION_MAX"
+                        :disabled="!canEdit"
+                        :aria-label="`${categoryName(c.id)}, ${l.toUpperCase()}`"
+                      />
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div v-if="canEdit" class="adm-actions" style="margin-top: 12px">
+            <button class="btn btn--solid btn--sm" type="submit">Сохранить описания</button>
+            <span v-if="descSaved" class="adm-note" role="status">Сохранено</span>
+          </div>
+          <p v-if="descError" class="adm-note adm-danger">{{ descError }}</p>
+        </form>
         <p class="adm-q" style="margin-top: 10px">
           Порядок и состав категорий — вопрос к заказчице (7.3): «Любимое», «Аудиогид», «Всякая
           всячина», куда уходят «Картины и открытки»

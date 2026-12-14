@@ -29,11 +29,13 @@ export const contactMessageSchema = z
       'Проверьте e-mail',
     ),
     message: z
-    .string()
-    .trim()
-    .min(1, 'Напишите сообщение')
-    .max(3000, 'Сообщение слишком длинное — до 3000 знаков'),
+      .string()
+      .trim()
+      .min(1, 'Напишите сообщение')
+      .max(3000, 'Сообщение слишком длинное — до 3000 знаков'),
     consent: z.literal(true, 'Нужно согласие на обработку данных'),
+    // Необязательная галочка «Хочу получать новости» (14.12.2026)
+    marketingOptIn: z.boolean().default(false),
   })
   .refine((m) => m.phone || m.email, { message: 'Укажите телефон или e-mail', path: ['phone'] })
 export type ContactMessage = z.infer<typeof contactMessageSchema>

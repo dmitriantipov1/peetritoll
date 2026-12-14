@@ -70,6 +70,8 @@ export interface AdminShopCategory {
   id: number
   slug: string
   names: Localized<string>
+  /** Описание на главной под названием — по языкам, пусто — только название */
+  descriptions: Localized<string>
   isVisible: boolean
   products: number
 }
@@ -112,6 +114,15 @@ export interface AdminShop {
 export const productLocalesSchema = z.object({ locales: z.array(z.enum(contentLocales)).max(3) })
 
 export { categoryInputSchema as shopCategoryInputSchema, orderInputSchema } from './menu'
+
+/** Описания категории на главной: одна строка на язык */
+export const SHOP_CATEGORY_DESCRIPTION_MAX = 200
+export const shopCategoryDescriptionsSchema = z.object({
+  descriptions: z.partialRecord(
+    z.enum(contentLocales),
+    z.string().trim().max(SHOP_CATEGORY_DESCRIPTION_MAX),
+  ),
+})
 
 // ---------- Карточка товара ----------
 

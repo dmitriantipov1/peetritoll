@@ -18,6 +18,7 @@ import {
 } from 'drizzle-orm/pg-core'
 import { relations, sql } from 'drizzle-orm'
 import type { ContentLocale } from '../../../shared/locales'
+import type { Localized } from '../../../shared/menu'
 import type { DeliveryMode, ProductFact, ProductState, VariantKind } from '../../../shared/shop'
 import { users } from './users'
 import { media } from './media'
@@ -43,6 +44,8 @@ export const shopCategories = pgTable(
     slug: text('slug').notNull().unique(),
     sort: integer('sort').notNull().default(0),
     isVisible: boolean('is_visible').notNull().default(true),
+    // Строка под названием на главной («Краеведение, проза и поэзия…»), по языкам (14.12.2026)
+    descriptions: jsonb('descriptions').$type<Localized<string>>().notNull().default({}),
     ...timestamps,
   },
   (t) => [index('shop_categories_sort').on(t.sort)],
