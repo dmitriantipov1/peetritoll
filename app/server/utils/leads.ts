@@ -40,6 +40,9 @@ export interface LeadContact {
   /** Где дал согласие: «заявка № 1008», «заказ № 2001» */
   source: string
   tag: string
+  /** Выделить в админке как нового (8.2): contact — только если контакта ещё не было, message — и
+   *  знакомого тоже («Написать нам» в базе не хранится), none — внёс сотрудник */
+  notice: 'contact' | 'message' | 'none'
 }
 
 /**
@@ -77,6 +80,7 @@ export async function upsertLead(tx: Tx, c: LeadContact): Promise<number> {
         locale: c.locale,
         lastEventAt: c.at,
         createdAt: c.at,
+        newAt: c.notice === 'none' ? null : c.at,
         ...marketing,
       })
       .returning()
@@ -89,6 +93,8 @@ export async function upsertLead(tx: Tx, c: LeadContact): Promise<number> {
         phone: lead.phone ?? c.phone,
         phoneKey: lead.phoneKey ?? key,
         email: lead.email ?? c.email,
+        // Ещё не просмотрен — оставляем, с какого момента ждёт
+        ...(c.notice === 'message' ? { newAt: lead.newAt ?? c.at } : {}),
         ...(later ? { locale: c.locale, lastEventAt: c.at } : {}),
         // Согласие не снимаем: отказ от рассылки — только явный
         ...(c.optIn && lead.marketing !== 'yes' ? marketing : {}),
@@ -115,6 +121,7 @@ export async function linkRequestToLead(tx: Tx, row: RequestRow): Promise<number
     optIn: row.source === 'site' && row.marketingOptIn && !!row.email,
     source: `заявка № ${row.id}`,
     tag: requestTag(row),
+    notice: row.source === 'site' ? 'contact' : 'none',
   })
   await tx.update(requests).set({ leadId }).where(eq(requests.id, row.id))
   return leadId
@@ -192,7 +199,22 @@ function toRow(
     lastEventAt: lead.lastEventAt.toISOString(),
     createdAt: lead.createdAt.toISOString(),
     possibleDupe: !!lead.phoneKey && dupes.has(lead.phoneKey),
+    fresh: !lead.newAt ? null : lead.newAt > lead.createdAt ? 'message' : 'contact',
   }
+}
+
+/** Сколько контактов ждут внимания — счётчик в меню */
+export async function countNewLeads(): Promise<number> {
+  return await useDb().$count(leads, isNotNull(leads.newAt))
+}
+
+/** Контакты просмотрены: отметка «новый» снимается для всех сотрудников */
+export async function markLeadsSeen(ids: number[]) {
+  // Не трогаем updatedAt: сам контакт не менялся
+  await useDb()
+    .update(leads)
+    .set({ newAt: null, updatedAt: sql`${leads.updatedAt}` })
+    .where(and(inArray(leads.id, ids), isNotNull(leads.newAt)))
 }
 
 /** Все контакты: сначала с последним обращением */

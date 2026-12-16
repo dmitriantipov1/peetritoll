@@ -78,6 +78,11 @@ export const leadsExportSchema = z.object({
     .max(LEADS_EXPORT_MAX),
 })
 
+/** Отметить просмотренными: открыли карточку или «Отметить все просмотренными» */
+export const leadsSeenSchema = z.object({
+  ids: z.array(z.number().int().positive()).min(1).max(LEADS_EXPORT_MAX),
+})
+
 export interface AdminLeadRow {
   id: number
   name: string
@@ -93,6 +98,8 @@ export interface AdminLeadRow {
   createdAt: string
   /** Есть другой контакт с тем же телефоном */
   possibleDupe: boolean
+  /** Ждёт внимания: новый контакт с сайта или знакомый снова написал через «Написать нам»; null — просмотрен */
+  fresh: 'contact' | 'message' | null
 }
 
 /** Событие контакта — пока это заявки */

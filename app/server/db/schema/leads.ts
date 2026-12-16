@@ -38,6 +38,9 @@ export const leads = pgTable(
     // Ключ ссылки «Отписаться» в письмах рассылки (этап 5, 14.12.2026). Постоянный: ссылка из старого
     // письма тоже должна работать. Даёт только отписку, поэтому хранится как есть
     unsubscribeKey: uuid('unsubscribe_key').notNull().defaultRandom().unique(),
+    // С какого момента контакт ждёт внимания (8.2, 16.12.2026): новый с сайта или снова написал через
+    // «Написать нам». null — просмотрен. Считает счётчик в меню админки
+    newAt: timestamp('new_at', { withTimezone: true }),
     lastEventAt: timestamp('last_event_at', { withTimezone: true }).notNull().defaultNow(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true })
@@ -48,6 +51,9 @@ export const leads = pgTable(
   (t) => [
     index('leads_phone_key').on(t.phoneKey),
     index('leads_last_event').on(t.lastEventAt),
+    index('leads_new')
+      .on(t.newAt)
+      .where(sql`${t.newAt} is not null`),
     check('leads_locale', sql`${t.locale} in ('et', 'en', 'ru')`),
     check('leads_marketing', sql`${t.marketing} in ('no', 'pending', 'yes')`),
     check('leads_contact', sql`${t.email} is not null or ${t.phoneKey} is not null`),

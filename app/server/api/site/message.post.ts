@@ -41,6 +41,7 @@ export default defineEventHandler(async (event) => {
         optIn: msg.marketingOptIn && !!msg.email,
         source: MESSAGE_LEAD_TAG,
         tag: MESSAGE_LEAD_TAG,
+        notice: 'message',
       }),
     )
   } catch (e) {

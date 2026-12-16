@@ -2,7 +2,7 @@
 // Макет админки: боковое меню слева, содержимое справа.
 // Разметка и классы — из прототипа (admin/index.html). Desktop first, как и там.
 // Сюда попадает только вошедший сотрудник: это проверяет middleware/admin.global.ts.
-import { adminNav } from '~/utils/admin-nav'
+import { adminNav, type AdminNavItem } from '~/utils/admin-nav'
 import { roles } from '#shared/access'
 import { plural } from '#shared/plural'
 
@@ -24,16 +24,17 @@ const nav = computed(() =>
 
 const userInitials = computed(() => initials(user.value?.name ?? ''))
 
-// Счётчики новых заявок и заказов в меню (как в прототипе admin/index.html): пересчитываем при каждом
+// Счётчики новых заявок, заказов и лидов в меню (как в прототипе admin/index.html): пересчитываем при каждом
 // переходе — сменили статус в карточке, вернулись к списку — цифра уже другая — и раз в минуту,
 // чтобы заявка с сайта была видна, даже если никуда не переходить
 const route = useRoute()
 const { data: counts, refresh: refreshCounts } = await useFetch<{
   requests: number
   orders: number
+  leads: number
 }>('/api/admin/nav-counts', {
   key: 'admin-nav-counts',
-  default: () => ({ requests: 0, orders: 0 }),
+  default: () => ({ requests: 0, orders: 0, leads: 0 }),
 })
 watch(
   () => route.fullPath,
@@ -42,7 +43,15 @@ watch(
 let countsTimer: ReturnType<typeof setInterval> | undefined
 onMounted(() => (countsTimer = setInterval(() => refreshCounts(), 60_000)))
 onBeforeUnmount(() => clearInterval(countsTimer))
-const countOf = (key: 'requests' | 'orders' | undefined) => (key ? (counts.value?.[key] ?? 0) : 0)
+type CountKey = NonNullable<AdminNavItem['count']>
+const countOf = (key: CountKey | undefined) => (key ? (counts.value?.[key] ?? 0) : 0)
+/** Для программ чтения с экрана: «2 новые», «1 ждёт действия», «3 новых» */
+function countLabel(key: CountKey | undefined): string {
+  const n = countOf(key)
+  if (key === 'orders') return `${n} ${plural(n, ['ждёт', 'ждут', 'ждут'])} действия`
+  if (key === 'leads') return `${n} ${plural(n, ['новый', 'новых', 'новых'])}`
+  return `${n} ${plural(n, ['новая', 'новые', 'новых'])}`
+}
 </script>
 
 <template>
@@ -65,7 +74,7 @@ const countOf = (key: 'requests' | 'orders' | undefined) => (key ? (counts.value
                 <span
                   v-if="countOf(item.count)"
                   class="adm-nav__count"
-                  :aria-label="`${countOf(item.count)} ${item.count === 'orders' ? plural(countOf(item.count), ['ждёт', 'ждут', 'ждут']) + ' действия' : plural(countOf(item.count), ['новая', 'новые', 'новых'])}`"
+                  :aria-label="countLabel(item.count)"
                   >{{ countOf(item.count) }}</span
                 >
               </NuxtLink>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // Лиды (8.2): все, кто оставлял заявки, — один человек, один контакт.
+// Новые контакты (их ещё не открывали) выделены, как новые заявки (16.12.2026).
 // Разметка и классы — из прототипа (admin/leads.html). Экспорт в Excel — то, что видно с фильтрами (14.12.2026).
 import { todayInTallinn } from '#shared/dates'
 import { plural } from '#shared/plural'
@@ -17,7 +18,7 @@ definePageMeta({ layout: 'admin', access: ['leads'] })
 defineI18nRoute(false)
 useHead({ title: 'Лиды — админка Peetri Toll' })
 
-const [{ data: list, error }, { data: tags }] = await Promise.all([
+const [{ data: list, error, refresh }, { data: tags }] = await Promise.all([
   useFetch<AdminLeadRow[]>('/api/admin/leads'),
   useFetch<LeadTagCount[]>('/api/admin/leads/tags'),
 ])
@@ -83,9 +84,30 @@ const newThisMonth = computed(
 )
 const dupes = computed(() => rows.value.filter((r) => r.possibleDupe).length)
 
-// ---------- Выгрузка в Excel ----------
+// ---------- Новые ----------
 
 const { can } = useAdminUser()
+const fresh = computed(() => rows.value.filter((r) => r.fresh))
+const marking = ref(false)
+const markError = ref('')
+async function markAllSeen() {
+  markError.value = ''
+  marking.value = true
+  try {
+    await $fetch('/api/admin/leads/seen', {
+      method: 'POST',
+      body: { ids: fresh.value.map((r) => r.id) },
+    })
+    await Promise.all([refresh(), refreshNuxtData('admin-nav-counts')])
+  } catch (e) {
+    markError.value = apiErrorMessage(e, 'Не удалось отметить. Попробуйте ещё раз.')
+  } finally {
+    marking.value = false
+  }
+}
+
+// ---------- Выгрузка в Excel ----------
+
 const canExport = computed(() => can('leads', 'edit'))
 const exporting = ref(false)
 const exportError = ref('')
@@ -150,13 +172,33 @@ const shortDate = (iso: string) =>
       </div>
     </header>
 
+    <p v-if="markError" class="adm-alert" role="alert">{{ markError }}</p>
     <p v-if="exportError" class="adm-alert" role="alert">{{ exportError }}</p>
     <p v-if="error" class="adm-alert" role="alert">
       {{ apiErrorMessage(error, 'Не удалось загрузить лиды.') }}
     </p>
 
     <template v-if="list">
-      <section class="adm-stats" aria-label="Сводка">
+      <section class="adm-stats adm-stats--5" aria-label="Сводка">
+        <div class="adm-stat">
+          <p class="adm-stat__label">Новые</p>
+          <p class="adm-stat__num" :class="{ 'adm-stat__num--alert': fresh.length }">
+            {{ fresh.length }}
+          </p>
+          <p class="adm-stat__note">
+            <template v-if="!fresh.length">все просмотрены</template>
+            <button
+              v-else-if="can('leads', 'edit')"
+              class="adm-link-btn"
+              type="button"
+              :disabled="marking"
+              @click="markAllSeen"
+            >
+              Отметить все просмотренными
+            </button>
+            <template v-else>ещё не открывали</template>
+          </p>
+        </div>
         <div class="adm-stat">
           <p class="adm-stat__label">Контактов</p>
           <p class="adm-stat__num">{{ rows.length }}</p>
@@ -234,9 +276,12 @@ const shortDate = (iso: string) =>
             </tr>
           </thead>
           <tbody>
-            <tr v-for="r in shown" :key="r.id">
+            <tr v-for="r in shown" :key="r.id" :class="{ 'adm-row--new': r.fresh }">
               <td>
                 <NuxtLink class="adm-guest" :to="`/admin/leads/${r.id}`">{{ r.name }}</NuxtLink>
+                <span v-if="r.fresh" class="adm-status adm-status--new" style="margin-left: 8px">{{
+                  r.fresh === 'message' ? 'новое сообщение' : 'новый'
+                }}</span>
                 <small>{{ [r.email, r.phone].filter(Boolean).join(' · ') }}</small>
                 <small v-if="r.possibleDupe" class="adm-danger">возможный дубль</small>
               </td>

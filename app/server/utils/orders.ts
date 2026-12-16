@@ -180,6 +180,7 @@ export async function createOrder(
       optIn: row!.marketingOptIn,
       source: `заказ № ${row!.id}`,
       tag: 'магазин',
+      notice: 'contact',
     })
     await tx.update(orders).set({ leadId }).where(eq(orders.id, row!.id))
     return row!

@@ -1305,6 +1305,8 @@ button.adm-lang:hover { outline: 2px solid var(--c-gold); outline-offset: 1px; }
 .adm-chart__table .adm-table { margin-top: 10px; font-size: 14px; }
 .adm-chart__table .adm-table td, .adm-chart__table .adm-table th { padding: 6px 10px; }
 ul.adm-stats { list-style: none; }
+/* Лиды: пять показателей в ряд (16.12.2026) */
+.adm-stats--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
 /* ---------- Авторы «Музея» (7.2, 04.12.2026): карточка автора с разделами ---------- */
 .adm-author-lang { margin-bottom: 0; }

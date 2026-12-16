@@ -10,7 +10,7 @@ export interface AdminNavItem {
   icon: AdminIconName
   access: readonly Section[]
   /** Счётчик рядом с пунктом — ключ из /api/admin/nav-counts */
-  count?: 'requests' | 'orders'
+  count?: 'requests' | 'orders' | 'leads'
 }
 
 export interface AdminNavGroup {
@@ -71,7 +71,7 @@ export const adminNav: AdminNavGroup[] = [
   {
     title: 'Люди',
     items: [
-      { to: '/admin/leads', label: 'Лиды', icon: 'leads', access: ['leads'] },
+      { to: '/admin/leads', label: 'Лиды', icon: 'leads', access: ['leads'], count: 'leads' },
       {
         to: '/admin/newsletters',
         label: 'Рассылка',

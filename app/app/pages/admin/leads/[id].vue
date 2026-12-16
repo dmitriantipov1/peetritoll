@@ -21,6 +21,18 @@ const [{ data: lead, error }, { data: allTags }] = await Promise.all([
 ])
 useHead({ title: () => `${lead.value?.name ?? 'Контакт'} — админка Peetri Toll` })
 
+// Открыли карточку — контакт просмотрен (16.12.2026). Из браузера, а не при загрузке данных:
+// отметка общая для всех, и снимать её должен человек, который правит лиды
+onMounted(async () => {
+  if (!lead.value?.fresh || !canEdit.value) return
+  try {
+    await $fetch('/api/admin/leads/seen', { method: 'POST', body: { ids: [lead.value.id] } })
+    await refreshNuxtData('admin-nav-counts')
+  } catch (e) {
+    console.error('Лид не отмечен просмотренным', e)
+  }
+})
+
 // ---------- Форма ----------
 
 function initialState() {

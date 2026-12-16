@@ -169,6 +169,8 @@ export async function confirmSubscription(token: string): Promise<SubscribeConfi
           email: sub.email,
           locale: sub.locale,
           lastEventAt: now,
+          createdAt: now,
+          newAt: now,
           ...marketing,
         })
         .returning()
