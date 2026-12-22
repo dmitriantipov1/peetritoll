@@ -131,6 +131,9 @@ export const orderInputSchema = z
     postcode: z.string().trim().max(20).nullable().default(null),
     address: z.string().trim().max(300).nullable().default(null),
     marketingOptIn: z.boolean().default(false),
+    // Согласие получить цифровое сразу и потерять право отказа после скачивания — обязательно,
+    // если цифровое в заказе есть (проверяет сервер: что цифровое, знает только он)
+    digitalWaiver: z.boolean().default(false),
   })
   .superRefine((v, ctx) => {
     if (new Set(v.lines.map((l) => l.variantId)).size !== v.lines.length) {
@@ -360,6 +363,8 @@ export interface AdminOrder extends AdminOrderRow {
   consentAt: string
   policyVersion: string
   marketingOptIn: boolean
+  /** Согласие получить цифровое сразу (без права отказа после скачивания); null — не давалось */
+  digitalWaiverAt: string | null
   orderItems: AdminOrderItem[]
   history: AdminOrderHistoryItem[]
   lead: { id: number; name: string; events: number; since: string; tags: string[] } | null

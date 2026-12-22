@@ -54,6 +54,8 @@ const L = {
       parcel: 'Отправим в почтомат в течение 1–2 рабочих дней и пришлём трек-номер.',
       eu: 'Отправим посылку в течение 1–2 рабочих дней и пришлём трек-номер.',
       digital: 'Ссылки на цифровые покупки пришлём отдельным письмом.',
+      waiver:
+        'Вы согласились получить цифровые товары сразу: после начала скачивания право отказаться от них пропадает (условия продажи, раздел «Право отказаться от покупки»).',
     },
     links: {
       subject: (id: number) => `Ссылки на скачивание — заказ № ${id}, Tavern Peetri Toll`,
@@ -99,6 +101,8 @@ const L = {
       parcel: 'Saadame pakiautomaati 1–2 tööpäeva jooksul ja saadame jälgimiskoodi.',
       eu: 'Saadame paki teele 1–2 tööpäeva jooksul ja saadame jälgimiskoodi.',
       digital: 'Digitaalsete ostude lingid saadame eraldi kirjaga.',
+      waiver:
+        'Nõustusite saama digitaalsed kaubad kohe: allalaadimise alustamisel kaob taganemisõigus (müügitingimused, osa „Taganemisõigus“).',
     },
     links: {
       subject: (id: number) => `Allalaadimislingid — tellimus nr ${id}, Tavern Peetri Toll`,
@@ -145,6 +149,8 @@ const L = {
         'We will send it to the parcel locker within 1–2 working days and email you the tracking number.',
       eu: 'We will send the parcel within 1–2 working days and email you the tracking number.',
       digital: 'Links to your digital purchases will follow in a separate email.',
+      waiver:
+        'You agreed to receive the digital products immediately: once you start downloading, the right of withdrawal ends (terms of sale, “Right of withdrawal”).',
     },
     links: {
       subject: (id: number) => `Download links — order No. ${id}, Tavern Peetri Toll`,
@@ -245,6 +251,7 @@ export function buildBuyerLetter(o: Order, kind: BuyerLetter, links: DownloadLin
           ? t.paid[o.delivery]
           : '',
         hasDigital && !links.length ? t.paid.digital : '',
+        hasDigital && o.digitalWaiverAt ? t.paid.waiver : '',
       ].filter(Boolean)
       blocks = [text(t.paid.text), summary(o, t), ...receiveFacts(o, t), ...next.map(text)]
       if (links.length) blocks.push(linkBlock(links, t))

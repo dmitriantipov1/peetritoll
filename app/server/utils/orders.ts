@@ -121,6 +121,20 @@ export async function createOrder(
         data: { problems },
       })
     }
+    if (lines.some((l) => l.kind === 'digital') && !input.digitalWaiver) {
+      throw createError({
+        statusCode: 400,
+        message: 'Подтвердите, что хотите получить цифровые товары сразу',
+        data: {
+          issues: [
+            {
+              path: 'digitalWaiver',
+              message: 'Подтвердите, что хотите получить цифровые товары сразу',
+            },
+          ],
+        },
+      })
+    }
     if (!deliveryChoices(lines).includes(input.delivery)) {
       throw createError({
         statusCode: 400,
@@ -151,6 +165,7 @@ export async function createOrder(
         consentAt: now,
         policyVersion: PRIVACY_POLICY_VERSION,
         marketingOptIn: input.marketingOptIn,
+        digitalWaiverAt: lines.some((l) => l.kind === 'digital') ? now : null,
         attribution,
         createdAt: now,
       })
@@ -392,6 +407,7 @@ export async function loadOrder(id: number): Promise<AdminOrder> {
     consentAt: o.consentAt.toISOString(),
     policyVersion: o.policyVersion,
     marketingOptIn: o.marketingOptIn,
+    digitalWaiverAt: o.digitalWaiverAt?.toISOString() ?? null,
     orderItems: o.items.map((i) => ({
       id: i.id,
       productId: i.productId,

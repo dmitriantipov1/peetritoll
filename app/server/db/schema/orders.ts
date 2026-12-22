@@ -63,6 +63,9 @@ export const orders = pgTable(
     consentAt: timestamp('consent_at', { withTimezone: true }).notNull(),
     policyVersion: text('policy_version').notNull(),
     marketingOptIn: boolean('marketing_opt_in').notNull().default(false),
+    // Цифровое в заказе (22.12.2026): согласие получить сразу и потерять право отказа после
+    // скачивания (VÕS § 53) — когда дано; без цифрового — пусто
+    digitalWaiverAt: timestamp('digital_waiver_at', { withTimezone: true }),
 
     // Откуда пришёл покупатель (8.10): UTM, домен, страница входа. Пусто — до 01.12.2026
     attribution: jsonb('attribution').$type<Attribution>(),

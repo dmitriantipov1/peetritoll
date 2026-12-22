@@ -69,7 +69,9 @@
   "footer": {
     "privacy": "Privaatsus",
     "cookies": "Küpsised",
-    "cookieSettings": "Küpsiste seaded"
+    "cookieSettings": "Küpsiste seaded",
+    "terms": "Müügitingimused",
+    "seller": "MTÜ Pakri Käsitöö ja Koduloo Koda · registrikood 80188222"
   },
   "consent": {
     "label": "Küpsised",
@@ -1223,6 +1225,7 @@
     "comment": "Kommentaar tellimusele",
     "terms": "Nõustun",
     "termsLink": "müügitingimustega",
+    "digitalWaiver": "Soovin digitaalseid kaupu kohe pärast makset ja tean, et allalaadimise alustamisel kaob taganemisõigus",
     "and": "ja",
     "policy": "privaatsuspoliitikaga",
     "news": "Soovin saada uudiskirja uudiste ja pakkumistega. Loobuda saab igal ajal",

@@ -1,0 +1,1 @@
+ALTER TABLE "orders" ADD COLUMN "digital_waiver_at" timestamp with time zone;

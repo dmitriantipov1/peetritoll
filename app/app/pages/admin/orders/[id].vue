@@ -577,6 +577,13 @@ function historyText(h: AdminOrder['history'][number]) {
                   {{ order.policyVersion }}
                 </dd>
               </div>
+              <div v-if="order.digitalWaiverAt">
+                <dt>Цифровое — сразу</dt>
+                <dd>
+                  {{ momentLabel(new Date(order.digitalWaiverAt)) }} · согласен(на) получить сразу,
+                  право отказа после скачивания пропадает
+                </dd>
+              </div>
               <div>
                 <dt>Номер</dt>
                 <dd>№ {{ order.id }}</dd>

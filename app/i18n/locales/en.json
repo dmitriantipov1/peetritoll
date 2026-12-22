@@ -69,7 +69,9 @@
   "footer": {
     "privacy": "Privacy",
     "cookies": "Cookies",
-    "cookieSettings": "Cookie settings"
+    "cookieSettings": "Cookie settings",
+    "terms": "Terms of sale",
+    "seller": "MTÜ Pakri Käsitöö ja Koduloo Koda · registry code 80188222"
   },
   "consent": {
     "label": "Cookies",
@@ -1223,6 +1225,7 @@
     "comment": "Order comment",
     "terms": "I agree to the",
     "termsLink": "terms of sale",
+    "digitalWaiver": "I want to receive the digital products immediately after payment and understand that I lose the right of withdrawal once I start downloading",
     "and": "and",
     "policy": "privacy policy",
     "news": "I would like to receive the newsletter with news and offers. I can unsubscribe at any time",

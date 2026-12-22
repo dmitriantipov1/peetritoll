@@ -12,6 +12,8 @@ const gaId = useRuntimeConfig().public.gaId
 const year = new Date().getFullYear()
 
 const { data: c } = await useSiteContacts()
+// «Условия продажи» — только при включённом магазине; пока ответа нет — показываем
+const { data: shown } = useSiteNav()
 
 const social = computed(() =>
   [
@@ -51,12 +53,18 @@ const social = computed(() =>
           © {{ year }} Tavern Peetri Toll ·
           <NuxtLink :to="localePath('/privacy')">{{ t('footer.privacy') }}</NuxtLink> ·
           <NuxtLink :to="localePath('/cookies')">{{ t('footer.cookies') }}</NuxtLink>
+          <template v-if="shown?.shop !== false">
+            ·
+            <NuxtLink :to="localePath('/terms')">{{ t('footer.terms') }}</NuxtLink>
+          </template>
           <template v-if="gaId">
             ·
             <button class="footer__link" type="button" @click="reopen()">
               {{ t('footer.cookieSettings') }}
             </button>
           </template>
+          <br />
+          <span class="footer__seller">{{ t('footer.seller') }}</span>
         </p>
         <ul class="social">
           <li v-for="item in social" :key="item.label">

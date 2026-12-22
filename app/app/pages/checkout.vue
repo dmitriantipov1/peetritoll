@@ -64,6 +64,7 @@ const form = reactive({
   postcode: '',
   address: '',
   terms: false,
+  digitalWaiver: false,
   marketingOptIn: false,
   website: '',
 })
@@ -150,6 +151,7 @@ async function submit() {
             ? { country: form.country, postcode: form.postcode, address: form.address }
             : {}),
           marketingOptIn: form.marketingOptIn,
+          digitalWaiver: hasDigital.value && form.digitalWaiver,
           consent: form.terms,
           website: form.website,
         },
@@ -390,12 +392,9 @@ async function submit() {
               <input id="o-terms" v-model="form.terms" name="consent" type="checkbox" required />
               <span
                 >{{ t('checkout.terms') }}
-                <a
-                  href="https://peetritoll.sumupstore.com/lehekulg/tingimused"
-                  target="_blank"
-                  rel="noopener"
-                  >{{ t('checkout.termsLink') }}</a
-                >
+                <NuxtLink :to="localePath('/terms')" target="_blank">{{
+                  t('checkout.termsLink')
+                }}</NuxtLink>
                 {{ t('checkout.and') }}
                 <NuxtLink :to="localePath('/privacy')" target="_blank">{{
                   t('checkout.policy')
@@ -403,6 +402,19 @@ async function submit() {
               >
             </label>
             <FieldError id="o-terms-err" :msg="fc.error('consent')" />
+            <template v-if="hasDigital">
+              <label class="form__check">
+                <input
+                  id="o-digital"
+                  v-model="form.digitalWaiver"
+                  name="digitalWaiver"
+                  type="checkbox"
+                  required
+                />
+                <span>{{ t('checkout.digitalWaiver') }}</span>
+              </label>
+              <FieldError id="o-digital-err" :msg="fc.error('digitalWaiver')" />
+            </template>
             <label class="form__check">
               <input v-model="form.marketingOptIn" type="checkbox" />
               <span>{{ t('checkout.news') }}</span>
