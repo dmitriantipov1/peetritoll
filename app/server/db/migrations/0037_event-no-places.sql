@@ -1,0 +1,1 @@
+ALTER TABLE "material_events" ADD COLUMN "no_places" boolean DEFAULT false NOT NULL;

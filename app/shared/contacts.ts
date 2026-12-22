@@ -44,7 +44,6 @@ export interface ContactsSettings {
   mapUrl: string
   facebook: string
   tripadvisor: string
-  foursquare: string
 }
 
 export interface AdminContacts {
@@ -84,7 +83,6 @@ export const defaultContacts: ContactsSettings = {
   facebook: 'https://www.facebook.com/TavernPeetriToll',
   tripadvisor:
     'https://www.tripadvisor.com/Restaurant_Review-g290995-d3606502-Reviews-Tavern_Peetri_Toll-Paldiski_Harju_County.html',
-  foursquare: '',
 }
 
 // ---------- Строка часов для подвала ----------
@@ -192,7 +190,6 @@ export const contactsSettingsSchema = z.object({
   mapUrl: optionalUrl,
   facebook: optionalUrl,
   tripadvisor: optionalUrl,
-  foursquare: optionalUrl,
 })
 
 export const adminContactsSchema = z.object({

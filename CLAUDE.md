@@ -218,4 +218,4 @@ app/            приложение на Nuxt (этап 1+), свои зави�
 
 ## Известные несоответствия
 
-- В футере Foursquare ведёт на «#» — адреса пока нет. TripAdvisor (22.12.2026) и Facebook настоящие: https://www.facebook.com/TavernPeetriToll.
+- Foursquare убран отовсюду (22.12.2026) — страницы таверны там нет. TripAdvisor и Facebook в футере настоящие: https://www.facebook.com/TavernPeetriToll.

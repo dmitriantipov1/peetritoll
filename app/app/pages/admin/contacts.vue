@@ -315,15 +315,6 @@ const preview = computed(() => {
                   placeholder="https://www.tripadvisor.com/…"
                 />
               </div>
-              <div class="field">
-                <label for="s-fs">Foursquare</label>
-                <input
-                  id="s-fs"
-                  v-model="form.contacts.foursquare"
-                  type="url"
-                  placeholder="https://foursquare.com/…"
-                />
-              </div>
             </div>
           </section>
         </div>

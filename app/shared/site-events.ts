@@ -16,7 +16,10 @@ export interface SiteEvent {
   priceNote: string | null
   /** Афиша мероприятия, иначе общая афиша из настроек сайта; нет и её — null */
   poster: MediaImage | null
+  /** Запись на сайте: открыта и не отмечено «Мест нет» */
   registrationOpen: boolean
+  /** «Мест нет» — отметка в админке (22.12.2026) */
+  noPlaces: boolean
 }
 
 export interface SiteEvents {

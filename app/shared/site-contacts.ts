@@ -20,7 +20,6 @@ export interface SiteContacts {
   mapUrl: string
   facebook: string
   tripadvisor: string
-  foursquare: string
   /** «Открыто: пн–чт 11.00–18.00, пт–вс 11.00–19.00» — для подвала */
   hoursLine: string
   /** Понедельник … воскресенье */

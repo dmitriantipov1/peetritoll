@@ -501,6 +501,7 @@
     "entry": "Admission",
     "registration": "Registration",
     "registrationText": "Free — so that we can keep places for you",
+    "full": "Fully booked",
     "register": "Sign up",
     "form": {
       "crumb": "No online payment",

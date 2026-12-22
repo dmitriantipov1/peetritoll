@@ -104,6 +104,7 @@ export async function loadAdminMaterial(id: number): Promise<AdminMaterial> {
         place: m.event.place,
         registrationOpen: m.event.registrationOpen,
         capacity: m.event.capacity,
+        noPlaces: m.event.noPlaces,
         archiveAfter: m.event.archiveAfter,
       }
     : null

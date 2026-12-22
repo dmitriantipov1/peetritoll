@@ -54,7 +54,8 @@ async function visibleEvents(locale: ContentLocale) {
       kind: m.event.kind ? eventKinds[m.event.kind][locale] : null,
       priceNote: t.priceNote,
       poster: m.cover ? toMediaImage(m.cover) : fallbackPoster,
-      registrationOpen: m.event.registrationOpen,
+      registrationOpen: m.event.registrationOpen && !m.event.noPlaces,
+      noPlaces: m.event.noPlaces,
     }
     return [{ m, t, item, archived: status === 'archived' }]
   })

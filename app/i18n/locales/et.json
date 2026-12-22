@@ -501,6 +501,7 @@
     "entry": "Sissepääs",
     "registration": "Registreerimine",
     "registrationText": "Tasuta, et saaksime teile kohad hoida",
+    "full": "Kohad on täis",
     "register": "Registreeru",
     "form": {
       "crumb": "Ilma veebimakseta",

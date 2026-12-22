@@ -120,7 +120,11 @@ const when = computed(() => {
                 <dt>{{ t('events.entry') }}</dt>
                 <dd>{{ ev.priceNote }}</dd>
               </div>
-              <div v-if="ev.registrationOpen" class="facts__row">
+              <div v-if="ev.noPlaces && !ev.archived" class="facts__row">
+                <dt>{{ t('events.registration') }}</dt>
+                <dd class="event__full">{{ t('events.full') }}</dd>
+              </div>
+              <div v-else-if="ev.registrationOpen" class="facts__row">
                 <dt>{{ t('events.registration') }}</dt>
                 <dd>{{ t('events.registrationText') }}</dd>
               </div>

@@ -220,6 +220,7 @@ async function eventDetails(
       status !== 'published' ||
       !material.locales.includes(locale) ||
       !material.event.registrationOpen ||
+      material.event.noPlaces ||
       material.event.date < todayInTallinn()
     ) {
       bad('Запись на это мероприятие закрыта', 'materialId')

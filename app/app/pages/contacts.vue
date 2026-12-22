@@ -29,7 +29,6 @@ const social = computed(() =>
   [
     { label: 'Facebook', href: c.value?.facebook },
     { label: 'TripAdvisor', href: c.value?.tripadvisor },
-    { label: 'Foursquare', href: c.value?.foursquare },
   ].filter((s) => s.href),
 )
 </script>

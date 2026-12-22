@@ -169,6 +169,7 @@ onBeforeUnmount(() => clearTimeout(timer))
                   }}</template>
                   <span v-if="e.priceNote">{{ e.priceNote }}</span>
                 </p>
+                <p v-if="e.noPlaces" class="event__full">{{ t('events.full') }}</p>
               </div>
               <span
                 class="event__progress"

@@ -74,7 +74,6 @@ const known: [RegExp, string][] = [
   [/(^|\.)facebook\.com$|(^|\.)fb\.(com|me)$|^facebook$|^fb$/, 'Facebook'],
   [/(^|\.)instagram\.com$|^instagram$|^ig$/, 'Instagram'],
   [/(^|\.)tripadvisor\.[a-z.]+$|^tripadvisor$/, 'TripAdvisor'],
-  [/(^|\.)foursquare\.com$|^foursquare$/, 'Foursquare'],
   [/(^|\.)sumupstore\.com$/, 'SumUp-магазин'],
 ]
 

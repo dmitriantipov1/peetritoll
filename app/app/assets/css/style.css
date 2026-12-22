@@ -832,6 +832,8 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .event__desc { font-size: 16px; }
 .event__meta { margin-top: 6px; font-weight: 600; font-size: 14px; }
 .event__meta span { margin-left: var(--s-3); }
+.event__full { margin-top: 6px; font-family: var(--f-deco); font-size: 15px; letter-spacing: .04em; color: var(--c-red); }
+.facts .event__full { margin-top: 0; }
 .event__thumb { display: none; }
 
 .events__poster { position: relative; aspect-ratio: 3 / 4; background: rgba(60, 31, 12, .08); }

@@ -82,6 +82,7 @@ function initialState() {
             place: m?.event?.place ?? null,
             registrationOpen: m?.event?.registrationOpen ?? true,
             capacity: m?.event?.capacity ?? null,
+            noPlaces: m?.event?.noPlaces ?? false,
             archiveAfter: m?.event?.archiveAfter ?? true,
           }
         : null,
@@ -356,7 +357,9 @@ const publishHint = computed(() => {
                 </span>
               </div>
               <div v-if="form.type === 'news'" class="field">
-                <label for="m-quote">Цитата — справа под фото, по желанию ({{ lang.toUpperCase() }})</label>
+                <label for="m-quote"
+                  >Цитата — справа под фото, по желанию ({{ lang.toUpperCase() }})</label
+                >
                 <textarea
                   id="m-quote"
                   v-model="t.quote"
@@ -457,7 +460,14 @@ const publishHint = computed(() => {
                   {{ issues['event.capacity'] }}
                 </span>
               </div>
+              <label class="adm-switch">
+                <input v-model="form.event.noPlaces" type="checkbox" />
+                <span class="adm-switch__track" />Мест нет
+              </label>
             </div>
+            <p class="adm-note" style="margin-top: 8px">
+              «Мест нет» — пометка у мероприятия на сайте, запись закрыта.
+            </p>
             <p class="adm-note" style="margin-top: 12px">
               Список записавшихся появится здесь вместе с заявками.
             </p>

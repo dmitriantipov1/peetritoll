@@ -131,6 +131,8 @@ export interface AdminMaterialEvent {
   place: EventPlace | null
   registrationOpen: boolean
   capacity: number | null
+  /** «Мест нет» вручную: пометка на сайте, запись закрыта */
+  noPlaces: boolean
   archiveAfter: boolean
 }
 
@@ -222,6 +224,7 @@ const eventSchema = z.object({
   place: z.enum(Object.keys(eventPlaces) as [EventPlace, ...EventPlace[]]).nullable(),
   registrationOpen: z.boolean(),
   capacity: z.number().int().min(1, 'Мест — хотя бы одно').max(10_000).nullable(),
+  noPlaces: z.boolean().default(false),
   archiveAfter: z.boolean(),
 })
 
@@ -260,7 +263,10 @@ export function parseTags(raw: string): string[] {
   const seen = new Set<string>()
   const tags: string[] = []
   for (const part of raw.split(/[\s,;]+/)) {
-    const tag = part.replace(/^#+/, '').replace(/[.!?:]+$/, '').slice(0, 40)
+    const tag = part
+      .replace(/^#+/, '')
+      .replace(/[.!?:]+$/, '')
+      .slice(0, 40)
     if (!tag || seen.has(tag.toLowerCase())) continue
     seen.add(tag.toLowerCase())
     tags.push(tag)
@@ -271,7 +277,10 @@ export function parseTags(raw: string): string[] {
 
 /** Цитата без кавычек по краям — их ставит сайт: «"Спасибо!"» → «Спасибо!» */
 export function cleanQuote(raw: string): string {
-  return raw.trim().replace(/^[«"“„'‘]+|[»"”'’]+$/g, '').trim()
+  return raw
+    .trim()
+    .replace(/^[«"“„'‘]+|[»"”'’]+$/g, '')
+    .trim()
 }
 
 /** Хэштеги обратно в строку для поля формы */

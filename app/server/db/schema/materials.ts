@@ -83,7 +83,10 @@ export const materialTranslations = pgTable(
     priceNote: text('price_note'),
     // Новость: хэштеги под фото на странице новости, без «#» (16.11.2026). Свои на каждом языке:
     // «Палдиски» и «Paldiski» — разные слова
-    tags: text('tags').array().notNull().default(sql`'{}'::text[]`),
+    tags: text('tags')
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
     // Новость: цитата справа под фото (16.11.2026), без кавычек — их ставит сайт
     quote: text('quote'),
     // Для поисковиков (8.8): пусто — сайт возьмёт заголовок и «Коротко» / начало текста
@@ -113,6 +116,8 @@ export const materialEvents = pgTable(
     // Принимать запись на сайте; мест всего — пусто, если без ограничения
     registrationOpen: boolean('registration_open').notNull().default(false),
     capacity: integer('capacity'),
+    // «Мест нет» (22.12.2026): отметка вручную — пометка на сайте, запись закрыта
+    noPlaces: boolean('no_places').notNull().default(false),
     // После даты проведения — в архив (на сайте «Предстоящие / Архив»)
     archiveAfter: boolean('archive_after').notNull().default(true),
   },

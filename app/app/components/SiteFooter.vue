@@ -1,8 +1,7 @@
 <script setup lang="ts">
 // Подвал сайта. Разметка и классы — из прототипа (index.html).
 // Часы, адрес, телефон, почта и соцсети — из админки «Контакты и часы» (тот же запрос,
-// что у страницы «Контакты»). Пустые ссылки соцсетей не показываем (TripAdvisor и
-// Foursquare ждём от заказчицы, 8.3).
+// что у страницы «Контакты»). Пустые ссылки соцсетей не показываем (8.3).
 import { phoneDigits } from '#shared/site-contacts'
 
 const { t } = useI18n()
@@ -18,7 +17,6 @@ const social = computed(() =>
   [
     { label: 'Facebook', href: c.value?.facebook },
     { label: 'TripAdvisor', href: c.value?.tripadvisor },
-    { label: 'Foursquare', href: c.value?.foursquare },
   ].filter((s) => s.href),
 )
 </script>
