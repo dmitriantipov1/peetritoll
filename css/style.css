@@ -202,6 +202,12 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .btn--red:hover { background: var(--c-red); color: var(--bg-2); }
 
 .btn--sm { min-height: 44px; padding: 8px 18px; font-size: 17px; }
+/* Телефон (22.12.2026): кнопки мельче, чтобы длинные надписи («Все программы и заказ», «Заглянуть в ресторан»)
+   помещались в одну строку и на узком экране 360 px */
+@media (max-width: 640px) {
+  .btn { padding-inline: 16px; font-size: 16px; letter-spacing: .1em; text-align: center; }
+  .btn--sm { padding-inline: 14px; font-size: 15px; }
+}
 
 .link-more {
   display: inline-block;
@@ -448,6 +454,10 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   gap: var(--s-3);
   margin-top: clamp(36px, 5vw, 64px);
 }
+/* До 860 px кнопки героя — столбиком, каждая с новой строки и одной ширины по самой длинной (22.12.2026) */
+@media (max-width: 860px) {
+  .hero__actions { display: grid; justify-content: center; gap: var(--s-2); }
+}
 
 /* ---------- Sections ---------- */
 .section { padding-block: var(--section-y); }
@@ -489,11 +499,11 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 
 .section-head__num { font-weight: 500; color: var(--c-gold); }
 /* Телефон (15.11.2026): вторая строка цитаты без сдвига — сдвиг доставался только первой строке
-   переноса, и цитата выглядела «рваной»; заголовок раздела мельче, чтобы чаще помещался в строку */
+   переноса, и цитата выглядела «рваной»; заголовок раздела мельче, чтобы чаще помещался в строку (22.12.2026 — ещё мельче: на 390 px 29 px вместо 35) */
 @media (max-width: 640px) {
   .quote { font-size: 21px; }
   .quote__indent { padding-left: 0; }
-  .section-head__title { font-size: clamp(30px, 9vw, 40px); }
+  .section-head__title { font-size: clamp(26px, 7.4vw, 36px); line-height: 1.12; }
 }
 
 .section-head__more {
@@ -983,32 +993,32 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 
   /* Заглушка, пока файла нет, чтобы блок не схлопнулся */
   .is-missing { min-height: 220px; }
-}
 
-@media (max-width: 640px) {
-  body { font-size: 16px; }
+  /* Выставка: два фото разной формы (448×860 и 756×866) — ширина колонок по их пропорциям,
+     чтобы фото стояли рядом одной высоты и целиком, без обрезки */
+  .exhibition__gallery { grid-template-columns: 521fr 873fr; }
 
-  .header__logo img { width: 84px; }
-  .lang { gap: 6px; }
-  .lang__btn { width: 30px; height: 27px; font-size: 12px; }
+  /* Кнопки под цитатой («Ресторан», 22.12.2026): столбиком одной ширины, текст в одну строку */
+  .cta-row__actions { display: grid; width: 100%; max-width: 420px; }
+  .cta-row__actions .btn { padding-inline: 12px; font-size: 16px; white-space: nowrap; }
 
-  .section-head { grid-template-columns: 1fr; }
-  .section-head__more { padding: var(--s-1) 0 0; }
+  /* Карточки в ряд листаются пальцем (22.12.2026, «Что вас ждёт в экспозиции» в «Музее», «Доставка и получение» в магазине):
+     от края до края экрана, следующая карточка видна краем — понятно, что можно листать */
+  .tiles-slider, .grid-4.tiles-slider {
+    display: flex;
+    gap: var(--s-2);
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .tiles-slider::-webkit-scrollbar { display: none; }
+  .tiles-slider > .tile { flex: 0 0 min(78%, 340px); scroll-snap-align: start; }
 
-  .halls { grid-template-columns: 1fr; }
-
-  .exhibition__gallery { grid-template-columns: 1fr 1fr; }
-  .exhibition__quote,
-  .story .story__quote { text-align: left; }
-
-  .cards { gap: var(--s-4) var(--s-2); }
-  .card__title { font-size: 18px; }
-
-  .services, .explore { grid-template-columns: 1fr; }
-
-  .facts__row { grid-template-columns: 1fr; gap: 2px; }
-
-  /* Мероприятия на телефоне (15.11.2026): компактно — у каждого своя маленькая афиша слева
+  /* Мероприятия до 860 px (15.11.2026, с 22.12.2026 — и на планшете): компактно — у каждого своя маленькая афиша слева
      (большая афиша скрыта), дата строкой над типом, текст мельче, описание в одну строку,
      кнопка поменьше. Все видны сразу — без затемнения и полоски очереди */
   .event {
@@ -1031,11 +1041,38 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   .event__desc { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .event__meta { margin-top: 2px; font-size: 13px; }
   .event__btn { grid-area: btn; justify-self: start; min-height: 36px; padding: 4px 14px; font-size: 14px; }
-  /* Афиша и на телефоне — под списком (18.11.2026); миниатюра у события открывает афишу крупно */
-  .events__poster { max-width: none; }
+  /* Большая афиша, сменяющая сама себя, до 860 px не показывается (22.12.2026): у каждого события
+     своя миниатюра, она и открывает афишу крупно */
+  [data-rotate] .events__poster { display: none; }
   [data-rotate] .event__thumb { cursor: zoom-in; }
   [data-rotate] .event, [data-rotate] .event.is-active { padding-inline: 0; opacity: 1; box-shadow: none; }
   .event__progress { display: none; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+
+  .header__logo img { width: 84px; }
+  .lang { gap: 6px; }
+  .lang__btn { width: 30px; height: 27px; font-size: 12px; }
+
+  .section-head { grid-template-columns: 1fr; }
+  .section-head__more { padding: var(--s-1) 0 0; }
+
+  .halls { grid-template-columns: 1fr; }
+
+  .exhibition__quote,
+  .story .story__quote { text-align: left; }
+
+  .cards { gap: var(--s-4) var(--s-2); }
+  .card__title { font-size: 18px; }
+
+  .services, .explore { grid-template-columns: 1fr; }
+
+  .facts__row { grid-template-columns: 1fr; gap: 2px; }
+
+  /* Подзаголовок («Работаем по расписанию…») — мельче заголовка раздела, строки ровные, без «висящего» хвоста (22.12.2026) */
+  .intro__title { font-size: 22px; line-height: 1.25; text-wrap: balance; }
 
   .center .btn { width: 100%; }
 
@@ -1349,6 +1386,9 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 @media (max-width: 860px) {
   .story--third, .story--third.story--reverse { grid-template-columns: 1fr; }
   .story--third .story__media .photo__frame { aspect-ratio: auto; }
+
+  /* Портрет автора — над текстом (22.12.2026): на странице автора сначала фото, потом «Мастер на все руки» и т. д. */
+  .story.story--media-first .story__media { order: -1; }
 }
 
 /* Строка о поддержке проекта под карточкой аренды радиогидов (17.11.2026) */
@@ -2022,6 +2062,15 @@ fieldset[aria-invalid="true"] .chip { border-color: var(--c-red); }
   .lightbox--dish .lightbox__nav--next { right: calc(var(--s-2) + var(--frame-inset) + 1px); }
 }
 
+/* До 860 px стрелки не лежат на фото (22.12.2026): отдельной строкой под подписью —
+   «назад» слева, «вперёд» справа, по краям фото. Под них в окне оставлено место снизу */
+@media (max-width: 860px) {
+  .lightbox:has(.lightbox__nav):not(.is-single) .lightbox__figure { padding-bottom: calc(44px + 2 * var(--s-2)); }
+  .lightbox .lightbox__nav { top: auto; bottom: var(--s-2); translate: none; width: 44px; height: 44px; }
+  .lightbox .lightbox__nav--prev { left: var(--s-2); right: auto; }
+  .lightbox .lightbox__nav--next { right: var(--s-2); left: auto; }
+}
+
 /* Порции разного размера, у каждой своя цена: у супов маленькая и большая */
 .dish__sizes { list-style: none; display: grid; gap: 2px; margin-top: 8px; }
 .dish__sizes li { display: flex; align-items: baseline; gap: var(--s-2); }
@@ -2683,6 +2732,11 @@ fieldset[aria-invalid="true"] .chip { border-color: var(--c-red); }
 }
 .cart-toast.is-shown { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
 .cart-toast a { color: var(--c-gold); font-weight: 600; }
+/* До 860 px — во всю ширину экрана с полями 16 px (22.12.2026): с left: 50% окно сжималось до половины экрана */
+@media (max-width: 860px) {
+  .cart-toast { left: 16px; right: 16px; max-width: none; transform: translateY(150%); }
+  .cart-toast.is-shown { transform: none; }
+}
 
 @media (max-width: 1024px) {
   .cart-wrap { grid-template-columns: 1fr; }

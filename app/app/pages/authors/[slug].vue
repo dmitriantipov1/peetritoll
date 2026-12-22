@@ -81,7 +81,7 @@ const tracks = (b: SiteAuthorBlock): VideoTrack[] =>
           :title="aboutTitle"
           :more="{ to: localePath('/museum') + '#avtory', label: t('author.all') }"
         />
-        <div class="story story--reverse story--third">
+        <div class="story story--reverse story--third story--media-first">
           <div class="story__text">
             <h3 v-if="a.aboutLead" class="intro__title">{{ a.aboutLead }}</h3>
             <!-- eslint-disable-next-line vue/no-v-html -- HTML очищен при сохранении (cleanRichText) -->

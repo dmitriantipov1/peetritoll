@@ -84,7 +84,7 @@ watch(() => route.hash, fromHash)
     <section id="dostavka" class="section section--bg2 section--compact">
       <div class="container">
         <SectionHead :crumb="t('shop.delivery.crumb')" :title="t('shop.delivery.title')" />
-        <ul class="grid-4">
+        <ul class="grid-4 tiles-slider">
           <li v-for="k in ['estonia', 'abroad', 'pickup', 'digital']" :key="k" class="tile">
             <h3 class="tile__title">{{ t(`shop.delivery.${k}.title`) }}</h3>
             <p class="tile__text">{{ t(`shop.delivery.${k}.text`) }}</p>

@@ -84,7 +84,7 @@ const visitFacts = ['where', 'when', 'ticket', 'labels', 'tour'] as const
           <div class="subsection__head">
             <h3 class="h3">{{ t('museum.exhibition.themesTitle') }}</h3>
           </div>
-          <ul class="grid-4">
+          <ul class="grid-4 tiles-slider">
             <li v-for="th in themes" :key="th" class="tile">
               <h4 class="tile__title">{{ t(`museum.exhibition.themes.${th}.title`) }}</h4>
               <p class="tile__text">{{ t(`museum.exhibition.themes.${th}.text`) }}</p>
