@@ -131,7 +131,7 @@ async function saveOrder() {
               </NuxtLink>
               <small>{{ meta(t) }}</small>
             </td>
-            <td>{{ t.guide || '—' }}</td>
+            <td>{{ tourTitleRu(t.guides) || '—' }}</td>
             <td>
               <AdminLangBadges :has="(l) => !!t.titles[l] && !!t.texts[l]" />
             </td>

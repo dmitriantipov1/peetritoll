@@ -24,33 +24,1265 @@
       },
       "group": {
         "title": "Grupimenüü"
+      },
+      "about": {
+        "family": "Pereettevõte",
+        "building": "Hoone ajalugu",
+        "paldiski": "Paldiski ajalugu",
+        "news": "Uudised",
+        "partners": "Partnerid"
+      },
+      "restaurant": {
+        "halls": "Saalid ja sündmused",
+        "gallery": "Galerii",
+        "reviews": "Külaliste arvustused",
+        "booking": "Broneeri laud"
+      },
+      "contacts": {
+        "find": "Kuidas meid leida",
+        "hours": "Lahtiolekuajad",
+        "road": "Kuidas kohale jõuda",
+        "write": "Kirjuta meile"
+      },
+      "shop": {
+        "all": "Kogu pood"
+      },
+      "museum": {
+        "exhibition": "Näitus",
+        "exhibits": "Huvitavamad eksponaadid",
+        "visit": "Kuidas meid külastada",
+        "events": "Üritused",
+        "archives": "Arhiivid ja dokumendid",
+        "books": "Kirjastuse raamatud",
+        "authors": "Autorid"
+      },
+      "services": {
+        "all": "Kõik teenused",
+        "tours": "Ekskursiooniprogrammid",
+        "guides": "Kohalikud giidid",
+        "audioguide": "Audiogiid",
+        "radio": "Raadiogiidid",
+        "pakri": "Pakri Express"
       }
     }
   },
   "footer": {
     "privacy": "Privaatsus",
-    "cookies": "Küpsised"
+    "cookies": "Küpsised",
+    "cookieSettings": "Küpsiste seaded"
+  },
+  "consent": {
+    "label": "Küpsised",
+    "title": "Küpsised sellel saidil",
+    "text": "Tahame mõista, kuidas külalised saidi leiavad ja mis neid huvitab — selleks kasutame Google Analyticsit. Selle küpsised lülituvad sisse ainult teie nõusolekul. Ilma nendeta töötab sait samamoodi.",
+    "more": "Lähemalt küpsistest",
+    "accept": "Nõustun",
+    "necessary": "Ainult vajalikud"
+  },
+  "home": {
+    "meta": "Tavern Peetri Toll — restoran ja muuseum Paldiskis",
+    "hero": {
+      "kicker": "Restoran ja muuseum",
+      "sub": "tsaariaegse tollimaja hoones",
+      "title": "Tavern Peetri Toll",
+      "quote": "kus ajalugu ärkab ellu ja traditsioonid sünnivad uuesti",
+      "menu": "Menüü",
+      "banquet": "Banketimenüü",
+      "group": "Grupimenüü"
+    },
+    "more": "Lähemalt",
+    "restaurant": {
+      "crumb": "Restoran ja banketisaalid",
+      "title": "Restoran",
+      "lead": "Maitsev toit, ajalooline õhkkond ja saalid igaks ürituseks",
+      "text": "Kõrts Peetri Toll ei ole lihtsalt rikka ajaloo ja ehtsa köögiga restoran, vaid ka koht pidudeks, ärikohtumisteks ja perega puhkamiseks, kus ajalooline võlu käib käsikäes kaasaegse mugavusega.",
+      "formats": [
+        {
+          "title": "Pidustused ja tähtpäevad:",
+          "text": "banketid, pulmad, juubelid, lõpupeod ja laste sünnipäevad."
+        },
+        {
+          "title": "Äriüritused:",
+          "text": "firmapeod, konverentsid, esitlused, seminarid ja kinnised vastuvõtud."
+        },
+        {
+          "title": "Ruumide rent:",
+          "text": "paindlikud võimalused eraldi saalide broneerimiseks fotosessioonideks, töötubadeks, loenguteks ja kinnisteks eraüritusteks."
+        },
+        {
+          "title": "Turismigrupid:",
+          "text": "toekad grupilõunad ja ekskursiooniprogrammid suurtele turismigruppidele."
+        }
+      ],
+      "halls": [
+        {
+          "title": "Kolm ajaloolist saali esimesel korrusel",
+          "text": "Vana kõrtsi ehe õhkkond igapäevaseks puhkuseks sõpradega, pereeinestuseks ja mõnusaks peatuseks poolsaarel reisides.",
+          "alt": "Esimese korruse saal"
+        },
+        {
+          "title": "Relvasaal teisel korrusel",
+          "text": "Avar mansardruum ainulaadse ajalooliste külmrelvade kollektsiooniga. Ideaalne koht teie pidustusteks, firmaürituseks ja esitlusteks.",
+          "alt": "Kaetud lauad teise korruse relvasaalis"
+        },
+        {
+          "title": "Suveterrass",
+          "text": "Hubane koht värskes õhus. Sobib rahulikuks puhkuseks soojal aastaajal või rentimiseks pidude ajaks, võimalusega oma toite grillil valmistada.",
+          "alt": "Suveterrass"
+        }
+      ],
+      "quote1": "Vanaaegne hubasus, rikkalik laud",
+      "quote2": "ja kordumatu õhkkond"
+    },
+    "exhibition": {
+      "crumb": "Püsiekspositsioon",
+      "title": "Näitus",
+      "lead": "Külmrelvad üle kogu maailma",
+      "sub": "Püsiekspositsioon kõrtsi Peetri Toll teisel korrusel",
+      "text": "Üle 150 artefakti, mis justkui oleksid astunud välja seiklusromaanide lehekülgedelt. Alates 2-meetrise hiiglase mõõgast Ameerika kodusõja ajast kuni Aafrika hõimude müstiliste relvade, elegantsete naiste stilettide ja salaordude teradeni. Tutvuge ajalooga läbi terase, mõistatuste ja eri ajastute ning maailmajagude relvameistrite oskuste.",
+      "facts": [
+        {
+          "term": "Kollektsioon",
+          "text": "Üle 150 ehtsa eksponaadi, sealhulgas enam kui 3000 aasta vanune pronkspistoda"
+        },
+        {
+          "term": "Uudis",
+          "text": "12-minutiline dokumentaalfilm kollektsiooni artefaktidest"
+        },
+        {
+          "term": "Ekskursioonid",
+          "text": "Kiirekskursioonid gruppidele, 15–20 minutit"
+        },
+        {
+          "term": "Sissepääs",
+          "text": "3 €, piletid baarileti kassast"
+        }
+      ],
+      "alt1": "Mõõgad ja raapiirid näitusel",
+      "alt2": "Martin van Buren Bates, 2 m 36 cm pikkune hiiglane, ajaloolisel fotol",
+      "quote": "üle 150 vanaaegse artefakti justkui astunuks välja seiklusromaanide lehekülgedelt"
+    },
+    "services": {
+      "crumb": "Elamused ja marsruudid",
+      "title": "Ekskursioonid ja sõidud",
+      "more": "Kõik teenused",
+      "lead": "Avastage Paldiski ja Pakri poolsaar koos meiega",
+      "text": "Aitame külalistel armuda meie kodukandi karmi ilu ja rikkalikku ajalukku. Valige endale sobiv viis: ekskursioonid meie meeskonnalt, programmid parimate kohalike giididega, sõidud Pakri Expressiga või iseseisev rännak mobiilse audiogiidiga.",
+      "items": [
+        {
+          "title": "Ekskursioonid Peetri Tollilt",
+          "text": "Lühikesed muuseumiülevaated (15–20 min) ja ajaloolised programmid vanas tollimajas ja selle ümbruses.",
+          "link": "Lähemalt",
+          "alt": "Ajalooline foto muuseumi ekspositsioonist"
+        },
+        {
+          "title": "Sertifitseeritud giidid",
+          "text": "Põhjalik süvenemine gruppidele ja üksikturistidele koos kogenud kohalike koduloolastega. EST / ENG / RUS.",
+          "link": "Telli giid",
+          "alt": "Pakri pank ja tuletorn"
+        },
+        {
+          "title": "Mobiilne audiogiid",
+          "text": "Kuuldemäng teie nutitelefonis: jalgsi- (3,2 km) või automarsruut (15,3 km) Pakril.",
+          "link": "Lähemalt",
+          "alt": "Audiogiid Pakri tuletorni taustal"
+        },
+        {
+          "title": "Pakri Express",
+          "text": "Sõit lahtise retroautoga mööda Paldiskit ja Pakrit: 15 km, 1,5 tundi, kuni 7 reisijat, audiogiid hinna sees.",
+          "link": "Lähemalt",
+          "alt": "Elektriauto Pakri Express"
+        }
+      ]
+    },
+    "shop": {
+      "crumb": "Raamatud, suveniirid, antiik",
+      "title": "Pood",
+      "more": "Kõik tooted",
+      "lead": "Mälestus Paldiskist, mille saab kaasa võtta",
+      "text": "Meie kirjastuse raamatud, vanad fotod ja kaardid, kohalike kunstnike maalid, suveniirid ja antiik. Osta saab kõrtsis või tellida veebilehelt.",
+      "books": "Meie kirjastuse raamatud",
+      "allBooks": "Kõik raamatud",
+      "look": "Vaata tooteid",
+      "booksCat": "Raamatud",
+      "cover": "Raamatu „{name}“ kaas",
+      "from": "alates",
+      "buy": "Osta"
+    },
+    "events": {
+      "crumb": "Kõrtsi elu",
+      "title": "Üritused",
+      "more": "Kõik üritused",
+      "lead": "Sündmused ja kultuurielu",
+      "text": "Peetri Tollis käib alati elu: akustilised õhtud ja degustatsioonid, ajaloolised loengud, ekskursioonid ja linnapeod.",
+      "tabs": {
+        "upcoming": "Tulemas",
+        "archive": "Arhiiv"
+      },
+      "start": "Algus kell {time}",
+      "register": "Registreeru",
+      "details": "Lähemalt",
+      "poster": "Plakat: {title}",
+      "posterOpen": "Ava plakat suurelt",
+      "noPoster": "plakat",
+      "noUpcoming": "Peagi ilmuvad siia uued üritused — vaadake hiljem uuesti.",
+      "noArchive": "Siia ilmuvad fotoreportaažid, mälestusplakatid ja möödunud kohtumiste kroonika."
+    }
   },
   "menu": {
-    "allergens": "Allergeenide kohta lisateabe saamiseks pöörduge palun teenindava personaali poole"
+    "title": "Toitude nimistu",
+    "heroLead": "Traditsioonilised road ja lemmiktoidud tsaariaegse tollimaja ajalooliste võlvide all",
+    "crumb": "Restorani menüü",
+    "lead": "Kodune toekas köök ajaloolises õhkkonnas",
+    "text": "Pelmeenid ja vareenikud, supid, praed, hoidised meie keldrist ja kodused magustoidud. Suppe on kahes suuruses, väike ja suur — hind on märgitud mõlemale.",
+    "sections": "Menüü jaotised",
+    "filter": "Menüü filter",
+    "restrictions": "Piirangud",
+    "picks": "Valikud",
+    "reset": "Lähtesta",
+    "nothing": "Selliseid roogasid praegu ei ole. Eemaldage üks märgistus või",
+    "resetFilter": "lähtestage filter",
+    "marks": "Märgised",
+    "also": "Samuti",
+    "allergens": "Allergeenide kohta lisateabe saamiseks pöörduge palun teenindava personaali poole",
+    "book": "Broneeri laud",
+    "openPhoto": "Ava foto: {name}",
+    "prev": "Eelmine roog",
+    "next": "Järgmine roog"
   },
   "lunch": {
     "title": "Päevane söömaaeg",
     "crumb": "Päevamenüü",
-    "soup": "Supp",
-    "main": "Praad",
-    "today": "Täna",
+    "heroLead": "Supp ja praad tööpäeviti kell {from}–{to}",
+    "heroLeadOrder": "Supp ja praad tööpäeviti kell {from}–{to} — saab tellida ette",
+    "sectionCrumb": "Lõunad tööpäeviti, {hours}",
+    "sectionTitle": "Nädala menüü",
+    "lead": "Iga päev uus supp ja praad",
+    "text": "Supp ja praad — igal roal oma hind. Tellige ette ja teie saabumiseks on kõik valmis, tasumine kohapeal.",
+    "week": "Nädal {range}",
     "colDay": "Päev",
     "colName": "Nimetus",
     "colPrice": "Hind",
+    "soup": "Supp",
+    "main": "Praad",
+    "today": "Täna",
     "noMenu": "Selle päeva menüü pole veel valmis",
-    "emptyWeek": "Selle nädala menüü on alles valmimas — vaadake veidi hiljem."
+    "emptyWeek": "Selle nädala menüü on alles valmimas — vaadake veidi hiljem.",
+    "orderAhead": "Telli ette",
+    "order": {
+      "crumb": "Tänaseks või homseks",
+      "title": "Lõuna eeltellimus",
+      "closed": "Eeltellimus ei ole praegu võimalik: tellida saab tänaseks (kuni tähtajani) ja homseks, kui sellel päeval on menüü.",
+      "step1": "Päev ja road",
+      "day": "Eeltellimuse päev",
+      "today": "täna",
+      "tomorrow": "homme",
+      "less": "Eemalda: {name}",
+      "more": "Lisa: {name}",
+      "qty": "Kogus: {name}",
+      "yours": "Teie eeltellimus",
+      "nothing": "Midagi pole veel valitud",
+      "total": "Kokku tasuda kohapeal",
+      "served": "Lõunaid pakume tööpäeviti kell {from}–{to}.",
+      "step2": "Kontaktid ja aeg",
+      "name": "Nimi",
+      "phone": "Telefon",
+      "email": "E-post (ei ole kohustuslik)",
+      "time": "Kellaaeg",
+      "how": "Kuidas soovite",
+      "onsite": "Söön kohapeal",
+      "pickup": "Võtan kaasa",
+      "comment": "Kommentaar",
+      "commentHint": "Näiteks ilma sibulata või kaks söögiriista",
+      "consent": "Nõustun isikuandmete töötlemisega vastavalt privaatsuspoliitikale.",
+      "policy": "Tutvu",
+      "send": "Saada eeltellimus",
+      "sending": "Saadame…",
+      "note": "Tasumine kohapeal. Kinnitame eeltellimuse telefoni teel.",
+      "pickSomething": "Valige supp või praad.",
+      "failed": "Saatmine ebaõnnestus — proovige uuesti või helistage meile.",
+      "doneTitle": "Eeltellimus on vastu võetud",
+      "doneLead": "Lõuna on teie saabumiseks valmis",
+      "doneText": "Eeltellimuse number on {id}. Helistame, kui midagi muutub. Tasumine kohapeal.",
+      "toMenu": "Restorani menüü",
+      "again": "Uus eeltellimus"
+    }
   },
   "group": {
     "title": "Reisikorraldajatele",
     "crumb": "Grupimenüü",
+    "heroLead": "Toekas lõuna ja soe vastuvõtt väsinud rändajatele",
+    "sectionTitle": "Gruppide einestus",
+    "text": "Ekskursioon mööda Paldiskit ja Pakri poolsaart — ja soe lõuna vanas kõrtsis. Valige grupile lõuna ette — teie saabumiseks on kõik valmis.",
+    "factWho": "Kellele",
+    "factWhoText": "Ekskursiooni-, turismi- ja kooligrupid",
+    "factGroup": "Grupp",
+    "factGroupText": "Alates {n} inimesest, tellimus hiljemalt {lead} enne saabumist",
+    "leadDay": "ööpäev",
+    "leadHours": "{n} tundi",
+    "factMenu": "Menüü",
+    "factMenuText": "Komplektlõunad — alates {price} inimese kohta",
+    "factPay": "Tasumine",
+    "factPayText": "Kohapeal. Tellimus on päring, me kinnitame selle",
+    "factBanquet": "Bankett",
+    "factBanquetText": "Pidu saali ja menüüdega — vaadake lehelt",
+    "factBanquetLink": "banketimenüü",
+    "pick": "Vali lõuna",
+    "photoAlt": "Pikk laud, kaetud grupile",
+    "caption": "Soojad komplektlõunad, degustatsioonid, tee- ja kohvipausid ja palju muud…",
+    "pickTitle": "Vali lõuna",
+    "cards": "Grupimenüüd",
     "menuNo": "Menüü nr {n}",
-    "perPerson": "inimese kohta"
+    "perPerson": "inimese kohta",
+    "noMenus": "Grupilõunad lisanduvad peagi — seni helistage meile ja leiame teie grupile sobiva menüü.",
+    "form": {
+      "title": "Jäta päring",
+      "date": "Kuupäev",
+      "time": "Saabumisaeg",
+      "ifKnown": "— kui teate",
+      "people": "Inimesi",
+      "menu": "Menüü",
+      "menuOption": "Nr {n} {name} — {price}",
+      "notChosen": "Pole veel valinud — arutame telefoni teel",
+      "agency": "Grupp või reisibüroo",
+      "agencyHint": "Kool nr 5, Baltic Tours",
+      "name": "Grupijuhi nimi",
+      "phone": "Telefon",
+      "email": "E-post",
+      "comment": "Kommentaar",
+      "commentHint": "Taimetoitlased, allergiad, lasteportsjonid, lõuna kaasa",
+      "tooFew": "Grupilõuna — alates {n} inimesest.",
+      "tooLate": "Tellimusi võtame vastu hiljemalt {n} tundi enne saabumist — valige hilisem kuupäev või helistage meile.",
+      "send": "Saada päring",
+      "note": "See on päring: kinnitame tellimuse telefoni või e-kirja teel. Kuupäeva ja kellaaja võib kokku leppida hiljem. Hind on inimese kohta, tasumine kohapeal.",
+      "failed": "Saatmine ebaõnnestus — proovige uuesti või helistage meile.",
+      "doneTitle": "Päring on vastu võetud",
+      "doneLead": "Võtame kinnitamiseks teiega ühendust",
+      "doneText": "Päringu number on {id}. Täpsustame saabumisaja ja menüü. Kuni me pole tellimust kinnitanud, lõunat ei valmistata.",
+      "toRestaurant": "Restoranist",
+      "again": "Uus päring"
+    }
+  },
+  "contacts": {
+    "title": "Kontakt",
+    "heroLead": "Vana tsaariaegne tollimaja Paldiskis, Mere 10",
+    "findCrumb": "Kontakt",
+    "findTitle": "Kuidas meid leida",
+    "findLead": "Avastage Paldiski ja selle ajalugu, külastades kõrtsi Peetri Toll",
+    "findText": "Sõitu Paldiskisse on mugav ühendada Rummu karjääri, Padise kloostri, Keila-Joa lossi, Arvo Pärdi Keskuse ja teiste Harjumaa vaatamisväärsuste külastusega.",
+    "address": "Aadress",
+    "country": "Eesti",
+    "phone": "Telefon",
+    "whatsapp": "WhatsApp",
+    "email": "E-post",
+    "social": "Sotsiaalmeedia",
+    "openMap": "Ava kaart",
+    "mapAlt": "Kaart: kõrts Paldiskis Mere tänaval",
+    "mapCaption1": "Raudteejaama lähedal,",
+    "mapCaption2": "maalilises pargis kahe kiriku vahel",
+    "hoursCrumb": "Ajakava",
+    "hoursTitle": "Lahtiolekuajad",
+    "hoursLead": "Töötame graafiku järgi — ja teie isikliku soovi järgi",
+    "closed": "Puhkepäev",
+    "closedDay": "suletud",
+    "museum": "Muuseumi lahtiolekuajad",
+    "museumText": "Restorani lahtiolekuaegadel, välja arvatud päevadel, mil muuseumisaal on broneeritud kinnisteks üritusteks. Kui plaanite tulla spetsiaalselt ekspositsiooni vaatama, soovitame meiega eelnevalt ühendust võtta, et saadavust täpsustada.",
+    "special": "Erilised päevad ja muudatused ajakavas",
+    "roadCrumb": "Tallinnast Paldiskisse",
+    "roadTitle": "Kuidas kohale jõuda",
+    "byCar": "Autoga",
+    "byCarText": "Sõit Tallinnast autoga võtab 45–50 minutit ja annab suurepärase võimaluse ise kõiki lähedalasuvaid vaatamisväärsusi ja suuremat osa poolsaarest avastada.",
+    "byTrain": "Rongiga Tallinn — Paldiski",
+    "byTrainText": "Väga mugavalt jõuate meie juurde rongiga. Elroni rongid väljuvad Tallinnast Paldiskisse Balti jaamast 14 korda päevas. Sõit kestab alla tunni.",
+    "writeCrumb": "Tagasiside",
+    "writeTitle": "Kirjuta meile",
+    "writeLead": "Esitage küsimus või jagage muljeid",
+    "writeText": "Külastuse planeerimiseks ja grupipäringuteks täitke vorm, kui aga on vaja broneerida laud tänaseks või lahendada kiire küsimus — kirjutage messengeris.",
+    "writeWhatsapp": "Kirjuta WhatsAppis",
+    "writeQuote1": "Vanaaegne hubasus, rikkalik laud",
+    "writeQuote2": "ja kordumatu õhkkond",
+    "form": {
+      "name": "Nimi",
+      "phone": "Telefon",
+      "email": "E-post",
+      "message": "Sõnum",
+      "send": "Saada",
+      "failed": "Saatmine ebaõnnestus. Helistage meile või kirjutage e-postiga",
+      "doneTitle": "Aitäh, sõnum on saadetud",
+      "doneText": "Loeme selle läbi ja vastame teie jäetud telefonil või e-postil.",
+      "again": "Kirjuta veel"
+    },
+    "hoursText": "Talvel töötame lühendatud ajakava järgi. Kui aga plaanite korraldada meie juures banketi, pereõhtusöögi või väikese seltskonna koosviibimise väljaspool tavalisi lahtiolekuaegu, pikendame meeleldi tööaega spetsiaalselt teie jaoks. Võtke meiega lihtsalt eelnevalt ühendust, et päev ja kellaaeg kokku leppida.",
+    "byCarText2": "Sõitke Paldiski linna mööda Tallinna — Paldiski maanteed nr 8. Kohe linna sissesõidul pöörake viita järgides vasakule ja sõitke mööda Peetri tänavat, mis kulgeb peateega paralleelselt. 800 m pärast Pakri tänava ristmikul pöörake veel kord vasakule ja seejärel tee suunda järgides paremale Mere tänavale — sõna otseses mõttes 100 m pärast näete kõrtsi Peetri Toll hoonet.",
+    "byTrainText2": "Tee Paldiski raudteejaamast kõrtsi Peetri Toll võtab kõige rohkem 10 minutit. Pöörake jaamast vasakule ja minge otse, keeramata, mööda Peetri tänavat (650 m). Varsti pärast Pakri tänava ristmikku tuleb ülekäigurada, millest vasakule läheb väike jalgrada — see viibki teid kõrtsi ukseni.",
+    "byBus": "Bussiga nr 145",
+    "byBusText": "Buss nr 145 väljub kesklinnas Viru peatusest, Pärnu maanteel Musumäe juures. Sõit kestab umbes tund.",
+    "byBusText2": "Tee bussi lõpppeatusest kõrtsi Peetri Toll võtab umbes 7 minutit. Minge mere ja sadama suunas mööda Sadama tänavat, kus asub bussipeatus. Esimesel ristmikul pöörake vasakule Peetri tänavale. Varsti pärast ristmikku tuleb ülekäigurada, millest paremale läheb väike jalgrada — see viibki teid kõrtsi ukseni.",
+    "byBusSchedule": "Sõiduplaan",
+    "byTrainMore": "Rongi võib kaasa võtta jalgratta — see tuleb kasuks, kui plaanite kogu poolsaart avastada. Teel igav ei hakka: kõigis Elroni rongides on traadita internet. Sõiduplaani näete veebilehel",
+    "showMore": "Näita kõike",
+    "showLess": "Peida"
+  },
+  "news": {
+    "title": "Uudised",
+    "heroLead": "Mis on uut kõrtsis, muuseumis ja Paldiski elus",
+    "crumb": "Päevakajaline",
+    "topics": "Uudiste teemad",
+    "all": "Kõik",
+    "empty": "Uudiseid veel ei ole",
+    "more": "Näita veel",
+    "allNews": "Kõik uudised",
+    "other": "Teised uudised",
+    "tags": "Teemaviited",
+    "tagFilter": "Uudised teemaviitega",
+    "tagClear": "Eemalda teemaviite filter",
+    "tagEmpty": "Selle teemaviitega uudiseid veel ei ole",
+    "sub": {
+      "quote1": "Uudised ja kutsed",
+      "quote2": "teie postkasti",
+      "placeholder": "teie e-post",
+      "send": "Telli",
+      "note": "Saadame kinnituskirja: tellimus algab alles siis, kui avate lingi. Loobuda saab igas kirjas.",
+      "done": "Peaaegu valmis: saatsime kirja aadressile {email}. Avage see ja kinnitage tellimus.",
+      "failed": "Tellimine ebaõnnestus. Proovige hiljem"
+    }
+  },
+  "subscribe": {
+    "title": "Uudiskirja tellimine",
+    "lead": "Jäänud on üks samm",
+    "text": "Vajutage nuppu ja hakkame teile saatma kõrtsi-muuseumi uudiseid ja kutseid.",
+    "confirm": "Kinnita tellimus",
+    "failed": "Kinnitamine ebaõnnestus. Proovige uuesti",
+    "confirmed": {
+      "title": "Aitäh, tellimus on kinnitatud",
+      "text": "Esimene kiri tuleb järgmise uudiskirjaga. Loobuda saab igas kirjas."
+    },
+    "already": {
+      "title": "Tellimus on juba kinnitatud",
+      "text": "Midagi pole vaja teha — kirjad tulevad sellele aadressile."
+    },
+    "expired": {
+      "title": "Link on aegunud",
+      "text": "Link kehtib 48 tundi. Tellige uuesti uudiste lehel — saadame uue kirja."
+    },
+    "unknown": {
+      "title": "Linki ei leitud",
+      "text": "Võib-olla kopeeriti see poolikult. Tellige uuesti uudiste lehel."
+    },
+    "toNews": "Uudiste juurde"
+  },
+  "unsubscribe": {
+    "title": "Uudiskirjast loobumine",
+    "lead": "Kas loobute uudiskirjast?",
+    "text": "Vajutage nuppu ja me ei saada teile enam kõrtsi-muuseumi uudiseid ega pakkumisi. Kirjad teie päringute ja tellimuste kohta tulevad edasi nagu varem.",
+    "confirm": "Loobun",
+    "failed": "Loobumine ei õnnestunud. Proovige uuesti",
+    "done": {
+      "title": "Olete uudiskirjast loobunud",
+      "text": "Uudiskirju me teile enam ei saada. Kui mõtlete ümber, saate uuesti tellida lehel „Uudised“."
+    },
+    "already": {
+      "title": "Olete juba loobunud",
+      "text": "Sellele aadressile me uudiskirja ei saada."
+    },
+    "unknown": {
+      "title": "Link ei tööta",
+      "text": "Võib-olla kopeeriti see poolikult. Kirjutage meile — eemaldame teid käsitsi."
+    },
+    "toHome": "Avalehele"
+  },
+  "events": {
+    "heroLead": "Kontserdid, loengud, ekskursioonid ja peod vanas tollimajas",
+    "about": "Ürituse kohta",
+    "past": "Üritus on juba toimunud. Lähimad — lehel „Üritused“.",
+    "when": "Millal",
+    "whenStart": "{date}, algus kell {time}",
+    "where": "Kus",
+    "entry": "Sissepääs",
+    "registration": "Registreerimine",
+    "registrationText": "Tasuta, et saaksime teile kohad hoida",
+    "register": "Registreeru",
+    "form": {
+      "crumb": "Ilma veebimakseta",
+      "title": "Registreeru",
+      "lead": "Registreeruge — hoiame teile kohad",
+      "text": "Pileteid veebis ei müü: registreerimine on tasuta, tasumine kohapeal ürituse päeval. Kui plaanid muutuvad, helistage või kirjutage meile.",
+      "payment": "Tasumine",
+      "paymentText": "Kohapeal, sularahas või kaardiga",
+      "places": "Vabu kohti",
+      "noPlaces": "Kohti enam ei ole",
+      "cardTitle": "Registreeru üritusele",
+      "fullText": "Kõik kohad on täis. Helistage meile — võib-olla keegi loobub.",
+      "name": "Nimi",
+      "phone": "Telefon",
+      "email": "E-post (ei ole kohustuslik)",
+      "people": "Mitu inimest",
+      "tooMany": "Kohti on jäänud: {n}",
+      "comment": "Kommentaar",
+      "commentHint": "Näiteks tuleme koos lapsega",
+      "send": "Saada",
+      "note": "Tasumine kohapeal. Kui midagi muutub, helistame.",
+      "failed": "Registreerimine ebaõnnestus. Proovige uuesti või helistage meile",
+      "doneTitle": "Olete registreeritud",
+      "doneText": "{when} — ootame teid! Registreeringu number on {id}.",
+      "again": "Registreeri veel"
+    }
+  },
+  "restaurant": {
+    "title": "Restoran",
+    "heroLead": "Kodune toekas köök tsaariaegse tollimaja hoones",
+    "halls": {
+      "crumb": "Restoran ja banketisaalid",
+      "title": "Saalid ja sündmused",
+      "lead": "Maitsev toit, ajalooline õhkkond ja saalid igaks ürituseks",
+      "text": "Kõrts Peetri Toll ei ole lihtsalt rikka ajaloo ja ehtsa köögiga restoran, vaid ka koht pidudeks, ärikohtumisteks ja perega puhkamiseks, kus ajalooline võlu käib käsikäes kaasaegse mugavusega.",
+      "hall": {
+        "title": "Kolm ajaloolist saali esimesel korrusel",
+        "text": "Vana kõrtsi ehe õhkkond igapäevaseks puhkuseks sõpradega, pereeinestuseks ja mõnusaks peatuseks poolsaarel reisides.",
+        "alt": "Esimese korruse saal"
+      },
+      "armoury": {
+        "title": "Relvasaal teisel korrusel",
+        "text": "Avar mansardruum ainulaadse ajalooliste külmrelvade kollektsiooniga. Ideaalne koht teie pidustusteks, firmaürituseks ja esitlusteks.",
+        "alt": "Kaetud lauad teise korruse relvasaalis"
+      },
+      "terrace": {
+        "title": "Suveterrass",
+        "text": "Hubane koht värskes õhus. Sobib rahulikuks puhkuseks soojal aastaajal või rentimiseks pidude ajaks, võimalusega oma toite grillil valmistada.",
+        "alt": "Suveterrass"
+      }
+    },
+    "formats": {
+      "celebrations": {
+        "title": "Pidustused ja tähtpäevad",
+        "text": "banketid, pulmad, juubelid, lõpupeod ja laste sünnipäevad."
+      },
+      "business": {
+        "title": "Äriüritused",
+        "text": "firmapeod, konverentsid, esitlused, seminarid ja kinnised vastuvõtud."
+      },
+      "rent": {
+        "title": "Ruumide rent",
+        "text": "paindlikud võimalused eraldi saalide broneerimiseks fotosessioonideks, töötubadeks, loenguteks ja kinnisteks eraüritusteks."
+      },
+      "groups": {
+        "title": "Turismigrupid",
+        "text": "toekad grupilõunad ja ekskursiooniprogrammid suurtele turismigruppidele."
+      }
+    },
+    "quote1": "Vanaaegne hubasus, rikkalik laud",
+    "quote2": "ja kordumatu õhkkond",
+    "toGroup": "Grupimenüü",
+    "toBanquet": "Banketisaali rent",
+    "menu": {
+      "crumb": "Kõrtsi köök",
+      "title": "Menüü",
+      "all": "Kogu menüü",
+      "lead": "Kodune köök tollimaja moodi",
+      "text": "Pelmeenid ja vareenikud, borš ja soljanka, kodused ja Kiievi kotletid, hoidised meie keldrist ja kodused magustoidud.",
+      "hours": "Kellaajad",
+      "portions": "Portsjonid",
+      "portionsText": "Suppidel väike ja suur, kummalgi oma hind",
+      "banquets": "Banketid",
+      "banquetsText": "Eraldi banketimenüü koos kalkulatsiooniga lehel",
+      "banquetsLink": "banketisaal",
+      "groups": "Grupid",
+      "groupsText": "Komplektlõuna ekskursioonigrupile —",
+      "groupsLink": "gruppide einestus",
+      "allergens": "Allergeenid",
+      "allergensText": "Räägib teenindav personal",
+      "open": "Ava menüü",
+      "photoAlt": "Roog kõrtsi menüüst",
+      "quote1": "kodune toekas köök",
+      "quote2": "ajaloolises õhkkonnas"
+    },
+    "gallery": {
+      "crumb": "Fotoarhiiv",
+      "title": "Galerii",
+      "lead": "Peetri Tolli objektiivis",
+      "categories": "Galerii kategooriad",
+      "open": "Ava foto suurelt: {caption}",
+      "photo": "Foto"
+    },
+    "reviews": {
+      "crumb": "Külaliste arvustused",
+      "title": "Mida meie külalised räägivad",
+      "stars": "5 / 5",
+      "tripadvisor": {
+        "text": "„Vapustav koht uskumatu energiaga! Väga toekas ja maitsev köök ning teine korrus relvanäituse ja filmiga on omaette elamus.“",
+        "source": "TripAdvisor"
+      },
+      "google": {
+        "text": "„Tõeline perekondlik hubasus. On tunda, millise armastusega suhtuvad omanikud igasse esemesse ja igasse külalisse.“",
+        "source": "Google Reviews"
+      },
+      "quote1": "Ootame teid külla",
+      "quote2": "vanasse majja mere ääres",
+      "contact": "Kuidas meid leida",
+      "book": "Broneeri laud"
+    }
+  },
+  "booking": {
+    "crumb": "Laud õhtuks või lõunaks",
+    "title": "Broneeri laud",
+    "lead": "Jätke päring — helistame tagasi ja kinnitame",
+    "text": "Broneerimine on tasuta. Leiame teie sündmusele sobiva laua: kamina ääres, akna all või eraldi saalis. Kui plaanid muutuvad, helistage lihtsalt.",
+    "party": "Pidu",
+    "partyText": "Suurele seltskonnale —",
+    "partyLink": "banketisaal koos menüü kalkulatsiooniga",
+    "group": "Grupp",
+    "groupText": "Lõuna ekskursioonile —",
+    "groupLink": "grupimenüü",
+    "date": "Kuupäev",
+    "time": "Kellaaeg",
+    "noTime": "vaba aega ei ole",
+    "noTimeText": "Sellel päeval ei saa veebis broneerida: oleme suletud või aeg on juba möödas. Valige teine päev või helistage meile.",
+    "guests": "Külaliste arv",
+    "occasion": "Põhjus",
+    "occasions": {
+      "dinner": "Lihtsalt õhtusöök",
+      "birthday": "Sünnipäev",
+      "family": "Perelõuna",
+      "business": "Ärikohtumine",
+      "other": "Muu"
+    },
+    "banquet": "Seltskond alates {n} külalisest on juba bankett: saatke banketipäring või helistage meile.",
+    "banquetLink": "Banketipäring",
+    "wishes": "Soovid",
+    "wishesHint": "Laud akna all, laste tool, allergiad",
+    "send": "Broneeri",
+    "note": "See on päring: laud on teie oma, kui oleme selle telefoni teel kinnitanud.",
+    "failed": "Päringu saatmine ebaõnnestus. Proovige uuesti või helistage meile",
+    "doneTitle": "Päring on vastu võetud",
+    "doneText": "Helistame broneeringu kinnitamiseks. Kuni me pole kinnitanud, ei ole laud teie jaoks hoitud. Päringu number on {id}.",
+    "again": "Uus päring"
+  },
+  "banquet": {
+    "title": "Pidusöögid ja pidulauad",
+    "heroLead": "Rikkalik laud ja südamlik vastuvõtt meeldejäävateks sündmusteks",
+    "hall": {
+      "crumb": "Rent pidustusteks",
+      "title": "Relvasaal",
+      "lead": "Pidu vanade terade keskel",
+      "occasions": "Perepeod ja pulmad, meeldejäävad juubelid, lõbusad laste sünnipäevad, esinduslikud firmapeod, ärikonverentsid, vastuvõtud ja palju muud…",
+      "text": "Avar mansardruum ainulaadse ajalooliste külmrelvade kollektsiooniga. Ideaalne koht teie pidustusteks, firmaürituseks ja esitlusteks.",
+      "where": "Kus",
+      "whereText": "Kõrtsi teine korrus",
+      "guests": "Külalisi",
+      "guestsText": "{min} kuni {max}",
+      "menu": "Menüü",
+      "menuText": "Banketimenüü koos kalkulatsiooniga otse lehel",
+      "lead2": "Päring",
+      "leadText": "Hiljemalt {n} päeva enne sündmust",
+      "prepay": "Ettemaks",
+      "prepayText": "Ei ole vaja",
+      "calc": "Arvuta bankett",
+      "photoAlt": "Kaetud lauad relvasaalis",
+      "quote1": "rikkalik laud",
+      "quote2": "mansardi võlvide all"
+    },
+    "how": {
+      "crumb": "Ilma ettemaksuta",
+      "title": "Kuidas broneerida",
+      "s1": {
+        "title": "Pange bankett kokku",
+        "text": "Märkige kuupäev ja külaliste arv, valige road või valmis komplekt. Summa on kohe näha."
+      },
+      "s2": {
+        "title": "Saatke päring",
+        "text": "See ei ole veel broneering: saal ei ole teie jaoks hoitud, kuni me pole kuupäeva kinnitanud."
+      },
+      "s3": {
+        "title": "Võtame ühendust",
+        "text": "Täpsustame üksikasjad ja menüü, pakume asendusi ja saadame lõpliku eelarve."
+      }
+    },
+    "occasions": {
+      "birthday": "Sünnipäev või juubel",
+      "wedding": "Pulmad",
+      "corporate": "Firmapidu",
+      "memorial": "Peied",
+      "other": "Muu"
+    },
+    "tiers": {
+      "basic": "Põhi",
+      "middle": "Keskmine",
+      "premium": "Premium"
+    },
+    "calc": {
+      "crumb": "Banketimenüü",
+      "title": "Arvuta pidusöök",
+      "lead": "Valige soovitud road, et teada saada pidusöögi orienteeruv hind. See on eelarvestus — võtame teiega ühendust, et kõik üksikasjad läbi arutada, soove täpsustada ja tellimus kinnitada.",
+      "step1": "Üritus",
+      "step2": "Banketimenüü",
+      "guests": "Külalisi",
+      "capacity": "Saali mahub {min} kuni {max} külalist. Teise arvu puhul helistage meile.",
+      "empty": "Banketimenüü ilmub peagi. Seni helistage meile — paneme menüü koos kokku.",
+      "fromSet": "Alusta valmis komplektist",
+      "pick": "Valige road",
+      "fill": "Täida külaliste arvu järgi",
+      "reset": "Lähtesta valik",
+      "perPerson": "inimese kohta",
+      "setHint": "Komplekt seab kogused külaliste arvu järgi. Edasi saab iga rooga käsitsi lisada või eemaldada — komplekt jääb märgituks, kuni koosseis ühtib.",
+      "perUnit": "{price} / {unit}",
+      "serves": "{n} külalisele",
+      "less": "Vähem: {name}",
+      "more": "Rohkem: {name}",
+      "qty": "Kogus: {name}",
+      "warn": "{guests} külalise kohta on jaotises „{category}“ valitud {n} jaoks — kontrollige, kas sellest piisab.",
+      "chosen": "Teie valik",
+      "nothing": "Midagi pole veel valitud",
+      "total": "Orienteeruvalt",
+      "perGuest": "Inimese kohta",
+      "notOffer": "Eelarvestus, ei ole pakkumine."
+    },
+    "form": {
+      "next": "Edasi: kontaktid",
+      "step3": "Kontaktid",
+      "commentHint": "Soovid istumiskorra osas, allergiad, lastemenüü",
+      "send": "Saada päring",
+      "note": "See on päring, mitte broneering. Saal on teie oma, kui oleme kuupäeva kinnitanud.",
+      "failed": "Päringu saatmine ebaõnnestus. Proovige uuesti või helistage meile",
+      "doneTitle": "Päring on vastu võetud",
+      "doneLead": "Võtame kinnitamiseks teiega ühendust",
+      "doneText": "Kuni me pole kuupäeva kinnitanud, ei ole saal broneeritud. Tavaliselt vastame telefoni või e-kirja teel koos eelarvega. Päringu number on {id}.",
+      "toMenu": "Restorani menüü",
+      "again": "Muuda päringut"
+    }
+  },
+  "services": {
+    "title": "Ekskursioonid ja sõidud",
+    "heroLead": "Pakri poolsaar on täis saladusi: Peetri-aegsetest kindlustustest paekaldani",
+    "order": "Telli",
+    "tours": {
+      "crumb": "Meie meeskonna programmid",
+      "title": "Meie ekskursiooniprogrammid",
+      "lead": "Avastage Paldiski ja Pakri poolsaar koos meiega",
+      "text": "Ajaloolised ekskursioonid vanas tollimajas ja külmrelvade näitusel, autorituurid mööda Paldiskit ja Pakri poolsaart, valmispaketid koos kostitusega ja eriprogrammid koolilastele.",
+      "guide": "Giid",
+      "langs": "Keeled",
+      "unit": {
+        "group": "grupi kohta",
+        "person": "inimese kohta"
+      },
+      "minPeople": "grupp alates {n} inimesest",
+      "all": "Kõik programmid ja tellimine"
+    },
+    "guides": {
+      "crumb": "Linna ajaloo tundjad",
+      "title": "Kohalikud giidid",
+      "lead": "Valige endale linnas teejuht",
+      "text": "Teeme koostööd kogenud giididega, kes on armunud Paldiski ajalukku ja siinse looduse karmi ilusse. Võite kellegagi neist otse ühendust võtta, et arutada marsruuti, hinda ja vabu kuupäevi. Et päev õnnestuks täiuslikult, soovitame ka grupilõuna meie juures ette broneerida.",
+      "alt": "Pakri pank ja tuletorn",
+      "quote1": "Peetri-aegsetest bastionidest",
+      "quote2": "Pakri tuletornini",
+      "list": "Giidid",
+      "languages": {
+        "et": "eesti",
+        "ru": "vene",
+        "en": "inglise",
+        "fi": "soome",
+        "de": "saksa"
+      }
+    },
+    "audio": {
+      "crumb": "Uudishimulikele rändajatele",
+      "title": "Ekskursioon audiogiidiga",
+      "lead": "Avastage linna omas tempos, kuulates nutitelefonis rakenduse kaudu põnevaid lugusid",
+      "text": "Iga sõna ja iga lugu on siin põhjaliku uurimistöö tulemus. Professionaalne helindus koos hoolikalt valitud heliefektidega loob täieliku kohalolu tunde. Teid ootavad 20 tähenduslikku paika, 20 põnevat lugu ja Pakri poolsaare maaliline loodus — see ei ole lihtsalt kuiv ekskursioon, vaid tõeline sukeldumine minevikku ja meie kodukandi ainulaadsesse õhkkonda!",
+      "text2": "Oleme ette valmistanud kaks mugavat varianti: jalgsimarsruut rahulikeks jalutuskäikudeks ja automarsruut, mis võimaldab lühikese ajaga rohkem huvitavaid kohti näha.",
+      "walk": "Jalgsi, 3,2 km",
+      "walkText": "Ajalooline keskus, huvitavad faktid ja kõik linna vaatamisväärsused",
+      "car": "Autoga, 15,3 km",
+      "carText": "Kogu linn ja Pakri poolsaar, tuletornid, pangad ja RMK trepp",
+      "fragment": {
+        "facts": "Huvitavad faktid",
+        "border": "Tollivalvuri hoone"
+      },
+      "play": "Kuula: {title}",
+      "pause": "Paus: {title}",
+      "seek": "Kerimine: {title}",
+      "listen": "Kuula",
+      "step1": "Laadige alla tasuta rakendus Navicup (App Store ja Google Play).",
+      "step2": "Otsige „Paldiski audioguide“.",
+      "step3": "Ostke rakenduses ligipääs, tasudes sobiva pileti eest.",
+      "qrOpen": "Ava audiogiid Navicupis",
+      "qrAlt": "Audiogiidi QR-kood Navicupis",
+      "early": "Soovitame audiogiidi ette osta — las linnaga tutvumine algab juba teel!",
+      "support": "Projekti elluviimist toetasid Lääne-Harju vald ja MTÜ Paldiski Toetusgrupp.",
+      "alt": "Audiogiid Pakri tuletorni taustal",
+      "quote": "Tõeline kuuldemäng linna minevikust teie nutitelefonis",
+      "headphones": {
+        "lead": "Kõrvaklappe pole kaasas?",
+        "text": "Lihtsa reisivariandi saab osta meie kõrtsist."
+      },
+      "short": "20 tähenduslikku paika, 20 põnevat lugu ja Pakri poolsaare maaliline loodus. Kaks marsruuti — jalgsi ja autoga.",
+      "walkShort": "Ajalooline keskus ja kõik linna vaatamisväärsused",
+      "ticket": "Pilet",
+      "ticketShort": "alates 7 € · eesti, vene, inglise keeles",
+      "ticketText": "7 € päevaks, 10 € kolmeks päevaks, 15 € pooleks aastaks",
+      "langsTitle": "Keeled",
+      "langsText": "Eesti, vene, inglise",
+      "more": "Lähemalt",
+      "open": "Ava Navicupis"
+    },
+    "radio": {
+      "crumb": "Grupiekskursioonidele",
+      "title": "Raadiogiidid",
+      "lead": "Varustuse rent jalutuskäikudeks ja ekskursioonideks",
+      "text": "Kaasaegsed kerged ja selge heliga vastuvõtjad: giid räägib mikrofoni ja grupi liikmed saavad vabalt linna uudistada, kuuldes selgelt iga sõna ka tuulise ilmaga.",
+      "text2": "Rendime varustust gruppidele alates 10 inimesest — kokku on meil 54+2 seadet, millest piisab ka suurele turismibussile. Ideaalne turismigruppidele, autorimarsruutidele ja firmade jalutuskäikudeks poolsaarel.",
+      "handout": "Täiskomplekti anname välja kohapeal enne jalutuskäigu algust meie kõrtsis Peetri Toll.",
+      "price": "Hind",
+      "priceText": "3 € vastuvõtja eest päevas",
+      "payment": "Tasumine",
+      "paymentText": "Kohapeal",
+      "deposit": "Tagatisraha",
+      "depositText": "Ei ole vaja",
+      "photoAlt": "Ekskursioon raadiogiididega",
+      "request": "Jäta päring",
+      "support": "Projekti elluviimist toetasid Lääne-Harju vald ja MTÜ Paldiski Toetusgrupp."
+    },
+    "pakri": {
+      "crumb": "Väikestele seltskondadele, peredele ja erilisteks pidudeks",
+      "lead": "Sõit poolsaarel elektrilise retroautoga",
+      "text": "Sõit Pakri Expressiga on parim viis tutvuda Paldiski ja Pakri poolsaarega. Lahtine retroauto on justkui loodud rahulikeks sõitudeks ja efektseteks fotodeks — perepiltidest mälestuseks kuni pidulike fotosessioonideni. Sõidu ajal on saadaval audiogiid eesti, vene ja inglise keeles ning kõigile reisijatele kehtivad soodustingimused Pakri tuletorni, Amandus Adamsoni majamuuseumi ja Paldiski Muuseumi külastamiseks koos ekspositsiooniga „Külmrelvad üle kogu maailma“.",
+      "route": "Marsruut",
+      "routeText": "15 km mööda Paldiskit ja Pakri poolsaart",
+      "duration": "Kestus",
+      "durationText": "1,5 tundi (eeltellimisel)",
+      "capacity": "Mahutavus",
+      "capacityText": "Kuni 7 reisijat (lisaks juhile)",
+      "price": "Hind",
+      "priceText": "60 € sõidu eest (audiogiid hinna sees)",
+      "order": "Telli sõit",
+      "alt": "Elektriauto Pakri Express",
+      "quote1": "vaatamisväärsuste sõit tuules —",
+      "quote2": "kiirustamata ja väsimata"
+    },
+    "request": {
+      "crumb": "Reisi planeerimine",
+      "title": "Jäta päring",
+      "lead": "Plaanite külastust või ekskursiooni?",
+      "text": "Valige huvipakkuv variant ja saatke päring. Aitame ekskursiooni mugavalt teie plaanidesse sobitada, ühendada selle lõunaga ja anname nõu, kuidas reisi kõige paremini planeerida.",
+      "quote1": "Kingime teile päeva täis avastusi,",
+      "quote2": "põnevaid lugusid ja eredaid elamusi"
+    },
+    "topics": {
+      "guide": "Tuur kohaliku giidiga",
+      "radioguides": "Raadiogiidide rent",
+      "pakri": "Pakri Express",
+      "other": "Muu"
+    },
+    "form": {
+      "people": "Inimeste arv (umbes)",
+      "topic": "Valige programm või teenus",
+      "commentHint": "Ekskursiooni keel, aeg, soovid lõuna osas",
+      "send": "Saada päring",
+      "failed": "Päringu saatmine ebaõnnestus. Proovige uuesti või helistage meile",
+      "doneTitle": "Päring on vastu võetud",
+      "doneText": "Võtame teiega ühendust, et üksikasjad läbi arutada ja kinnitada. Päringu number on {id}.",
+      "again": "Uus päring",
+      "programs": "Ekskursiooniprogrammid",
+      "date": "Soovitud kuupäev (kui teada)"
+    }
+  },
+  "about": {
+    "title": "Meist",
+    "heroLead": "Pereettevõte, vana maja ja meresadama linna ajalugu",
+    "family": {
+      "crumb": "Kuidas kõik algas",
+      "title": "Pereettevõte",
+      "lead": "Üle 20 aasta armastusega oma töö, ajaloo ja külaliste vastu",
+      "text1": "Kõrts Peetri Toll (Tavern Peetri Toll) ei ole lihtsalt restoran või muuseum, vaid tõeline pereettevõte, mis on tegutsenud juba üle kahe aastakümne. Kõik algas aga palju varem, kui 1989. aastal avasid minu ema Galina Malutina ja vanaema Ljudmila Voskressenskaja siin ühe esimestest kooperatiividest linnas — saunabaari „Sadko“, millest sai meie kõrtsi eelkäija.",
+      "text2": "2004. aastal, pärast pikka remonti, sai maja uue ilme ja uue nime — nii sündis kõrts Peetri Toll. Siin, esimesel aastal pärast avamist, kohtusime ka Andreiga. Sellest ajast on selle vana hoone eest hoolitsemine meie ühine asi.",
+      "text3": "Koos restaureerime ja sisustame interjööre, kogume hoolikalt Paldiski ajalugu muuseumiekspositsioonide jaoks ja koostame menüüd, äratades ellu vanu retsepte. Püüame, et iga külaline — olgu see lõunale astunud rändur või juubelit tähistav suur pere — tunneks end meil nagu kodus ning iga külastus muutuks väikeseks avastuseks või soojaks mälestuseks.",
+      "factLabel": "Huvitav fakt:",
+      "fact": "aastaid hiljem kogus Galina Malutina baari „Sadko“ elu kõige eredamad ja naljakamad lood raamatusse „Lood baarileti tagant“. Raamat on kirjutatud nii kergelt ja põnevalt, et seda loetakse mõnuga otse laudade taga ja viiakse kaasa suveniiriks. See on juba tõlgitud eesti ja soome keelde ning vene keeles tuli tiraaži juurde tellida.",
+      "book": "Vaata raamatusse",
+      "photoAlt": "Peetri Tolli omanikud kõrtsi ees",
+      "quote1": "Kakskümmend aastat hoolt maja eest,",
+      "quote2": "kuhu tahaks ikka tagasi tulla"
+    },
+    "building": {
+      "crumb": "Arhitektuuripärand",
+      "title": "Hoone ajalugu",
+      "book": {
+        "lead": "Rohkem teada saada",
+        "text": "maja ajaloost saab Paul Laani raamatust „Kodulinn Paldiski“. Väljaandes on haruldasi arhiivifotosid ja lapsepõlvemälestusi aastatest, mis möödusid nende seinte vahel, kui tema isa teenis linnas tolliülema ja sadamakaptenina."
+      },
+      "timeline": {
+        "xviii": {
+          "date": "XVIII sajand",
+          "text": "Selle ühekorruselise kivimaja ajalugu sai alguse Tema Keiserliku Majesteedi Katariina II kõrgeimast ukaasist 23. novembrist 1782. Selles käskis keisrinna eraldada maatüki Seitsmeaastase sõja veteranile ja vanglaülemale major Schwenzaule ning anda hoone ehitamiseks 10 kuldrubla. Kaks aastat hiljem, 1784. aastal, oli maja valmis. Kuue aasta pärast läks hoone Vene keisririigi riigikassale: maja osteti teede ja avalike hoonete valitsemise ministeeriumile ning kaheksa aastat hiljem anti üle sõjaministeeriumile sõjaväelaste majutamiseks.",
+          "text2": "Naljakas fakt: ametnike hooletuse või lohakuse tõttu jäi maja veel 30 aastaks esimesena nimetatud ameti bilanssi. Ametnikel kulus 68 lehekülge kirjavahetust, et selgitada, kuidas see oli võimalik."
+        },
+        "xix": {
+          "date": "XIX sajand",
+          "text": "15. augustil 1843 anti hoone tollivalvuri valdusse ja see sai oma esimese ametliku nime — „Tallinna peaaitatolli Balti osakond“. Nii sai majast oluline merekaubanduse tugipunkt Läänemerel."
+        },
+        "xx": {
+          "date": "XX sajand",
+          "text": "Maja eluloos on olnud ka tõeliselt ajaloolisi hetki. Näiteks sajandi alguses võeti nende seinte vahel vastu keisrit ennast: 1910. aastal, kui tsaariperekond puhkas jahil „Standart“ Paldiski ranniku lähedal, astus Nikolai II tollimajja, et isiklikult autasustada selle ülemat Bulõginit kuldse lipsunõelaga. 1930. aastatel, esimese Eesti Vabariigi ajal, asus siin kohalik tolliosakond ning maja elamuosas möödus Paul Laani — filoloogi ja Rootsi eesti diasporaa silmapaistva tegelase — lapsepõlv. Nõukogude ajal oli hoonel palju rolle — sepikojast klaasitöökojani —, kuni 1980. aastate lõpus, esimeste kooperatiivide ajastul, avati siin ohvitseride saunabaar „Sadko“, millest sai alguse pereettevõte."
+        },
+        "xxi": {
+          "date": "XXI sajand",
+          "text": "2004. aastal, pärast ulatuslikku restaureerimist, avati hoones kõrts Peetri Toll (Tavern Peetri Toll). Maja kaasaegne ajalugu kujunes järk-järgult: samm-sammult muutusid interjöörid — kõigepealt avas uksed esimene korrus ja seejärel remonditi ka teine. Täna võtab all külalisi vastu restoran ja üleval asuvad avar banketisaal ning muuseum ainulaadse külmrelvade kollektsiooni ja rikkaliku linna ajaloo arhiiviga.",
+          "text2": "2024. aastal tähistas maja topeltjuubelit: 240 aastat ehitamisest ja 20 aastat uut elu kõrtsina Peetri Toll."
+        }
+      },
+      "photoAlt": "Tallinna peaaitatolli Balti osakond — maal",
+      "quote1": "Kui seinad vaid oskaksid rääkida,",
+      "quote2": "kui palju hämmastavaid lugusid nad meile jutustaksid!"
+    },
+    "city": {
+      "crumb": "Linn ja selle saatus",
+      "title": "Paldiski ajalugu",
+      "lead": "Peetri-aegsest eelpostist kaasaegse merelinnani",
+      "text1": "Paldiski sünnipäevaks peetakse 23. juulit 1718 — sel päeval rajas Peeter I isiklikult Rogerviki (praegu Pakri) lahe kaldale jäätumatu sõjasadama ja merekindluse. Bastionid raiuti otse paekaldasse ning kivimuul pidi ühendama mandri Pakri saartega.",
+      "text2": "Kolme sajandi jooksul on muutunud nii linna nimi kui ka selle otstarve. 1762. aastal nimetas Katariina II nimelise ukaasiga Rogerviku ümber Baltiiski Portiks ja 1787. aastal tegi sellest samanimelise maakonna keskuse.",
+      "text3": "Oma praeguse nime sai Paldiski 1933. aastal. Nõukogude ajal oli linn ümbritsetud kahekordse okastraadiga ja täielikult suletud, sest siin asus ülisalajane tuumaallveelaevade meeskondade õppekeskus. Täna on see maailmale avatud merekant kaasaegsete sadamate, kolmesajandise ajaloo ja Pakri poolsaare maalilise loodusega.",
+      "photoAlt": "Baltiiski Port — vana gravüür linna pitseriga",
+      "quote1": "Kolm sajandit valvel",
+      "quote2": "Läänemere randadel",
+      "book": {
+        "lead": "Veel rohkem teada saada",
+        "text": "Paldiski ajaloost saab Josef Katsi raamatust „Endine Paldiski ja selle inimesed“. Selles avaneb linna kroonika elanike ja nende inimeste lugude kaudu, kelle elu on eri ajastutel olnud linnaga ühel või teisel moel seotud."
+      }
+    },
+    "partners": {
+      "crumb": "Toetajad ja partnerid",
+      "title": "Arendame piirkonda koos",
+      "lead": "Ettevõtlus, mis toob kasu kodukandile",
+      "text1": "See kõrts on meie jaoks enamat kui lihtsalt äri. Võtame ette projekte, mis toovad linnale tagasi selle unustatud lehekülgi, täidavad vanad seinad uue eluga ja lasevad igal külalisel näha siin mitte lihtsalt punkti kaardil, vaid erilist kohta, kuhu tahaks ikka ja jälle tagasi tulla.",
+      "text2": "Teeme aktiivselt koostööd meie maakonna kultuuri- ja ajalookeskustega — Pakri tuletorni, Padise kloostri ja Amandus Adamsoni ateljeemuuseumiga.",
+      "text3": "Meie kultuuri- ja haridusprojektid saavad toetust fondidelt, omavalitsuselt ja partneritelt ning 2018. aastal pälvis meie mittetulundusühing tiitli „Harjumaa Särav Kodanikuühendus“. See usaldus aitab meil luua uusi ekspositsioone, anda välja raamatuid ja materjale ning teha kõik endast oleneva, et Paldiski jääks elavaks, huvitavaks ja tõeliselt külalislahkeks linnaks.",
+      "ownerAlt": "Kõrtsi perenaine raamatuga „Vikerkaar Pakri neeme kohal“"
+    }
+  },
+  "museum": {
+    "title": "Elava ajaloo muuseum",
+    "heroLead": "Teradest vanade foliantideni: kolme sajandi pärand ühe katuse all",
+    "orderTour": "Telli ekskursioon",
+    "exhibition": {
+      "crumb": "Püsiekspositsioon",
+      "title": "Näitus",
+      "lead": "Külmrelvad üle kogu maailma",
+      "text": "Kutsume teid ajaloolise kõrtsi teisele korrusele, kus asub ainulaadne vanade külmrelvade kollektsioon: relvanduse areng eri maades ja ajastutel ning omanike uskumatud lood.",
+      "filmTitle": "Dokumentaalfilm näitusest",
+      "filmText": "12-minutiline ülevaade kollektsiooni kõige põnevamatest eksponaatidest ja nende saladustest. Eesti, vene ja inglise keeles.",
+      "photoAlt": "Terad kollektsioonist",
+      "quote": "üle 150 ainulaadse eksponaadi",
+      "themesTitle": "Mis teid ekspositsioonis ootab",
+      "themes": {
+        "military": {
+          "title": "Sõjaajalugu",
+          "text": "Euroopa armeede raapiirid ja mõõgad XVII–XIX sajandist, sealhulgas äärmiselt haruldane raapiir „Pappenheimer“, ning USA Rahvuskaardi vormiriietus."
+        },
+        "art": {
+          "title": "Relv kui kunst",
+          "text": "Aristokraatia paraadmõõgad kulla, hõbeda ja pärlmutriga, jahinoad ning musta käepidemega leinamõõgad."
+        },
+        "exotic": {
+          "title": "Eksootika ja müstika",
+          "text": "Borneo peaküttide mandau, Indoneesia kris, India tulemõõk ja rituaalsed pistodad."
+        },
+        "secret": {
+          "title": "Salaühingud",
+          "text": "Vabamüürlaste ja Odd Fellowsi ordu rituaalrelvad, Rummu vangla vangide omavalmistatud noad."
+        }
+      }
+    },
+    "exhibits": {
+      "crumb": "Lood, mida teras hoiab",
+      "title": "Huvitavamad eksponaadid",
+      "lead": "Igal teral oma lugu",
+      "items": {
+        "giant": {
+          "title": "Mõõk hiiglasele",
+          "text": "Valmistatud tellimuse peale Martin van Buren Batesile — 2 m 36 cm pikkusele Ameerika kodusõja kangelasele."
+        },
+        "women": {
+          "title": "Naiste saladused",
+          "text": "Daamide stiletid, mida peideti kleidivoltidesse, ja Prantsuse armee marketantide terad."
+        },
+        "oldest": {
+          "title": "Vanim artefakt",
+          "text": "Pronksiaja pistoda, üle 3000 aasta vana."
+        },
+        "dirk": {
+          "title": "Saladusega merepistoda",
+          "text": "Käepide on Garuda linnu pea kujuline ja sinna on peidetud… pudeliavaja."
+        }
+      },
+      "plan": "Planeeri külastus",
+      "photoAlt": "Martin van Buren Bates ajaloolisel fotol",
+      "quote1": "mõõk hiiglasele",
+      "quote2": "pikkusega 2 m 36 cm"
+    },
+    "visit": {
+      "crumb": "Planeerige külastus",
+      "title": "Kuidas meid külastada",
+      "lead": "Pilet 3 €, ekskursioon gruppidele kokkuleppel",
+      "facts": {
+        "where": {
+          "title": "Kus",
+          "text": "Paldiski, Mere 10, kõrtsi teine korrus"
+        },
+        "when": {
+          "title": "Millal",
+          "text": "Restorani lahtiolekuaegadel. Saali broneeritakse vahel eraüritusteks, seepärast on enne külastust parem vaadata meie Facebooki lehte."
+        },
+        "ticket": {
+          "title": "Pilet",
+          "text": "3 €, esimese korruse baarileti kassas"
+        },
+        "labels": {
+          "title": "Sildid",
+          "text": "Kõigil eksponaatidel, eesti, inglise ja vene keeles"
+        },
+        "tour": {
+          "title": "Ekskursioon",
+          "text": "Gruppidele, 15–20 minutit, EE / EN / RU. 20 € eelneval kokkuleppel"
+        }
+      },
+      "photoAlt": "Näitusesaal teisel korrusel",
+      "tempTitle": "Ajutised näitused",
+      "tempText": "Mitu korda aastas korraldame vahetuvaid näitusi: kohalike kunstnike ja fotograafide vernissaaže, kodukandi tähtpäevadele pühendatud väljapanekuid, tarbekunsti näitusi. Ajakava —",
+      "tempLink": "üritustes"
+    },
+    "events": {
+      "lead": "Kontserdid, loengud, ekskursioonid ja peod",
+      "text": "Registreerimine on tasuta, tasumine kohapeal. Möödunud kohtumised — vahekaardil „Arhiiv“."
+    },
+    "archives": {
+      "crumb": "Uurimisfond",
+      "title": "Arhiivid ja dokumendid",
+      "lead": "Ajalooline mälu: fotoarhiiv, kroonikad ja dokumendid",
+      "photo": {
+        "title": "Ajalooline fotoarhiiv",
+        "text": "Kuidas muutusid Rogervik, Baltiiski Port ja Paldiski: keiserlike isikute visiidid ja Nikolai II ning Wilhelm II kohtumine reidil 1912. aastal, merekoolid ja kalurikülad, mõlemad maailmasõjad, suletud garnisoni kroonika kuni 1994. aastani.",
+        "meta": "Kõrge resolutsiooniga koopiad — poes"
+      },
+      "books": {
+        "title": "Raamatud, kaardid ja dokumendid",
+        "text": "Kindluse ja muuli esimeste jooniste koopiad (1718–1720. aastad), XIX sajandi tolliraamatud ja kirjavahetus, koduloolised väljaanded, atlased ning Pakri saarte rootsi pärandi uurimused.",
+        "meta": "Mõned väljaanded on saadaval PDF-ina"
+      }
+    },
+    "books": {
+      "crumb": "Raamatutrükikoda",
+      "title": "Meie kirjastuse raamatud",
+      "all": "Kõik raamatud",
+      "buy": "Osta",
+      "cover": "Raamatu „{title}“ kaas",
+      "items": {
+        "bajki": {
+          "author": "Galina Maljutina",
+          "title": "Байки из-за барной стойки"
+        },
+        "byloj": {
+          "author": "Josef Kats",
+          "title": "Былой Палдиски и его люди"
+        },
+        "rodnoj": {
+          "author": "Paul Laan",
+          "title": "Мой родной Палдиски"
+        },
+        "lood": {
+          "author": "Galina Maljutina",
+          "title": "Lood baarileti tagant"
+        },
+        "kodulinn": {
+          "author": "Paul Laan",
+          "title": "Kodulinn Paldiski"
+        }
+      }
+    },
+    "authors": {
+      "crumb": "Paldiski hoidjad ja kroonikud",
+      "title": "Autorid",
+      "lead": "Kunstnikud, uurijad ja kirjanikud",
+      "text": "Nende looming kujundab meie kodukandi elavat kultuurimaastikku.",
+      "more": "Lähemalt"
+    }
+  },
+  "author": {
+    "about": "Autorist",
+    "all": "Kõik autorid",
+    "video": {
+      "watch": "Vaata: {title}",
+      "soon": "{title} — salvestus peagi",
+      "onYoutube": "Ava YouTube'is"
+    },
+    "records": {
+      "ready": "YouTube",
+      "soon": "Salvestus peagi"
+    }
+  },
+  "shop": {
+    "title": "Muuseumipood",
+    "lead": "Vana tollimaja aarded: meie kirjastuse autoriraamatutest haruldase antiigini",
+    "categories": "Tootekategooriad",
+    "all": "Kõik",
+    "cart": "Ostukorv",
+    "cartLabel": "Ostukorv, tooteid: {n}",
+    "from": "alates",
+    "add": "Lisa ostukorvi",
+    "inCart": "Ostukorvis",
+    "choose": "Vali",
+    "soldOut": "Läbi müüdud",
+    "added": "Lisatud ostukorvi: {name}",
+    "toCart": "Mine ostukorvi",
+    "photos": "Toote fotod",
+    "photo": "Foto {n}",
+    "variant": "Variant",
+    "pickupOnly": "Ainult kohapealne kättesaamine.",
+    "pickupText": "Antiiki postiga ei saada. Kõik ostud saab tasuta kätte kõrtsist Peetri Toll aadressil Mere 10, Paldiski restorani lahtiolekuaegadel. Teie mugavuse huvides palume külastuse aeg eelnevalt teatada.",
+    "about": "Esemest",
+    "more": "Veel poes",
+    "allProducts": "Kõik tooted",
+    "delivery": {
+      "crumb": "Ostjale",
+      "title": "Tarne ja kättesaamine",
+      "estonia": {
+        "title": "Tarne Eestis",
+        "text": "Saadame tellimused pakiautomaatidesse (Omniva, Smartpost, DPD). Tarne hind arvutatakse automaatselt tellimuse vormistamisel."
+      },
+      "abroad": {
+        "title": "Tarne välismaale",
+        "text": "Rahvusvaheline tarne postiga. Hind ja tähtajad sõltuvad sihtriigist ja paki kaalust ning arvutatakse automaatselt tellimuse vormistamisel."
+      },
+      "pickup": {
+        "title": "Kohapealne kättesaamine",
+        "text": "Kõik ostud saab tasuta kätte kõrtsist Peetri Toll aadressil Mere 10, Paldiski restorani lahtiolekuaegadel. Teie mugavuse huvides palume külastuse aeg eelnevalt teatada."
+      },
+      "digital": {
+        "title": "E-väljaanded",
+        "text": "PDF-raamatud, fotod ja muud digitaalsed tooted saate e-postiga kohe pärast tasumist. Tarnekulusid ei ole."
+      }
+    },
+    "cartPage": {
+      "lead": "Kontrollige oste — tarneviisi valite järgmisel sammul",
+      "lines": "Tooted ostukorvis",
+      "empty": "Ostukorv on veel tühi",
+      "emptyText": "Astuge poodi: meie kirjastuse raamatud, antiik, vana Paldiski fotod ja kaardid.",
+      "toShop": "Poodi",
+      "total": "Kokku",
+      "count": "Tooteid",
+      "sum": "Summa",
+      "note": "Tarne ja kättesaamise viisi valite järgmisel sammul. Kättesaamine kõrtsist on tasuta.",
+      "checkout": "Vormista tellimus",
+      "back": "← Jätka ostlemist",
+      "digital": "Digitaalne koopia — link e-postile",
+      "pickup": "Ainult kohapealne kättesaamine",
+      "physical": "Trükis või ese",
+      "each": "{price} / tk",
+      "one": "1 tk",
+      "less": "Vähem: {name}",
+      "more": "Rohkem: {name}",
+      "remove": "Eemalda",
+      "byEmail": "link e-postile"
+    }
+  },
+  "checkout": {
+    "title": "Tellimuse vormistamine",
+    "lead": "Kontaktid, kättesaamine ja tasumine — ühel lehel",
+    "contacts": "Kontaktid",
+    "name": "Ees- ja perekonnanimi",
+    "phone": "Telefon",
+    "emailNote": "Siia saadame tellimuse kinnituse ja digitaalsete ostude lingid.",
+    "delivery": "Kättesaamine",
+    "pickupOnly": "Tellimuses on antiiki — seda me postiga ei saada, seepärast saab kogu tellimuse kätte ainult kõrtsist. Kui vajate teisiti — kirjutage meile.",
+    "ship": {
+      "pickup": {
+        "title": "Kättesaamine kõrtsist",
+        "text": "Kõik ostud saab tasuta kätte kõrtsist Peetri Toll aadressil Mere 10, Paldiski restorani lahtiolekuaegadel. Teie mugavuse huvides palume külastuse aeg eelnevalt teatada."
+      },
+      "parcel": {
+        "title": "Pakiautomaat Eestis",
+        "text": "Omniva, Smartpost või DPD. Saadame 1–2 tööpäeva jooksul, pakiautomaadi kood tuleb SMS-iga."
+      },
+      "eu": {
+        "title": "Postiga EL-i riikidesse",
+        "text": "Tavaline Omniva pakk. Tähtaeg 5–14 päeva, sõltub riigist."
+      }
+    },
+    "carrier": "Teenusepakkuja",
+    "point": "Pakiautomaat",
+    "pointHint": "Näiteks: Paldiski Rimi, Rae 38",
+    "country": "Riik",
+    "postcode": "Postiindeks",
+    "address": "Aadress",
+    "addressHint": "Linn, tänav, maja, korter",
+    "mixed": "Digitaalsed ostud tulevad lingiga e-postile — tarne arvutatakse ainult trükistele.",
+    "digitalOnly": "Tellimuses on ainult digitaalsed tooted — tarnet ei ole vaja: allalaadimislingid tulevad e-postile.",
+    "pay": "Tasumine",
+    "payLater": "Tellimus tuleb meile: kontrollime saadavust ja saadame e-postile, kuidas tasuda.",
+    "comment": "Kommentaar tellimusele",
+    "terms": "Nõustun",
+    "termsLink": "müügitingimustega",
+    "and": "ja",
+    "policy": "privaatsuspoliitikaga",
+    "news": "Soovin saada uudiskirja uudiste ja pakkumistega. Loobuda saab igal ajal",
+    "yourOrder": "Teie tellimus",
+    "pcs": "tk",
+    "goods": "Tooted",
+    "deliveryCost": "Tarne",
+    "total": "Kokku",
+    "free": "tasuta",
+    "noDelivery": "ei ole vaja",
+    "send": "Vormista tellimus",
+    "sending": "Saadame…",
+    "back": "← Tagasi ostukorvi",
+    "changed": "Sel ajal kui vormistasite, muutus poes midagi — parandasime ostukorvi. Kontrollige tellimust ja saatke uuesti.",
+    "failed": "Tellimuse saatmine ebaõnnestus. Proovige uuesti või helistage meile.",
+    "sendPay": "Mine maksma",
+    "sendingPay": "Suuname maksma…"
+  },
+  "orderDone": {
+    "crumb": "Tellimus on vastu võetud",
+    "title": "Aitäh tellimuse eest!",
+    "lead": "Tellimus on meil — kirjutame teile peagi",
+    "number": "Tellimus nr {n} on vastu võetud",
+    "sum": "Summa",
+    "mail": "Kontrollime tellimuse ja saadame tasumisjuhised aadressile",
+    "next": {
+      "pickup": "Pärast tasumist saab tellimuse kätte kõrtsist Peetri Toll aadressil Mere 10, Paldiski restorani lahtiolekuaegadel. Andke palun teada, millal tulete — valmistame ostu teie saabumiseks ette.",
+      "parcel": "Pärast tasumist saadame pakiautomaati 1–2 tööpäeva jooksul. Kättesaamise kood tuleb SMS-iga teenusepakkujalt.",
+      "eu": "Pärast tasumist saadame paki 1–2 tööpäeva jooksul ja saadame jälgimisnumbri e-postile.",
+      "digital": "Digitaalsed ostud tulevad pärast tasumist lingiga e-postile."
+    },
+    "unknown": "Tellimust ei leitud. Kui vormistasite selle, kirjutame teile e-postile.",
+    "toShop": "Tagasi poodi",
+    "toRestaurant": "Vaata restorani",
+    "paid": {
+      "title": "Aitäh tellimuse eest!",
+      "lead": "Tellimus on tasutud — hakkame seda peagi komplekteerima",
+      "number": "Tellimus nr {n} on tasutud",
+      "mail": "Saime makse kätte. Kui on vaja midagi täpsustada, kirjutame aadressile",
+      "next": {
+        "pickup": "Tellimuse saab kätte kõrtsist Peetri Toll aadressil Mere 10, Paldiski restorani lahtiolekuaegadel. Andke palun teada, millal tulete — valmistame ostu teie saabumiseks ette.",
+        "parcel": "Saadame pakiautomaati 1–2 tööpäeva jooksul. Kättesaamise kood tuleb SMS-iga teenusepakkujalt.",
+        "eu": "Saadame paki 1–2 tööpäeva jooksul ja saadame jälgimisnumbri e-postile.",
+        "digital": "Digitaalsete ostude allalaadimislingid on kirjas: iga link kehtib 30 päeva."
+      }
+    },
+    "unpaid": {
+      "title": "Tellimus ootab tasumist",
+      "lead": "Jäänud on tasuda — see võtab minuti",
+      "number": "Tellimus nr {n} on veel tasumata",
+      "text": "Makse ei lõppenud. Hoiame tellimust teie jaoks tund aega: tasuge ja hakkame seda kohe komplekteerima. Kui makse ei õnnestu, helistage või kirjutage meile.",
+      "pay": "Tasu",
+      "paying": "Avame makselehe…",
+      "failed": "Makseleht ei avane praegu — proovige minuti pärast."
+    },
+    "cancelled": {
+      "title": "Tellimus on tühistatud",
+      "lead": "Makset ei laekunud",
+      "number": "Tellimus nr {n} on tühistatud",
+      "text": "Makset ei laekunud tunni jooksul ja me tühistasime tellimuse — tooted läksid tagasi poodi. Kui soovite neid ikka osta, vormistage tellimus uuesti."
+    }
   },
   "form": {
     "check": {
@@ -73,24 +1305,58 @@
       "short": "Liiga lühike — vähemalt {n} märki"
     }
   },
-  "unsubscribe": {
-    "title": "Uudiskirjast loobumine",
-    "lead": "Kas loobute uudiskirjast?",
-    "text": "Vajutage nuppu ja me ei saada teile enam kõrtsi-muuseumi uudiseid ega pakkumisi. Kirjad teie päringute ja tellimuste kohta tulevad edasi nagu varem.",
-    "confirm": "Loobun",
-    "failed": "Loobumine ei õnnestunud. Proovige uuesti",
-    "done": {
-      "title": "Olete uudiskirjast loobunud",
-      "text": "Uudiskirju me teile enam ei saada. Kui mõtlete ümber, saate uuesti tellida lehel „Uudised“."
+  "audioguide": {
+    "title": "Ekskursioon audiogiidiga",
+    "about": {
+      "crumb": "Uudishimulikele rändajatele",
+      "title": "Ekskursioon audiogiidiga",
+      "lead": "Avastage linna omas tempos, kuulates nutitelefonis põnevaid lugusid"
     },
-    "already": {
-      "title": "Olete juba loobunud",
-      "text": "Sellele aadressile me uudiskirja ei saada."
+    "fragments": {
+      "title": "Kuulake mõnda katkendit"
     },
-    "unknown": {
-      "title": "Link ei tööta",
-      "text": "Võib-olla kopeeriti see poolikult. Kirjutage meile — eemaldame teid käsitsi."
+    "how": {
+      "crumb": "Kolm lihtsat sammu",
+      "title": "Kuidas see töötab?"
     },
-    "toHome": "Avalehele"
+    "walk": "Jalgsi",
+    "walkDist": "3,2 km",
+    "car": "Autoga",
+    "carDist": "15,3 km"
+  },
+  "excursions": {
+    "title": "Ekskursiooniprogrammid",
+    "empty": "Programmid lisanduvad peagi — seni helistage või kirjutage meile ja leiame sobiva ekskursiooni."
+  },
+  "download": {
+    "crumb": "Allalaadimine",
+    "title": "Teie ost",
+    "lead": "Digitaalne ost Peetri Tolli muuseumipoest",
+    "order": "Tellimus nr {n}",
+    "left": "Allalaadimisi jäänud: {n}. Link kehtib kuni {date}.",
+    "get": "Laadi alla",
+    "expired": "Lingi kehtivus on lõppenud. Kirjutage meile — saadame uue.",
+    "used": "Selle lingi allalaadimised on otsas. Kirjutage meile — saadame uue.",
+    "missing": "Linki ei leitud või see ei tööta enam. Võib-olla saatsime uue — kontrollige e-posti. Kui seda pole, kirjutage meile.",
+    "contact": "Kirjuta meile",
+    "mb": "MB",
+    "kb": "KB"
+  },
+  "seo": {
+    "home": "Elava ajaloo restoran ja muuseum tsaariaegses tollimajas Paldiskis, Mere 10: kodune köök, näitus, ekskursioonid Pakri poolsaarel ja muuseumipood.",
+    "restaurant": "Restoran Peetri Toll Paldiskis: kodune toekas köök tsaariaegse tollimaja ajalooliste võlvide all, saalid pidudeks ja lauabroneerimine.",
+    "menu": "Kõrtsi Peetri Toll menüü Paldiskis: traditsioonilised road ja koduse köögi lemmiktoidud hindade ja portsjonitega, märgised taimetoitlastele ja gluteenivabadele.",
+    "lunch": "Päevane söömaaeg Peetri Tollis, Paldiski: tööpäeviti iga päev uus supp ja praad. Nädala menüü hindadega ja eeltellimus tänaseks ja homseks.",
+    "banquet": "Banketid ja peod Peetri Tollis, Paldiski: saal tsaariaegses tollimajas, banketimenüü ja hinnakalkulaator. Jätke päring — võtame teiega ühendust.",
+    "group": "Lõunad turismigruppidele Peetri Tollis, Paldiski: komplektlõunad inimese hinnaga ja päring reisikorraldajatele.",
+    "museum": "Elava ajaloo muuseum Paldiskis: näitus tsaariaegses tollimajas, kolme sajandi eksponaadid, arhiivid, kohalike autorite raamatud ja üritused.",
+    "services": "Ekskursioonid Paldiskis ja Pakri poolsaarel: ekskursiooniprogrammid, audiogiid, kohalikud giidid ja raadiogiidid gruppidele.",
+    "excursions": "Ekskursiooniprogrammid Paldiskis ja Pakri poolsaarel: kestus, hinnad, keeled ja giidid. Tellige ekskursioon oma grupile.",
+    "audioguide": "Ekskursioon Paldiskis audiogiidiga: jalutuskäik omas tempos telefonis kõlavate salvestustega. Kuidas see töötab ja katkendid salvestustest.",
+    "about": "Kõrtsmuuseumist Peetri Toll: pereettevõte, vana tsaariaegse tollimaja ja merelinna Paldiski ajalugu, uudised ja partnerid.",
+    "news": "Mis on uut kõrtsis, muuseumis ja Paldiski elus: Peetri Tolli uudised teemade kaupa.",
+    "events": "Kontserdid, loengud, ekskursioonid ja peod vanas tollimajas Paldiskis: Peetri Tolli ürituste kava ja registreerimine.",
+    "contacts": "Peetri Tolli kontaktid: Paldiski, Mere 10. Lahtiolekuajad, telefon, kuidas kohale jõuda ja sõnumivorm.",
+    "shop": "Peetri Tolli muuseumipood: meie kirjastuse raamatud, sealhulgas PDF-ina, ja haruldane antiik. Tellimine veebis, kättesaamine Paldiskis või tarne."
   }
 }

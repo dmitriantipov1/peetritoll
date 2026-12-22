@@ -8,7 +8,6 @@ const base = {
   priceCents: 3000,
   priceUnit: 'group',
   minPeople: null,
-  guide: 'Елена Малютина',
   languages: ['et', 'ru'],
   photoId: null,
   legacyPhoto: null,
@@ -16,6 +15,7 @@ const base = {
   texts: {},
   durations: { ru: '20 минут' },
   terms: {},
+  guides: { ru: 'Елена Малютина', et: 'Jelena Maljutina' },
 }
 
 describe('программа в админке', () => {

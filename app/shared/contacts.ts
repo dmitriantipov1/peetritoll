@@ -82,7 +82,8 @@ export const defaultContacts: ContactsSettings = {
   email: 'info@peetritoll.ee',
   mapUrl: 'https://maps.google.com/?q=Mere+10+Paldiski',
   facebook: 'https://www.facebook.com/TavernPeetriToll',
-  tripadvisor: '',
+  tripadvisor:
+    'https://www.tripadvisor.com/Restaurant_Review-g290995-d3606502-Reviews-Tavern_Peetri_Toll-Paldiski_Harju_County.html',
   foursquare: '',
 }
 

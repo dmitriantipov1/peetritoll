@@ -18,7 +18,7 @@ type TourRow = typeof tours.$inferSelect & {
 const withAll = { translations: true, photo: true } as const
 
 function toAdmin(row: TourRow): AdminTour {
-  const pick = (key: 'title' | 'text' | 'duration' | 'terms') =>
+  const pick = (key: 'title' | 'text' | 'duration' | 'terms' | 'guide') =>
     Object.fromEntries(
       row.translations.filter((t) => t[key]).map((t) => [t.locale, t[key]]),
     ) as Localized<string>
@@ -28,7 +28,6 @@ function toAdmin(row: TourRow): AdminTour {
     priceCents: row.priceCents,
     priceUnit: row.priceUnit,
     minPeople: row.minPeople,
-    guide: row.guide,
     languages: row.languages,
     photo: row.photo ? toMediaImage(row.photo) : null,
     legacyPhoto: row.legacyPhoto,
@@ -36,6 +35,7 @@ function toAdmin(row: TourRow): AdminTour {
     texts: pick('text'),
     durations: pick('duration'),
     terms: pick('terms'),
+    guides: pick('guide'),
   }
 }
 
@@ -71,6 +71,7 @@ async function replaceTexts(tx: Tx, id: number, input: TourInput) {
         text: input.texts[locale] || null,
         duration: input.durations[locale] || null,
         terms: input.terms[locale] || null,
+        guide: input.guides[locale] || null,
       }
     })
   await tx.insert(tourTranslations).values(rows)
@@ -92,7 +93,6 @@ export async function saveTour(id: number | null, input: TourInput, userId: numb
       priceCents: input.priceCents,
       priceUnit: input.priceUnit,
       minPeople: input.minPeople,
-      guide: input.guide,
       languages: [...new Set(input.languages)],
       photoId: input.photoId,
       // Загрузили новое фото — старая картинка больше не нужна
@@ -154,7 +154,7 @@ export async function loadSiteTours(locale: ContentLocale): Promise<SiteTour[]> 
         priceCents: row.priceCents,
         priceUnit: row.priceUnit,
         minPeople: row.minPeople,
-        guide: row.guide,
+        guide: tr.guide ?? '',
         languages: row.languages,
         photo: row.photo ? toMediaImage(row.photo) : null,
         legacyPhoto: row.photo ? null : row.legacyPhoto,

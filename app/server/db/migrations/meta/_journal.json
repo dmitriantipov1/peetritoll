@@ -253,6 +253,13 @@
       "when": 1797407045505,
       "tag": "0035_lead-new",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1797938491398,
+      "tag": "0036_tour-guide-locales",
+      "breakpoints": true
     }
   ]
 }

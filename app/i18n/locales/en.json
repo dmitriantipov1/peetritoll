@@ -24,33 +24,1265 @@
       },
       "group": {
         "title": "Group menu"
+      },
+      "about": {
+        "family": "A family business",
+        "building": "History of the building",
+        "paldiski": "History of Paldiski",
+        "news": "News",
+        "partners": "Partners"
+      },
+      "restaurant": {
+        "halls": "Halls and events",
+        "gallery": "Gallery",
+        "reviews": "Guest reviews",
+        "booking": "Book a table"
+      },
+      "contacts": {
+        "find": "How to find us",
+        "hours": "Opening hours",
+        "road": "Getting here",
+        "write": "Write to us"
+      },
+      "shop": {
+        "all": "Whole shop"
+      },
+      "museum": {
+        "exhibition": "Exhibition",
+        "exhibits": "Highlights of the collection",
+        "visit": "Plan your visit",
+        "events": "Events",
+        "archives": "Archives and documents",
+        "books": "Our books",
+        "authors": "Authors"
+      },
+      "services": {
+        "all": "All services",
+        "tours": "Tour programmes",
+        "guides": "Local guides",
+        "audioguide": "Audio guide",
+        "radio": "Radio guides",
+        "pakri": "Pakri Express"
       }
     }
   },
   "footer": {
     "privacy": "Privacy",
-    "cookies": "Cookies"
+    "cookies": "Cookies",
+    "cookieSettings": "Cookie settings"
+  },
+  "consent": {
+    "label": "Cookies",
+    "title": "Cookies on this site",
+    "text": "We would like to understand how guests find the site and what interests them — that is what Google Analytics is for. Its cookies are switched on only if you agree. The site works just the same without them.",
+    "more": "More about cookies",
+    "accept": "Accept",
+    "necessary": "Necessary only"
+  },
+  "home": {
+    "meta": "Tavern Peetri Toll — restaurant and museum in Paldiski",
+    "hero": {
+      "kicker": "Restaurant and museum",
+      "sub": "in the old tsarist customs house",
+      "title": "Tavern Peetri Toll",
+      "quote": "where history comes alive and traditions are reborn",
+      "menu": "Menu",
+      "banquet": "Banquet menu",
+      "group": "Group menu"
+    },
+    "more": "Learn more",
+    "restaurant": {
+      "crumb": "Restaurant and banquet halls",
+      "title": "Restaurant",
+      "lead": "Good food, a historic atmosphere and halls for any occasion",
+      "text": "Tavern Peetri Toll is more than a restaurant with a rich history and authentic cooking. It is a place for celebrations, business meetings and family time, where historic charm sits alongside modern comfort.",
+      "formats": [
+        {
+          "title": "Celebrations and parties:",
+          "text": "banquets, weddings, anniversaries, graduations and children’s birthdays."
+        },
+        {
+          "title": "Business events:",
+          "text": "corporate parties, conferences, presentations, seminars and private receptions."
+        },
+        {
+          "title": "Room hire:",
+          "text": "flexible booking of separate halls for photo shoots, workshops, lectures and private gatherings."
+        },
+        {
+          "title": "Tour groups:",
+          "text": "hearty group lunches and sightseeing programmes for large tour groups."
+        }
+      ],
+      "halls": [
+        {
+          "title": "Three historic halls on the ground floor",
+          "text": "The authentic atmosphere of an old tavern for everyday get-togethers with friends, family meals and a pleasant stop while travelling around the peninsula.",
+          "alt": "Ground-floor hall"
+        },
+        {
+          "title": "The Armoury Hall upstairs",
+          "text": "A spacious attic hall with a unique collection of historic edged weapons. The perfect place for celebrations, corporate events and presentations.",
+          "alt": "Laid tables in the Armoury Hall upstairs"
+        },
+        {
+          "title": "Summer terrace",
+          "text": "A cosy open-air space. Ideal for relaxing in the warm season or for hire for parties, with the option of cooking your own food on the grill.",
+          "alt": "Summer terrace"
+        }
+      ],
+      "quote1": "Old-time comfort, a generous table",
+      "quote2": "and an atmosphere like no other"
+    },
+    "exhibition": {
+      "crumb": "Permanent exhibition",
+      "title": "Exhibition",
+      "lead": "Edged weapons from around the world",
+      "sub": "A permanent exhibition upstairs at Tavern Peetri Toll",
+      "text": "More than 150 artefacts that seem to have stepped out of an adventure novel. From the sabre of a two-metre giant of the American Civil War to the mysterious weapons of African tribes, elegant ladies’ stilettos and the blades of secret orders. Discover history through steel, mysteries and the craft of armourers from different eras and continents.",
+      "facts": [
+        {
+          "term": "Collection",
+          "text": "150+ genuine exhibits, including a bronze dagger over 3,000 years old"
+        },
+        {
+          "term": "New",
+          "text": "A 12-minute documentary about the artefacts in the collection"
+        },
+        {
+          "term": "Tours",
+          "text": "Express tours for groups, 15–20 minutes"
+        },
+        {
+          "term": "Admission",
+          "text": "€3, tickets at the bar counter"
+        }
+      ],
+      "alt1": "Sabres and swords on display",
+      "alt2": "Martin van Buren Bates, a giant 2.36 m tall, in a historic photo",
+      "quote": "more than 150 antique artefacts that seem to have stepped out of an adventure novel"
+    },
+    "services": {
+      "crumb": "Experiences and routes",
+      "title": "Tours and trips",
+      "more": "All services",
+      "lead": "Discover Paldiski and the Pakri Peninsula with us",
+      "text": "We help our guests fall in love with the stark beauty and rich history of our region. Choose the format that suits you: tours by our team, programmes with the best local guides, rides on the Pakri Express or exploring on your own with a mobile audio guide.",
+      "items": [
+        {
+          "title": "Tours by Peetri Toll",
+          "text": "Short museum tours (15–20 min) and history programmes in the old customs house and its surroundings.",
+          "link": "Learn more",
+          "alt": "Historic photo from the museum exhibition"
+        },
+        {
+          "title": "Certified guides",
+          "text": "In-depth tours for groups and individual travellers with experienced local historians. EST / ENG / RUS.",
+          "link": "Book a guide",
+          "alt": "The Pakri cliff and lighthouse"
+        },
+        {
+          "title": "Mobile audio guide",
+          "text": "An audio play on your smartphone: a walking (3.2 km) or driving (15.3 km) route around Pakri.",
+          "link": "Learn more",
+          "alt": "Audio guide with the Pakri lighthouse in the background"
+        },
+        {
+          "title": "Pakri Express",
+          "text": "A ride in an open vintage-style car around Paldiski and Pakri: 15 km, 1.5 hours, up to 7 passengers, audio guide included.",
+          "link": "Learn more",
+          "alt": "The Pakri Express electric car"
+        }
+      ]
+    },
+    "shop": {
+      "crumb": "Books, souvenirs, antiques",
+      "title": "Shop",
+      "more": "All products",
+      "lead": "A memory of Paldiski to take home",
+      "text": "Books from our publishing house, old photographs and maps, paintings by local artists, souvenirs and antiques. Buy them at the tavern or order online.",
+      "books": "Books from our publishing house",
+      "allBooks": "All books",
+      "look": "Browse products",
+      "booksCat": "Books",
+      "cover": "Cover of “{name}”",
+      "from": "from",
+      "buy": "Buy"
+    },
+    "events": {
+      "crumb": "Tavern life",
+      "title": "Events",
+      "more": "All events",
+      "lead": "Events and cultural life",
+      "text": "There is always something happening at Peetri Toll: acoustic evenings and tastings, history talks, tours and town festivals.",
+      "tabs": {
+        "upcoming": "Upcoming",
+        "archive": "Archive"
+      },
+      "start": "Starts at {time}",
+      "register": "Sign up",
+      "details": "Details",
+      "poster": "Poster: {title}",
+      "posterOpen": "Open the poster full size",
+      "noPoster": "poster",
+      "noUpcoming": "New events will appear here soon — please check back later.",
+      "noArchive": "Photo reports, memorable posters and a chronicle of past gatherings will appear here."
+    }
   },
   "menu": {
-    "allergens": "Please speak to our staff if you have any questions about allergens"
+    "title": "Bill of Fare",
+    "heroLead": "Traditional fare and favourite dishes under the historic vaults of the tsarist customs house",
+    "crumb": "Restaurant menu",
+    "lead": "Hearty home cooking in a historic setting",
+    "text": "Pelmeni and vareniki dumplings, soups, hot dishes, pickles from our cellar and homemade desserts. Soups come in two sizes, small and large, each with its own price.",
+    "sections": "Menu sections",
+    "filter": "Menu filter",
+    "restrictions": "Dietary needs",
+    "picks": "Selections",
+    "reset": "Reset",
+    "nothing": "There are no such dishes right now. Remove one of the marks or",
+    "resetFilter": "reset the filter",
+    "marks": "Marks",
+    "also": "Also",
+    "allergens": "Please speak to our staff if you have any questions about allergens",
+    "book": "Book a table",
+    "openPhoto": "Open photo: {name}",
+    "prev": "Previous dish",
+    "next": "Next dish"
   },
   "lunch": {
     "title": "Daytime Fare",
     "crumb": "Lunch menu",
-    "soup": "Soup",
-    "main": "Main course",
-    "today": "Today",
+    "heroLead": "Soup and a main course on weekdays from {from} to {to}",
+    "heroLeadOrder": "Soup and a main course on weekdays from {from} to {to} — you can order ahead",
+    "sectionCrumb": "Weekday lunches, {hours}",
+    "sectionTitle": "Menu for the week",
+    "lead": "A new soup and main course every day",
+    "text": "Soup and main course each have their own price. Order ahead and everything will be ready when you arrive; you pay on site.",
+    "week": "Week {range}",
     "colDay": "Day",
     "colName": "Dish",
     "colPrice": "Price",
+    "soup": "Soup",
+    "main": "Main course",
+    "today": "Today",
     "noMenu": "No menu for this day yet",
-    "emptyWeek": "This week’s menu is still being prepared — please check back a little later."
+    "emptyWeek": "This week’s menu is still being prepared — please check back a little later.",
+    "orderAhead": "Order ahead",
+    "order": {
+      "crumb": "For today or tomorrow",
+      "title": "Pre-order your lunch",
+      "closed": "Pre-ordering is not available right now: you can order for today (until the cut-off time) and for tomorrow, if there is a menu for that day.",
+      "step1": "Day and dishes",
+      "day": "Pre-order day",
+      "today": "today",
+      "tomorrow": "tomorrow",
+      "less": "Remove: {name}",
+      "more": "Add: {name}",
+      "qty": "Quantity: {name}",
+      "yours": "Your pre-order",
+      "nothing": "Nothing selected yet",
+      "total": "Total to pay on site",
+      "served": "Lunches are served on weekdays from {from} to {to}.",
+      "step2": "Contact details and time",
+      "name": "Name",
+      "phone": "Phone",
+      "email": "E-mail (optional)",
+      "time": "Time",
+      "how": "How would you like it",
+      "onsite": "Eat in",
+      "pickup": "Take away",
+      "comment": "Comment",
+      "commentHint": "For example, no onion or two sets of cutlery",
+      "consent": "I agree to the processing of my personal data in accordance with the privacy policy.",
+      "policy": "Read it",
+      "send": "Send pre-order",
+      "sending": "Sending…",
+      "note": "Payment on site. We will confirm your pre-order by phone.",
+      "pickSomething": "Choose a soup or a main course.",
+      "failed": "Could not send — please try again or call us.",
+      "doneTitle": "Pre-order received",
+      "doneLead": "Your lunch will be ready when you arrive",
+      "doneText": "Your pre-order number is {id}. We will call if anything changes. Payment on site.",
+      "toMenu": "Restaurant menu",
+      "again": "New pre-order"
+    }
   },
   "group": {
     "title": "For Tour Organisers",
     "crumb": "Group menu",
+    "heroLead": "A hearty lunch and a warm welcome for weary travellers",
+    "sectionTitle": "Group meals",
+    "text": "A tour of Paldiski and the Pakri Peninsula — and a hot lunch in an old tavern. Choose your group’s lunch in advance and everything will be ready when you arrive.",
+    "factWho": "Who it’s for",
+    "factWhoText": "Sightseeing, tour and school groups",
+    "factGroup": "Group",
+    "factGroupText": "From {n} people, order no later than {lead} before arrival",
+    "leadDay": "a day",
+    "leadHours": "{n} hours",
+    "factMenu": "Menu",
+    "factMenuText": "Set lunches — from {price} per person",
+    "factPay": "Payment",
+    "factPayText": "On site. Your order is a request — we will confirm it",
+    "factBanquet": "Banquet",
+    "factBanquetText": "A party with a hall and set menus — see the page",
+    "factBanquetLink": "banquet menu",
+    "pick": "Choose a lunch",
+    "photoAlt": "A long table laid for a group",
+    "caption": "Hot set lunches, tastings, tea and coffee breaks and much more…",
+    "pickTitle": "Choose a lunch",
+    "cards": "Group menus",
     "menuNo": "Menu No. {n}",
-    "perPerson": "per person"
+    "perPerson": "per person",
+    "noMenus": "Group lunches are coming soon — in the meantime, call us and we will find a menu for your group.",
+    "form": {
+      "title": "Send a request",
+      "date": "Date",
+      "time": "Arrival time",
+      "ifKnown": "— if known",
+      "people": "People",
+      "menu": "Menu",
+      "menuOption": "No. {n} {name} — {price}",
+      "notChosen": "Not chosen yet — let’s discuss by phone",
+      "agency": "Group or agency",
+      "agencyHint": "School No. 5, Baltic Tours",
+      "name": "Group leader’s name",
+      "phone": "Phone",
+      "email": "E-mail",
+      "comment": "Comment",
+      "commentHint": "Vegetarians, allergies, children’s portions, lunch to take away",
+      "tooFew": "Group lunch is for {n} people or more.",
+      "tooLate": "We accept orders no later than {n} hours before arrival — choose a later date or call us.",
+      "send": "Send request",
+      "note": "This is a request: we will confirm the order by phone or e-mail. The date and time can be agreed later. Prices are per person, payment on site.",
+      "failed": "Could not send — please try again or call us.",
+      "doneTitle": "Request received",
+      "doneLead": "We will contact you to confirm",
+      "doneText": "Your request number is {id}. We will confirm the arrival time and menu. Lunch is not prepared until we have confirmed the order.",
+      "toRestaurant": "About the restaurant",
+      "again": "New request"
+    }
+  },
+  "contacts": {
+    "title": "Contacts",
+    "heroLead": "The old tsarist customs house in Paldiski, Mere 10",
+    "findCrumb": "Contacts",
+    "findTitle": "How to find us",
+    "findLead": "Discover Paldiski and its history with a visit to Tavern Peetri Toll",
+    "findText": "A trip to Paldiski combines well with a visit to Rummu quarry, Padise Monastery, Keila-Joa (Fall) Manor, the Arvo Pärt Centre and other sights of Harju County.",
+    "address": "Address",
+    "country": "Estonia",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "email": "E-mail",
+    "social": "Social media",
+    "openMap": "Open map",
+    "mapAlt": "Map: the tavern on Mere Street in Paldiski",
+    "mapCaption1": "Close to the railway station,",
+    "mapCaption2": "in a picturesque park between two churches",
+    "hoursCrumb": "Schedule",
+    "hoursTitle": "Opening hours",
+    "hoursLead": "We keep regular hours — and open by special request",
+    "closed": "Closed",
+    "closedDay": "closed",
+    "museum": "Museum opening hours",
+    "museumText": "During restaurant opening hours, except on days when the museum hall is booked for private events. If you are coming especially to see the exhibition, we recommend contacting us in advance to check availability.",
+    "special": "Special days and schedule changes",
+    "roadCrumb": "From Tallinn to Paldiski",
+    "roadTitle": "Getting here",
+    "byCar": "By car",
+    "byCarText": "The drive from Tallinn takes 45–50 minutes and is a great chance to explore the nearby sights and most of the peninsula on your own.",
+    "byTrain": "By train Tallinn — Paldiski",
+    "byTrainText": "The train is a very comfortable way to reach us. Elron trains leave Tallinn’s Baltic Station (Balti jaam) for Paldiski 14 times a day. The journey takes less than an hour.",
+    "writeCrumb": "Feedback",
+    "writeTitle": "Write to us",
+    "writeLead": "Ask a question or share your impressions",
+    "writeText": "To plan a visit or send a group enquiry, fill in the form. If you need a table for today or have an urgent question, message us instead.",
+    "writeWhatsapp": "Message us on WhatsApp",
+    "writeQuote1": "Old-time comfort, a generous table",
+    "writeQuote2": "and an atmosphere like no other",
+    "form": {
+      "name": "Name",
+      "phone": "Phone",
+      "email": "E-mail",
+      "message": "Message",
+      "send": "Send",
+      "failed": "Could not send. Please call us or send an e-mail",
+      "doneTitle": "Thank you, your message has been sent",
+      "doneText": "We will read it and reply by the phone or e-mail you left.",
+      "again": "Write again"
+    },
+    "hoursText": "In winter we keep shorter hours. But if you are planning a banquet, a family dinner or a small get-together outside our usual hours, we will gladly stay open especially for you. Just contact us in advance to agree on the day and time.",
+    "byCarText2": "Follow highway No. 8 Tallinn — Paldiski to the town of Paldiski. As soon as you enter the town, follow the sign and turn left onto Peetri Street, which runs parallel to the main road. After 800 m, at the junction with Pakri Street, turn left again and then, following the road, right onto Mere Street — just 100 m on you will see the building of Tavern Peetri Toll.",
+    "byTrainText2": "The walk from Paldiski railway station to Tavern Peetri Toll takes no more than 10 minutes. Turn left out of the station and walk straight along Peetri Street (650 m). Soon after the junction with Pakri Street there is a pedestrian crossing with a small footpath leading off to the left — it will take you right to the tavern door.",
+    "byBus": "By bus No. 145",
+    "byBusText": "Bus No. 145 leaves from the Viru stop in the very centre, on Pärnu Road by Musumägi (Kissing Hill). The journey takes about an hour.",
+    "byBusText2": "The walk from the last bus stop to Tavern Peetri Toll takes about 7 minutes. Head towards the sea and the port along Sadama Street, where the bus stop is. At the first junction turn left onto Peetri Street. Soon after the junction there is a pedestrian crossing with a small footpath leading off to the right — it will take you right to the tavern door.",
+    "byBusSchedule": "Timetable",
+    "byTrainMore": "You can take a bike on the train — handy if you plan to explore the whole peninsula. You won’t be bored on the way: all Elron trains have wireless internet. See the timetable on the website",
+    "showMore": "Show more",
+    "showLess": "Show less"
+  },
+  "news": {
+    "title": "News",
+    "heroLead": "What’s new at the tavern, the museum and in Paldiski",
+    "crumb": "Latest",
+    "topics": "News topics",
+    "all": "All",
+    "empty": "No news yet",
+    "more": "Show more",
+    "allNews": "All news",
+    "other": "More news",
+    "tags": "Hashtags",
+    "tagFilter": "News tagged",
+    "tagClear": "Clear the hashtag filter",
+    "tagEmpty": "No news with this hashtag yet",
+    "sub": {
+      "quote1": "News and invitations",
+      "quote2": "to your inbox",
+      "placeholder": "your e-mail",
+      "send": "Subscribe",
+      "note": "We will send you a confirmation e-mail: your subscription starts only when you follow the link. You can unsubscribe in any e-mail.",
+      "done": "Almost done: we have sent an e-mail to {email}. Open it and confirm your subscription.",
+      "failed": "Could not subscribe. Please try later"
+    }
+  },
+  "subscribe": {
+    "title": "Newsletter subscription",
+    "lead": "Just one more step",
+    "text": "Press the button and we will send you news and invitations from the tavern and museum.",
+    "confirm": "Confirm subscription",
+    "failed": "Could not confirm. Please try again",
+    "confirmed": {
+      "title": "Thank you, your subscription is confirmed",
+      "text": "The first e-mail will come with our next newsletter. You can unsubscribe in any e-mail."
+    },
+    "already": {
+      "title": "Subscription already confirmed",
+      "text": "Nothing more to do — e-mails will arrive at this address."
+    },
+    "expired": {
+      "title": "The link has expired",
+      "text": "The link is valid for 48 hours. Subscribe again on the News page and we will send a new e-mail."
+    },
+    "unknown": {
+      "title": "Link not found",
+      "text": "Perhaps it was not copied in full. Subscribe again on the News page."
+    },
+    "toNews": "To the news"
+  },
+  "unsubscribe": {
+    "title": "Unsubscribe",
+    "lead": "Unsubscribe from our emails?",
+    "text": "Press the button and we will stop sending you news and offers from the tavern and museum. Emails about your requests and orders will still arrive as before.",
+    "confirm": "Unsubscribe",
+    "failed": "Could not unsubscribe. Please try again",
+    "done": {
+      "title": "You have unsubscribed",
+      "text": "You will not receive our newsletter any more. Changed your mind? Subscribe again on the News page."
+    },
+    "already": {
+      "title": "You are already unsubscribed",
+      "text": "We do not send our newsletter to this address."
+    },
+    "unknown": {
+      "title": "This link does not work",
+      "text": "Perhaps it was not copied in full. Write to us and we will unsubscribe you by hand."
+    },
+    "toHome": "To the home page"
+  },
+  "events": {
+    "heroLead": "Concerts, talks, tours and festivities in the old customs house",
+    "about": "About the event",
+    "past": "This event has already taken place. See upcoming ones on the Events page.",
+    "when": "When",
+    "whenStart": "{date}, starts at {time}",
+    "where": "Where",
+    "entry": "Admission",
+    "registration": "Registration",
+    "registrationText": "Free — so that we can keep places for you",
+    "register": "Sign up",
+    "form": {
+      "crumb": "No online payment",
+      "title": "Sign up",
+      "lead": "Sign up and we will keep places for you",
+      "text": "We do not sell tickets online: registration is free and you pay on site on the day. If your plans change, please call or write to us.",
+      "payment": "Payment",
+      "paymentText": "On site, in cash or by card",
+      "places": "Places left",
+      "noPlaces": "No places left",
+      "cardTitle": "Sign up for the event",
+      "fullText": "All places are taken. Call us — someone may cancel.",
+      "name": "Name",
+      "phone": "Phone",
+      "email": "E-mail (optional)",
+      "people": "Number of people",
+      "tooMany": "Places left: {n}",
+      "comment": "Comment",
+      "commentHint": "For example, we’ll bring a child",
+      "send": "Send",
+      "note": "Payment on site. We will call if anything changes.",
+      "failed": "Could not sign you up. Please try again or call us",
+      "doneTitle": "You’re signed up",
+      "doneText": "{when} — we look forward to seeing you! Your registration number is {id}.",
+      "again": "Sign up someone else"
+    }
+  },
+  "restaurant": {
+    "title": "Restaurant",
+    "heroLead": "Hearty home cooking in the old tsarist customs house",
+    "halls": {
+      "crumb": "Restaurant and banquet halls",
+      "title": "Halls and events",
+      "lead": "Good food, a historic atmosphere and halls for any occasion",
+      "text": "Tavern Peetri Toll is more than a restaurant with a rich history and authentic cooking. It is a place for celebrations, business meetings and family time, where historic charm sits alongside modern comfort.",
+      "hall": {
+        "title": "Three historic halls on the ground floor",
+        "text": "The authentic atmosphere of an old tavern for everyday get-togethers with friends, family meals and a pleasant stop while travelling around the peninsula.",
+        "alt": "Ground-floor hall"
+      },
+      "armoury": {
+        "title": "The Armoury Hall upstairs",
+        "text": "A spacious attic hall with a unique collection of historic edged weapons. The perfect place for celebrations, corporate events and presentations.",
+        "alt": "Laid tables in the Armoury Hall upstairs"
+      },
+      "terrace": {
+        "title": "Summer terrace",
+        "text": "A cosy open-air space. Ideal for relaxing in the warm season or for hire for parties, with the option of cooking your own food on the grill.",
+        "alt": "Summer terrace"
+      }
+    },
+    "formats": {
+      "celebrations": {
+        "title": "Celebrations and parties",
+        "text": "banquets, weddings, anniversaries, graduations and children’s birthdays."
+      },
+      "business": {
+        "title": "Business events",
+        "text": "corporate parties, conferences, presentations, seminars and private receptions."
+      },
+      "rent": {
+        "title": "Room hire",
+        "text": "flexible booking of separate halls for photo shoots, workshops, lectures and private gatherings."
+      },
+      "groups": {
+        "title": "Tour groups",
+        "text": "hearty group lunches and sightseeing programmes for large tour groups."
+      }
+    },
+    "quote1": "Old-time comfort, a generous table",
+    "quote2": "and an atmosphere like no other",
+    "toGroup": "Group menu",
+    "toBanquet": "Banquet hall hire",
+    "menu": {
+      "crumb": "Tavern kitchen",
+      "title": "Menu",
+      "all": "Full menu",
+      "lead": "Home cooking, customs-house style",
+      "text": "Pelmeni and vareniki, borscht and solyanka, homemade and chicken Kiev cutlets, pickles from our cellar and homemade desserts.",
+      "hours": "Hours",
+      "portions": "Portions",
+      "portionsText": "Soups come small and large, each with its own price",
+      "banquets": "Banquets",
+      "banquetsText": "A separate banquet menu with a price calculator on the page",
+      "banquetsLink": "banquet hall",
+      "groups": "Groups",
+      "groupsText": "A set lunch for a tour group —",
+      "groupsLink": "group meals",
+      "allergens": "Allergens",
+      "allergensText": "Ask our staff",
+      "open": "Open the menu",
+      "photoAlt": "A dish from the tavern menu",
+      "quote1": "hearty home cooking",
+      "quote2": "in a historic setting"
+    },
+    "gallery": {
+      "crumb": "Photo archive",
+      "title": "Gallery",
+      "lead": "Through the lens of Peetri Toll",
+      "categories": "Gallery categories",
+      "open": "Open the photo full size: {caption}",
+      "photo": "Photo"
+    },
+    "reviews": {
+      "crumb": "Guest reviews",
+      "title": "What our guests say",
+      "stars": "5 out of 5",
+      "tripadvisor": {
+        "text": "“An amazing place with incredible energy! Very hearty and tasty food, and the upstairs hall with the weapons exhibition and film is a delight in itself.”",
+        "source": "TripAdvisor"
+      },
+      "google": {
+        "text": "“A real family feel. You can sense how lovingly the owners treat every object and every guest.”",
+        "source": "Google Reviews"
+      },
+      "quote1": "We look forward to welcoming you",
+      "quote2": "to our old house by the sea",
+      "contact": "How to find us",
+      "book": "Book a table"
+    }
+  },
+  "booking": {
+    "crumb": "A table for dinner or lunch",
+    "title": "Book a table",
+    "lead": "Leave a request — we will call back to confirm",
+    "text": "Booking is free. We will find the right table for your occasion: by the fireplace, by the window or in a separate hall. If your plans change, just give us a call.",
+    "party": "Celebration",
+    "partyText": "For a large party —",
+    "partyLink": "the banquet hall with a menu calculator",
+    "group": "Group",
+    "groupText": "Lunch for a tour —",
+    "groupLink": "group menu",
+    "date": "Date",
+    "time": "Time",
+    "noTime": "no free times",
+    "noTimeText": "Online booking is not available for this day: we are closed or the time has passed. Choose another day or call us.",
+    "guests": "Number of guests",
+    "occasion": "Occasion",
+    "occasions": {
+      "dinner": "Just dinner",
+      "birthday": "Birthday",
+      "family": "Family meal",
+      "business": "Business meeting",
+      "other": "Other"
+    },
+    "banquet": "A party of {n} or more is already a banquet: send a banquet request or call us.",
+    "banquetLink": "Banquet request",
+    "wishes": "Wishes",
+    "wishesHint": "Table by the window, high chair, allergies",
+    "send": "Book",
+    "note": "This is a request: the table is yours once we confirm it by phone.",
+    "failed": "Could not send the request. Please try again or call us",
+    "doneTitle": "Request received",
+    "doneText": "We will call to confirm your booking. The table is not held until we confirm. Your request number is {id}.",
+    "again": "New request"
+  },
+  "banquet": {
+    "title": "Feasts and Banquets",
+    "heroLead": "A generous table and a warm welcome for memorable occasions",
+    "hall": {
+      "crumb": "Hire for celebrations",
+      "title": "The Armoury Hall",
+      "lead": "A celebration among antique blades",
+      "occasions": "Family celebrations and weddings, memorable anniversaries, fun children’s birthdays, prestigious corporate parties, business conferences, receptions and much more…",
+      "text": "A spacious attic hall with a unique collection of historic edged weapons. The perfect place for celebrations, corporate events and presentations.",
+      "where": "Where",
+      "whereText": "Upstairs at the tavern",
+      "guests": "Guests",
+      "guestsText": "{min} to {max}",
+      "menu": "Menu",
+      "menuText": "Banquet menu with a price calculator right on the page",
+      "lead2": "Request",
+      "leadText": "At least {n} days before the event",
+      "prepay": "Prepayment",
+      "prepayText": "Not required",
+      "calc": "Calculate your banquet",
+      "photoAlt": "Laid tables in the Armoury Hall",
+      "quote1": "a generous table",
+      "quote2": "under the attic beams"
+    },
+    "how": {
+      "crumb": "No prepayment",
+      "title": "How to book",
+      "s1": {
+        "title": "Put your banquet together",
+        "text": "Enter the date and number of guests, choose dishes or a ready-made set. You see the total straight away."
+      },
+      "s2": {
+        "title": "Send a request",
+        "text": "This is not yet a booking: the hall is not held until we confirm the date."
+      },
+      "s3": {
+        "title": "We get in touch",
+        "text": "We will go over the details and menu, suggest alternatives and send you the final estimate."
+      }
+    },
+    "occasions": {
+      "birthday": "Birthday or anniversary",
+      "wedding": "Wedding",
+      "corporate": "Corporate party",
+      "memorial": "Wake",
+      "other": "Other"
+    },
+    "tiers": {
+      "basic": "Basic",
+      "middle": "Standard",
+      "premium": "Premium"
+    },
+    "calc": {
+      "crumb": "Banquet menu",
+      "title": "Calculate your feast",
+      "lead": "Choose the dishes you would like to see an estimated price for your feast. This is a preliminary calculation — we will contact you to discuss all the details, clarify your wishes and confirm the order.",
+      "step1": "Event",
+      "step2": "Banquet menu",
+      "guests": "Guests",
+      "capacity": "The hall seats {min} to {max} guests. For other numbers, please call us.",
+      "empty": "The banquet menu is coming soon. In the meantime, call us and we will put a menu together with you.",
+      "fromSet": "Start from a ready-made set",
+      "pick": "Choose dishes",
+      "fill": "Fill in for the number of guests",
+      "reset": "Clear selection",
+      "perPerson": "per person",
+      "setHint": "A set fills in quantities for your number of guests. You can then add or remove any dish by hand — the set stays marked as long as the selection matches.",
+      "perUnit": "{price} per {unit}",
+      "serves": "serves {n}",
+      "less": "Less: {name}",
+      "more": "More: {name}",
+      "qty": "Quantity: {name}",
+      "warn": "For {guests} guests, “{category}” covers {n} — please check that this is enough.",
+      "chosen": "Your selection",
+      "nothing": "Nothing selected yet",
+      "total": "Estimated total",
+      "perGuest": "Per person",
+      "notOffer": "Preliminary estimate, not a binding offer."
+    },
+    "form": {
+      "next": "Next: contact details",
+      "step3": "Contact details",
+      "commentHint": "Seating wishes, allergies, children’s menu",
+      "send": "Send request",
+      "note": "This is a request, not a booking. The hall is yours once we confirm the date.",
+      "failed": "Could not send the request. Please try again or call us",
+      "doneTitle": "Request received",
+      "doneLead": "We will contact you to confirm",
+      "doneText": "The hall is not booked until we confirm the date. We usually reply by phone or e-mail, together with an estimate. Your request number is {id}.",
+      "toMenu": "Restaurant menu",
+      "again": "Change request"
+    }
+  },
+  "services": {
+    "title": "Tours and Trips",
+    "heroLead": "The Pakri Peninsula is full of secrets: from Peter the Great’s fortifications to limestone cliffs",
+    "order": "Book",
+    "tours": {
+      "crumb": "Programmes by our team",
+      "title": "Our tour programmes",
+      "lead": "Discover Paldiski and the Pakri Peninsula with us",
+      "text": "History tours of the old customs house and the edged-weapons exhibition, original tours of Paldiski and the Pakri Peninsula, ready-made packages with refreshments and special programmes for schoolchildren.",
+      "guide": "Guide",
+      "langs": "Languages",
+      "unit": {
+        "group": "per group",
+        "person": "per person"
+      },
+      "minPeople": "groups of {n} or more",
+      "all": "All programmes and booking"
+    },
+    "guides": {
+      "crumb": "Experts in local history",
+      "title": "Local guides",
+      "lead": "Choose your guide to the town",
+      "text": "We work with experienced guides who love Paldiski’s history and the stark beauty of its nature. You can contact any of them directly to discuss the route, price and available dates. And for a perfect day, we recommend booking a group lunch with us in advance.",
+      "alt": "The Pakri cliff and lighthouse",
+      "quote1": "from Peter the Great’s bastions",
+      "quote2": "to the Pakri lighthouse",
+      "list": "Guides",
+      "languages": {
+        "et": "Estonian",
+        "ru": "Russian",
+        "en": "English",
+        "fi": "Finnish",
+        "de": "German"
+      }
+    },
+    "audio": {
+      "crumb": "For curious travellers",
+      "title": "Audio-guided tour",
+      "lead": "Explore the town at your own pace, listening to fascinating stories on your smartphone through the app",
+      "text": "Every word and every story here is the result of painstaking research. Professional narration combined with carefully chosen sound effects makes you feel truly present. 20 landmarks, 20 gripping stories and the scenic nature of the Pakri Peninsula await you — not a dry tour, but a real journey into the past and the unique atmosphere of our region!",
+      "text2": "We have prepared two convenient formats: a walking route for unhurried strolls and a driving route that lets you see more interesting places in a short time.",
+      "walk": "Walking, 3.2 km",
+      "walkText": "The historic centre, interesting facts and all the sights of the town",
+      "car": "By car, 15.3 km",
+      "carText": "The whole town and the Pakri Peninsula, lighthouses, cliffs and the RMK staircase",
+      "fragment": {
+        "facts": "Interesting facts",
+        "border": "The customs post building"
+      },
+      "play": "Play: {title}",
+      "pause": "Pause: {title}",
+      "seek": "Seek: {title}",
+      "listen": "Listen",
+      "step1": "Download the free Navicup app (App Store and Google Play).",
+      "step2": "Search for “Paldiski audioguide”.",
+      "step3": "Buy access in the app by paying for the ticket that suits you.",
+      "qrOpen": "Open the audio guide in Navicup",
+      "qrAlt": "QR code for the audio guide in Navicup",
+      "early": "We recommend buying the audio guide in advance — let your introduction to the town begin on the way!",
+      "support": "The project was supported by Lääne-Harju Parish and MTÜ Paldiski Toetusgrupp.",
+      "alt": "Audio guide with the Pakri lighthouse in the background",
+      "quote": "A real audio play about the town’s past on your smartphone",
+      "headphones": {
+        "lead": "No headphones with you?",
+        "text": "You can buy a simple travel pair at our tavern."
+      },
+      "short": "20 landmarks, 20 gripping stories and the scenic nature of the Pakri Peninsula. Two routes — walking and driving.",
+      "walkShort": "The historic centre and all the sights of the town",
+      "ticket": "Ticket",
+      "ticketShort": "from €7 · Estonian, Russian, English",
+      "ticketText": "€7 for a day, €10 for three days, €15 for six months",
+      "langsTitle": "Languages",
+      "langsText": "Estonian, Russian, English",
+      "more": "Learn more",
+      "open": "Open in Navicup"
+    },
+    "radio": {
+      "crumb": "For group tours",
+      "title": "Radio guides",
+      "lead": "Equipment hire for walks and tours",
+      "text": "Modern, lightweight receivers with clear sound: the guide speaks into a microphone while the group explores the town freely, hearing every word clearly even on a windy day.",
+      "text2": "We hire out the equipment to groups of 10 or more — we have 54+2 devices in total, enough even for a large tour coach. Ideal for tour groups, original routes and corporate walks around the peninsula.",
+      "handout": "We hand out the full kit on site before the walk starts, here at Tavern Peetri Toll.",
+      "price": "Price",
+      "priceText": "€3 per receiver per day",
+      "payment": "Payment",
+      "paymentText": "On site",
+      "deposit": "Deposit",
+      "depositText": "Not required",
+      "photoAlt": "A tour with radio guides",
+      "request": "Send a request",
+      "support": "The project was supported by Lääne-Harju Parish and MTÜ Paldiski Toetusgrupp."
+    },
+    "pakri": {
+      "crumb": "For small groups, families and special occasions",
+      "lead": "A ride around the peninsula in an electric vintage-style car",
+      "text": "A ride on the Pakri Express is the best way to get to know Paldiski and the Pakri Peninsula. The open vintage-style car is made for unhurried rides and striking photos — from family snapshots to celebration photo shoots. An audio guide in Estonian, Russian and English is available during the ride, and all passengers get discounts at the Pakri lighthouse, the Amandus Adamson House Museum and the Paldiski Museum with its exhibition “Edged Weapons from Around the World”.",
+      "route": "Route",
+      "routeText": "15 km around Paldiski and the Pakri Peninsula",
+      "duration": "Duration",
+      "durationText": "1.5 hours (by advance booking)",
+      "capacity": "Capacity",
+      "capacityText": "Up to 7 passengers (plus the driver)",
+      "price": "Price",
+      "priceText": "€60 per ride (audio guide included)",
+      "order": "Book a ride",
+      "alt": "The Pakri Express electric car",
+      "quote1": "a sightseeing ride in the breeze —",
+      "quote2": "without hurry or fatigue"
+    },
+    "request": {
+      "crumb": "Planning your trip",
+      "title": "Send a request",
+      "lead": "Planning a visit or a tour?",
+      "text": "Choose the option you are interested in and send a request. We will help fit the tour into your plans, combine it with lunch and advise you on how best to plan your trip.",
+      "quote1": "We will give you a day full of discoveries,",
+      "quote2": "fascinating stories and vivid impressions"
+    },
+    "topics": {
+      "guide": "Tour with a local guide",
+      "radioguides": "Radio guide hire",
+      "pakri": "Pakri Express",
+      "other": "Other"
+    },
+    "form": {
+      "people": "Number of people (approx.)",
+      "topic": "Choose a programme or service",
+      "commentHint": "Tour language, time, lunch wishes",
+      "send": "Send request",
+      "failed": "Could not send the request. Please try again or call us",
+      "doneTitle": "Request received",
+      "doneText": "We will contact you to discuss the details and confirm. Your request number is {id}.",
+      "again": "New request",
+      "programs": "Tour programmes",
+      "date": "Preferred date (if known)"
+    }
+  },
+  "about": {
+    "title": "About Us",
+    "heroLead": "A family business, an old house and the story of a seaport town",
+    "family": {
+      "crumb": "How it all began",
+      "title": "A family business",
+      "lead": "More than 20 years of love for our work, our history and our guests",
+      "text1": "Tavern Peetri Toll is not just a restaurant or a museum but a true family business that has been running for more than two decades. It all began much earlier, though: in 1989 my mother Galina Maljutina and my grandmother Ljudmila Voskresenskaja opened one of the town’s first cooperatives here — the Sadko sauna bar, the forerunner of our tavern.",
+      "text2": "In 2004, after a long renovation, the house was transformed and given a new name — and so Tavern Peetri Toll was born. It was here, in the first year after opening, that I met Andrei. Since then, caring for this old building has been our shared work.",
+      "text3": "Together we restore and furnish the interiors, carefully collect Paldiski’s history for our museum exhibitions and develop the menu, bringing old recipes back to life. We want every guest — whether a traveller stopping for lunch or a big family celebrating an anniversary — to feel at home with us, and every visit to become a small discovery or a warm memory.",
+      "factLabel": "Fun fact:",
+      "fact": "years later, Galina Maljutina gathered the brightest and funniest stories from the life of the Sadko bar into the book “Tales from Behind the Bar”. It is written so lightly and engagingly that guests happily read it right at their tables and take it home as a souvenir. It has already been translated into Estonian and Finnish, and the Russian edition had to be reprinted.",
+      "book": "Look inside the book",
+      "photoAlt": "The owners of Peetri Toll outside the tavern",
+      "quote1": "Twenty years of caring for a house",
+      "quote2": "that people always want to come back to"
+    },
+    "building": {
+      "crumb": "Architectural heritage",
+      "title": "History of the building",
+      "book": {
+        "lead": "Find out more",
+        "text": "about the history of the house in Paul Laan’s book “My Home Town Paldiski”. It contains rare archive photographs and childhood memories of the years he spent within these walls, when his father served in the town as head of customs and harbour master."
+      },
+      "timeline": {
+        "xviii": {
+          "date": "18th century",
+          "text": "The story of this single-storey stone house began with a decree of Her Imperial Majesty Catherine II dated 23 November 1782. In it, the Empress ordered that a plot of land be granted to Major Schwenzau, a veteran of the Seven Years’ War and head of the local prison, along with 10 gold roubles to build a house. Two years later, in 1784, the house was finished. Six years after that it passed to the treasury of the Russian Empire: it was bought for the Ministry of Roads and Public Buildings, and eight years later handed over to the War Ministry to house military personnel.",
+          "text2": "A curious fact: through oversight or sheer carelessness, the house remained on the books of the first of these ministries for another 30 years. It took officials 68 pages of correspondence to work out how this could have happened."
+        },
+        "xix": {
+          "date": "19th century",
+          "text": "On 15 August 1843 the building was transferred to the customs post and received its first official name — the Baltic Branch of the Reval Main Warehouse Customs. The house thus became an important stronghold of maritime trade on the Baltic."
+        },
+        "xx": {
+          "date": "20th century",
+          "text": "The house has seen some truly historic moments. At the start of the century it even received the Emperor himself: in 1910, while the imperial family was holidaying aboard the yacht Standart off Paldiski, Nicholas II called in at the customs house to personally award its head, Bulygin, a gold tie pin. In the 1930s, during the first Republic of Estonia, the local customs office was based here, and the living quarters were the childhood home of Paul Laan — a philologist and a prominent figure of the Estonian diaspora in Sweden. In Soviet times the building had many roles, from a smithy to a glass workshop, until in the late 1980s, the era of the first cooperatives, the Sadko officers’ sauna bar opened here and the family business began."
+        },
+        "xxi": {
+          "date": "21st century",
+          "text": "In 2004, after extensive restoration, Tavern Peetri Toll opened in the building. The house’s modern story took shape gradually: step by step the interiors were transformed — first the ground floor opened its doors, then the upper floor was renovated too. Today the restaurant welcomes guests downstairs, while upstairs there is a spacious banquet hall and a museum with a unique collection of edged weapons and a rich archive on the history of the town.",
+          "text2": "In 2024 the house celebrated a double anniversary: 240 years since it was built and 20 years of new life as Tavern Peetri Toll."
+        }
+      },
+      "photoAlt": "The Baltic Branch of the Reval Main Warehouse Customs — a painting",
+      "quote1": "If only walls could talk,",
+      "quote2": "how many amazing stories they could tell us!"
+    },
+    "city": {
+      "crumb": "The town and its fate",
+      "title": "History of Paldiski",
+      "lead": "From Peter the Great’s outpost to a modern seaport town",
+      "text1": "Paldiski’s birthday is considered to be 23 July 1718 — on that day Peter the Great personally founded an ice-free naval port and sea fortress on the shore of Rogervik Bay (now Pakri Bay). The bastions were cut straight into the limestone cliff, and a stone breakwater was meant to link the mainland with the Pakri Islands.",
+      "text2": "Over three centuries both the town’s name and its purpose changed more than once. In 1762 Catherine II renamed Rogervik Baltic Port by personal decree, and in 1787 made it the centre of a county of the same name.",
+      "text3": "Paldiski got its current name in 1933. In Soviet times the town was surrounded by a double barbed-wire fence and completely closed to visitors, as it was home to a top-secret training centre for nuclear submarine crews. Today it is a seaside town open to the world, with modern ports, three centuries of history and the scenic nature of the Pakri Peninsula.",
+      "photoAlt": "Baltic Port — an old engraving with the town seal",
+      "quote1": "Three centuries on guard",
+      "quote2": "over the Baltic shores",
+      "book": {
+        "lead": "Find out even more",
+        "text": "about the history of Paldiski in Josef Kats’s book “Old Paldiski and Its People”. It tells the town’s story through the lives of its residents and of those whose lives were linked to it in one way or another in different eras."
+      }
+    },
+    "partners": {
+      "crumb": "Sponsors and partners",
+      "title": "Developing the region together",
+      "lead": "A business that benefits its home region",
+      "text1": "This tavern has become more than just a business for us. We take on projects that give the town back its forgotten pages, fill old walls with new life and let every guest see here not just a dot on the map but a special place they want to return to again and again.",
+      "text2": "We work closely with the cultural and historical centres of our county — the Pakri lighthouse, Padise Monastery and the Amandus Adamson Studio Museum.",
+      "text3": "Our cultural and educational projects are supported by foundations, the local municipality and partners, and in 2018 our non-profit association was named “Harjumaa Särav Kodanikuühendus” (Harju County’s Brightest Civic Association). This trust helps us create new exhibitions, publish books and materials and do everything we can to keep Paldiski a lively, interesting and truly welcoming town.",
+      "ownerAlt": "The tavern’s owner with the book “Rainbow over Cape Pakri”"
+    }
+  },
+  "museum": {
+    "title": "Museum of Living History",
+    "heroLead": "From blades to ancient folios: three centuries of heritage under one roof",
+    "orderTour": "Book a tour",
+    "exhibition": {
+      "crumb": "Permanent exhibition",
+      "title": "Exhibition",
+      "lead": "Edged weapons from around the world",
+      "text": "Come upstairs in our historic tavern to see a unique collection of antique edged weapons: the evolution of weapon-making across countries and eras, and the incredible stories of their owners.",
+      "filmTitle": "Documentary about the exhibition",
+      "filmText": "A 12-minute overview of the most fascinating exhibits in the collection and their secrets. In Estonian, Russian and English.",
+      "photoAlt": "Blades from the collection",
+      "quote": "more than 150 unique exhibits",
+      "themesTitle": "What awaits you in the exhibition",
+      "themes": {
+        "military": {
+          "title": "Military history",
+          "text": "Swords and rapiers of European armies from the 17th–19th centuries, including the extremely rare Pappenheimer rapier, and a US National Guard uniform."
+        },
+        "art": {
+          "title": "Weapons as art",
+          "text": "Aristocrats’ dress swords with gold, silver and mother-of-pearl, hunting knives and mourning swords with blackened hilts."
+        },
+        "exotic": {
+          "title": "Exotic and mystical",
+          "text": "A mandau of the Borneo headhunters, an Indonesian kris, an Indian flame sword and ritual daggers."
+        },
+        "secret": {
+          "title": "Secret societies",
+          "text": "Ritual weapons of the Freemasons and the Odd Fellows, home-made knives of Rummu prison inmates."
+        }
+      }
+    },
+    "exhibits": {
+      "crumb": "Stories kept in steel",
+      "title": "Highlights of the collection",
+      "lead": "Every blade has its own story",
+      "items": {
+        "giant": {
+          "title": "A sabre for a giant",
+          "text": "Made to order for Martin van Buren Bates, a 2.36-metre-tall hero of the American Civil War."
+        },
+        "women": {
+          "title": "Women’s secrets",
+          "text": "Ladies’ stilettos hidden in the folds of a dress and the blades of French army sutlers."
+        },
+        "oldest": {
+          "title": "The oldest artefact",
+          "text": "A Bronze Age dagger more than 3,000 years old."
+        },
+        "dirk": {
+          "title": "A dirk with a secret",
+          "text": "The hilt is shaped like the head of the Garuda bird, and built into it is… a bottle opener."
+        }
+      },
+      "plan": "Plan your visit",
+      "photoAlt": "Martin van Buren Bates in a historic photo",
+      "quote1": "a sabre for a giant",
+      "quote2": "2.36 metres tall"
+    },
+    "visit": {
+      "crumb": "Plan your visit",
+      "title": "Plan your visit",
+      "lead": "Tickets €3, group tours by arrangement",
+      "facts": {
+        "where": {
+          "title": "Where",
+          "text": "Paldiski, Mere 10, upstairs at the tavern"
+        },
+        "when": {
+          "title": "When",
+          "text": "During restaurant opening hours. The hall is sometimes booked for private events, so it is best to check our Facebook page before you come."
+        },
+        "ticket": {
+          "title": "Ticket",
+          "text": "€3, at the bar counter on the ground floor"
+        },
+        "labels": {
+          "title": "Labels",
+          "text": "On every exhibit, in Estonian, English and Russian"
+        },
+        "tour": {
+          "title": "Tour",
+          "text": "For groups, 15–20 minutes, EE / EN / RU. €20 by prior arrangement"
+        }
+      },
+      "photoAlt": "The exhibition hall upstairs",
+      "tempTitle": "Temporary exhibitions",
+      "tempText": "Several times a year we hold changing exhibitions: openings by local artists and photographers, displays for local anniversaries and applied-art shows. See the schedule",
+      "tempLink": "in our events"
+    },
+    "events": {
+      "lead": "Concerts, talks, tours and festivities",
+      "text": "Registration is free, payment on site. Past events are in the “Archive” tab."
+    },
+    "archives": {
+      "crumb": "Research collection",
+      "title": "Archives and documents",
+      "lead": "Historical memory: photo archive, chronicles and documents",
+      "photo": {
+        "title": "Historic photo archive",
+        "text": "How Rogervik, Baltic Port and Paldiski changed: imperial visits and the meeting of Nicholas II and Wilhelm II in the roadstead in 1912, maritime schools and fishing villages, both world wars, and a chronicle of the closed garrison up to 1994.",
+        "meta": "High-resolution copies available in the shop"
+      },
+      "books": {
+        "title": "Books, maps and documents",
+        "text": "Copies of the first plans of the fortress and breakwater (1718–1720s), 19th-century customs ledgers and correspondence, local history publications, atlases and studies of the Swedish heritage of the Pakri Islands.",
+        "meta": "Some publications are available as PDF"
+      }
+    },
+    "books": {
+      "crumb": "Our press",
+      "title": "Books from our publishing house",
+      "all": "All books",
+      "buy": "Buy",
+      "cover": "Cover of “{title}”",
+      "items": {
+        "bajki": {
+          "author": "Galina Maljutina",
+          "title": "Байки из-за барной стойки"
+        },
+        "byloj": {
+          "author": "Josef Kats",
+          "title": "Былой Палдиски и его люди"
+        },
+        "rodnoj": {
+          "author": "Paul Laan",
+          "title": "Мой родной Палдиски"
+        },
+        "lood": {
+          "author": "Galina Maljutina",
+          "title": "Lood baarileti tagant"
+        },
+        "kodulinn": {
+          "author": "Paul Laan",
+          "title": "Kodulinn Paldiski"
+        }
+      }
+    },
+    "authors": {
+      "crumb": "Keepers and chroniclers of Paldiski",
+      "title": "Authors",
+      "lead": "Artists, researchers and writers",
+      "text": "Their work shapes the living cultural landscape of our region.",
+      "more": "Learn more"
+    }
+  },
+  "author": {
+    "about": "About the author",
+    "all": "All authors",
+    "video": {
+      "watch": "Watch: {title}",
+      "soon": "{title} — recording coming soon",
+      "onYoutube": "Open on YouTube"
+    },
+    "records": {
+      "ready": "YouTube",
+      "soon": "Recording coming soon"
+    }
+  },
+  "shop": {
+    "title": "Museum Shop",
+    "lead": "Treasures of the old customs house: from books by our own publishing house to rare antiques",
+    "categories": "Product categories",
+    "all": "All",
+    "cart": "Basket",
+    "cartLabel": "Basket, items: {n}",
+    "from": "from",
+    "add": "Add to basket",
+    "inCart": "In basket",
+    "choose": "Choose",
+    "soldOut": "Sold out",
+    "added": "Added to basket: {name}",
+    "toCart": "Go to basket",
+    "photos": "Product photos",
+    "photo": "Photo {n}",
+    "variant": "Option",
+    "pickupOnly": "Collection only.",
+    "pickupText": "We do not post antiques. All purchases can be collected free of charge from Tavern Peetri Toll, Mere 10, Paldiski, during restaurant opening hours. For your convenience, please let us know in advance when you will come.",
+    "about": "About the item",
+    "more": "More in the shop",
+    "allProducts": "All products",
+    "delivery": {
+      "crumb": "For buyers",
+      "title": "Delivery and collection",
+      "estonia": {
+        "title": "Delivery in Estonia",
+        "text": "We send orders to parcel lockers (Omniva, Smartpost, DPD). The delivery cost is calculated automatically at checkout."
+      },
+      "abroad": {
+        "title": "Delivery abroad",
+        "text": "International delivery by post. The cost and delivery time depend on the destination country and the weight of the parcel and are calculated automatically at checkout."
+      },
+      "pickup": {
+        "title": "Collection",
+        "text": "All purchases can be collected free of charge from Tavern Peetri Toll, Mere 10, Paldiski, during restaurant opening hours. For your convenience, please let us know in advance when you will come."
+      },
+      "digital": {
+        "title": "Digital editions",
+        "text": "PDF books, photographs and other digital products are sent to your e-mail straight after payment. No delivery costs."
+      }
+    },
+    "cartPage": {
+      "lead": "Check your items — you will choose delivery at the next step",
+      "lines": "Items in your basket",
+      "empty": "Your basket is empty",
+      "emptyText": "Take a look in the shop: books from our publishing house, antiques, photos and maps of old Paldiski.",
+      "toShop": "To the shop",
+      "total": "Total",
+      "count": "Items",
+      "sum": "Amount",
+      "note": "You will choose delivery or collection at the next step. Collection from the tavern is free.",
+      "checkout": "Checkout",
+      "back": "← Continue shopping",
+      "digital": "Digital copy — link by e-mail",
+      "pickup": "Collection only",
+      "physical": "Printed edition or item",
+      "each": "{price} each",
+      "one": "1 pc",
+      "less": "Fewer: {name}",
+      "more": "More: {name}",
+      "remove": "Remove",
+      "byEmail": "link by e-mail"
+    }
+  },
+  "checkout": {
+    "title": "Checkout",
+    "lead": "Contact details, delivery and payment — all on one page",
+    "contacts": "Contact details",
+    "name": "First and last name",
+    "phone": "Phone",
+    "emailNote": "We will send your order confirmation and links to digital purchases here.",
+    "delivery": "Delivery",
+    "pickupOnly": "Your order includes antiques, which we do not post, so the whole order can only be collected from the tavern. If you need another option, write to us.",
+    "ship": {
+      "pickup": {
+        "title": "Collect from the tavern",
+        "text": "All purchases can be collected free of charge from Tavern Peetri Toll, Mere 10, Paldiski, during restaurant opening hours. For your convenience, please let us know in advance when you will come."
+      },
+      "parcel": {
+        "title": "Parcel locker in Estonia",
+        "text": "Omniva, Smartpost or DPD. We dispatch within 1–2 working days; the locker code comes by text message."
+      },
+      "eu": {
+        "title": "By post to EU countries",
+        "text": "A standard Omniva parcel. 5 to 14 days, depending on the country."
+      }
+    },
+    "carrier": "Carrier",
+    "point": "Parcel locker",
+    "pointHint": "For example: Paldiski Rimi, Rae 38",
+    "country": "Country",
+    "postcode": "Postcode",
+    "address": "Address",
+    "addressHint": "Town, street, house, flat",
+    "mixed": "Digital purchases arrive as a link by e-mail — delivery is charged for printed items only.",
+    "digitalOnly": "Your order contains only digital products — no delivery needed: download links will arrive by e-mail.",
+    "pay": "Payment",
+    "payLater": "Your order comes to us: we will check availability and e-mail you how to pay.",
+    "comment": "Order comment",
+    "terms": "I agree to the",
+    "termsLink": "terms of sale",
+    "and": "and",
+    "policy": "privacy policy",
+    "news": "I would like to receive the newsletter with news and offers. I can unsubscribe at any time",
+    "yourOrder": "Your order",
+    "pcs": "pcs",
+    "goods": "Items",
+    "deliveryCost": "Delivery",
+    "total": "Total",
+    "free": "free",
+    "noDelivery": "not needed",
+    "send": "Place order",
+    "sending": "Sending…",
+    "back": "← Back to basket",
+    "changed": "Something changed in the shop while you were checking out — we have updated your basket. Please check your order and send it again.",
+    "failed": "Could not send your order. Please try again or call us.",
+    "sendPay": "Go to payment",
+    "sendingPay": "Opening payment…"
+  },
+  "orderDone": {
+    "crumb": "Order received",
+    "title": "Thank you for your order!",
+    "lead": "We have your order — we will write to you soon",
+    "number": "Order No. {n} received",
+    "sum": "Amount",
+    "mail": "We will check your order and send payment instructions to",
+    "next": {
+      "pickup": "After payment you can collect your order from Tavern Peetri Toll, Mere 10, Paldiski, during restaurant opening hours. Please let us know when you will come and we will have it ready for you.",
+      "parcel": "After payment we will send it to the parcel locker within 1–2 working days. The collection code will come by text message from the carrier.",
+      "eu": "After payment we will dispatch the parcel within 1–2 working days and e-mail you the tracking number.",
+      "digital": "Digital purchases will arrive as a link by e-mail after payment."
+    },
+    "unknown": "Order not found. If you placed it, we will write to you by e-mail.",
+    "toShop": "Back to the shop",
+    "toRestaurant": "Visit the restaurant",
+    "paid": {
+      "title": "Thank you for your order!",
+      "lead": "Your order is paid — we will start preparing it soon",
+      "number": "Order No. {n} paid",
+      "mail": "We have received your payment. If we need to clarify anything, we will write to",
+      "next": {
+        "pickup": "You can collect your order from Tavern Peetri Toll, Mere 10, Paldiski, during restaurant opening hours. Please let us know when you will come and we will have it ready for you.",
+        "parcel": "We will send it to the parcel locker within 1–2 working days. The collection code will come by text message from the carrier.",
+        "eu": "We will dispatch the parcel within 1–2 working days and e-mail you the tracking number.",
+        "digital": "Download links for your digital purchases are in the e-mail: each is valid for 30 days."
+      }
+    },
+    "unpaid": {
+      "title": "Your order is awaiting payment",
+      "lead": "Just the payment left — it takes a minute",
+      "number": "Order No. {n} is not paid yet",
+      "text": "The payment was not completed. We will hold your order for an hour: pay and we will start preparing it straight away. If the payment does not go through, please call or write to us.",
+      "pay": "Pay now",
+      "paying": "Opening payment…",
+      "failed": "The payment page will not open right now — please try again in a minute."
+    },
+    "cancelled": {
+      "title": "Order cancelled",
+      "lead": "No payment received",
+      "number": "Order No. {n} cancelled",
+      "text": "No payment arrived within an hour, so we cancelled the order and the items went back to the shop. If you still want them, please place a new order."
+    }
   },
   "form": {
     "check": {
@@ -73,24 +1305,58 @@
       "short": "Too short — at least {n} characters"
     }
   },
-  "unsubscribe": {
-    "title": "Unsubscribe",
-    "lead": "Unsubscribe from our emails?",
-    "text": "Press the button and we will stop sending you news and offers from the tavern and museum. Emails about your requests and orders will still arrive as before.",
-    "confirm": "Unsubscribe",
-    "failed": "Could not unsubscribe. Please try again",
-    "done": {
-      "title": "You have unsubscribed",
-      "text": "You will not receive our newsletter any more. Changed your mind? Subscribe again on the News page."
+  "audioguide": {
+    "title": "Audio-guided tour",
+    "about": {
+      "crumb": "For curious travellers",
+      "title": "Audio-guided tour",
+      "lead": "Explore the town at your own pace, listening to fascinating stories on your smartphone"
     },
-    "already": {
-      "title": "You are already unsubscribed",
-      "text": "We do not send our newsletter to this address."
+    "fragments": {
+      "title": "Listen to a few extracts"
     },
-    "unknown": {
-      "title": "This link does not work",
-      "text": "Perhaps it was not copied in full. Write to us and we will unsubscribe you by hand."
+    "how": {
+      "crumb": "Three simple steps",
+      "title": "How does it work?"
     },
-    "toHome": "To the home page"
+    "walk": "Walking",
+    "walkDist": "3.2 km",
+    "car": "By car",
+    "carDist": "15.3 km"
+  },
+  "excursions": {
+    "title": "Tour Programmes",
+    "empty": "Programmes are coming soon — in the meantime, call or write to us and we will find a tour for you."
+  },
+  "download": {
+    "crumb": "Download",
+    "title": "Your purchase",
+    "lead": "A digital purchase from the Peetri Toll museum shop",
+    "order": "Order No. {n}",
+    "left": "Downloads left: {n}. The link is valid until {date}.",
+    "get": "Download",
+    "expired": "This link has expired. Write to us and we will send a new one.",
+    "used": "This link has no downloads left. Write to us and we will send a new one.",
+    "missing": "The link was not found or no longer works. We may have sent a new one — please check your e-mail. If it is not there, write to us.",
+    "contact": "Write to us",
+    "mb": "MB",
+    "kb": "KB"
+  },
+  "seo": {
+    "home": "A restaurant and museum of living history in the old tsarist customs house in Paldiski, Mere 10: home cooking, an exhibition, tours of the Pakri Peninsula and a museum shop.",
+    "restaurant": "Peetri Toll restaurant in Paldiski: hearty home cooking under the historic vaults of the tsarist customs house, halls for celebrations and table booking.",
+    "menu": "The menu of Tavern Peetri Toll in Paldiski: traditional fare and favourite home-cooked dishes with prices and portions, marked for vegetarians and gluten-free diets.",
+    "lunch": "Daytime fare at Peetri Toll, Paldiski: a new soup and main course every weekday. The week’s menu with prices and pre-ordering for today and tomorrow.",
+    "banquet": "Banquets and parties at Peetri Toll, Paldiski: a hall in the tsarist customs house, a banquet menu and a price calculator. Send a request and we will contact you.",
+    "group": "Lunches for tour groups at Peetri Toll, Paldiski: set lunches priced per person and a request form for tour organisers.",
+    "museum": "A museum of living history in Paldiski: an exhibition in the tsarist customs house, exhibits from three centuries, archives, books by local authors and events.",
+    "services": "Tours of Paldiski and the Pakri Peninsula: tour programmes, an audio guide, local guides and radio guides for groups.",
+    "excursions": "Tour programmes in Paldiski and on the Pakri Peninsula: duration, prices, languages and guides. Book a tour for your group.",
+    "audioguide": "An audio-guided tour of Paldiski: explore at your own pace with recordings on your phone. How it works and extracts from the recordings.",
+    "about": "About Tavern Peetri Toll: a family business, the history of the old tsarist customs house and the seaport town of Paldiski, news and partners.",
+    "news": "What’s new at the tavern, the museum and in Paldiski: Peetri Toll news by topic.",
+    "events": "Concerts, talks, tours and festivities in the old customs house in Paldiski: Peetri Toll’s events calendar and registration.",
+    "contacts": "Peetri Toll contacts: Paldiski, Mere 10. Opening hours, phone, how to get here and a message form.",
+    "shop": "The Peetri Toll museum shop: books from our publishing house, including PDFs, and rare antiques. Order online, collect in Paldiski or have it delivered."
   }
 }

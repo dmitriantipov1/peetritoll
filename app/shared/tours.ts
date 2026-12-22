@@ -1,7 +1,7 @@
 // Экскурсионные программы — «Наши экскурсионные программы» на странице «Экскурсии и поездки»
 // (20.11.2026): карточки ведутся в админке, потому что цены, гиды и языки меняются.
 // У программы на каждом языке — название, описание, длительность и условия; общее — цена
-// (за группу или с человека), минимум человек, гид, языки, фото. Одна схема zod на сервер и форму.
+// (за группу или с человека), минимум человек, языки, фото. Гид — на каждом языке (22.12.2026). Одна схема zod на сервер и форму.
 import { z } from 'zod'
 import { contentLocales } from './locales'
 import type { Localized } from './menu'
@@ -33,8 +33,6 @@ export interface AdminTour {
   priceUnit: TourPriceUnit
   /** «Группа от 12 человек»; null — без ограничения */
   minPeople: number | null
-  /** Имя гида как на сайте; пусто — строки «Гид» нет */
-  guide: string
   languages: TourLanguage[]
   photo: MediaImage | null
   /** Картинка из public/images — у программ, заведённых до загрузки фото */
@@ -45,6 +43,8 @@ export interface AdminTour {
   durations: Localized<string>
   /** «по предварительному заказу · для групп и индивидуальных гостей» */
   terms: Localized<string>
+  /** Имя гида на каждом языке («Елена Малютина», «Jelena Maljutina»); пусто — строки «Гид» нет */
+  guides: Localized<string>
 }
 
 /** Программа для формы заявки и снимка в ней: название на всех языках, что есть */
@@ -68,15 +68,18 @@ export const tourInputSchema = z
     priceCents: z.number().int().min(0).max(1_000_000),
     priceUnit: z.enum(tourPriceUnits),
     minPeople: z.number().int().min(1, 'Минимум — от 1 человека').max(1000).nullable(),
-    guide: z.string().trim().max(100),
     languages: z.array(z.enum(tourLanguages)).max(tourLanguages.length),
     photoId: z.uuid().nullable(),
     // Старую картинку из public/images можно только оставить или убрать; новое фото — загрузкой
-    legacyPhoto: z.string().regex(/^\/images\/[\w.-]+$/).nullable(),
+    legacyPhoto: z
+      .string()
+      .regex(/^\/images\/[\w.-]+$/)
+      .nullable(),
     titles: texts(150),
     texts: texts(2000),
     durations: texts(60),
     terms: texts(200),
+    guides: texts(100),
   })
   .refine((t) => Object.values(t.titles).some(Boolean), {
     message: 'Нужно название хотя бы на одном языке',

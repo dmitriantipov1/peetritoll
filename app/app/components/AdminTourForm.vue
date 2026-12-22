@@ -29,7 +29,7 @@ const tour = computed(() =>
   props.tourId === null ? null : (props.tours.find((t) => t.id === props.tourId) ?? null),
 )
 
-type TextKey = 'titles' | 'texts' | 'durations' | 'terms'
+type TextKey = 'titles' | 'texts' | 'durations' | 'terms' | 'guides'
 const texts = (key: TextKey) =>
   Object.fromEntries(contentLocales.map((l) => [l, tour.value?.[key][l] ?? ''])) as Record<
     ContentLocale,
@@ -41,10 +41,10 @@ const form = reactive({
   texts: texts('texts'),
   durations: texts('durations'),
   terms: texts('terms'),
+  guides: texts('guides'),
   price: tour.value ? formatPrice(tour.value.priceCents).replace(' €', '') : '',
   priceUnit: (tour.value?.priceUnit ?? 'group') as TourPriceUnit,
   minPeople: (tour.value?.minPeople ?? null) as number | null,
-  guide: tour.value?.guide ?? '',
   languages: [...(tour.value?.languages ?? [])] as TourLanguage[],
   photo: (tour.value?.photo ?? null) as MediaImage | null,
   legacyPhoto: tour.value?.legacyPhoto ?? null,
@@ -68,13 +68,14 @@ async function save() {
     return
   }
   const pick = (values: Record<ContentLocale, string>) =>
-    Object.fromEntries(contentLocales.filter((l) => values[l].trim()).map((l) => [l, values[l].trim()]))
+    Object.fromEntries(
+      contentLocales.filter((l) => values[l].trim()).map((l) => [l, values[l].trim()]),
+    )
   const body = {
     isVisible: form.isVisible,
     priceCents,
     priceUnit: form.priceUnit,
     minPeople: form.minPeople || null,
-    guide: form.guide.trim(),
     // В порядке списка, а не в порядке нажатия
     languages: tourLanguages.filter((l) => form.languages.includes(l)),
     photoId: form.photo?.id ?? null,
@@ -83,6 +84,7 @@ async function save() {
     texts: pick(form.texts),
     durations: pick(form.durations),
     terms: pick(form.terms),
+    guides: pick(form.guides),
   }
   saving.value = true
   try {
@@ -200,6 +202,20 @@ async function remove() {
                   В карточке — после цены: «60 минут · 50 € за группу · по предварительному заказу»
                 </span>
               </div>
+              <div class="field">
+                <label for="t-guide">Гид ({{ lang.toUpperCase() }})</label>
+                <input
+                  id="t-guide"
+                  v-model="form.guides[lang]"
+                  type="text"
+                  maxlength="100"
+                  :placeholder="lang === 'ru' ? 'Елена Малютина' : 'Jelena Maljutina'"
+                  aria-describedby="t-guide-hint"
+                />
+                <span id="t-guide-hint" class="adm-note">
+                  Пусто — строки «Гид» в карточке на этом языке нет
+                </span>
+              </div>
             </div>
             <p v-if="missingText.length" class="adm-note adm-danger" style="margin-top: 10px">
               Нет описания на {{ missingText.map((l) => l.toUpperCase()).join(', ') }} — карточка
@@ -221,7 +237,7 @@ async function remove() {
           </section>
         </div>
 
-        <aside class="adm-stack" aria-label="Цена, гид и публикация">
+        <aside class="adm-stack" aria-label="Цена, языки и публикация">
           <section class="adm-panel" aria-labelledby="p-price">
             <h2 id="p-price" class="adm-panel__title" style="margin-bottom: 14px">Цена</h2>
             <div class="adm-stack" style="gap: 16px">
@@ -263,22 +279,12 @@ async function remove() {
           </section>
 
           <section class="adm-panel" aria-labelledby="p-guide">
-            <h2 id="p-guide" class="adm-panel__title" style="margin-bottom: 14px">Гид и языки</h2>
+            <h2 id="p-guide" class="adm-panel__title" style="margin-bottom: 14px">
+              Языки программы
+            </h2>
             <div class="adm-stack" style="gap: 16px">
-              <div class="field">
-                <label for="t-guide">Гид</label>
-                <input
-                  id="t-guide"
-                  v-model="form.guide"
-                  type="text"
-                  maxlength="100"
-                  placeholder="Елена Малютина"
-                  aria-describedby="t-guide-hint"
-                />
-                <span id="t-guide-hint" class="adm-note">Пусто — строки «Гид» в карточке нет</span>
-              </div>
               <fieldset style="border: 0; padding: 0; margin: 0">
-                <legend class="adm-legend-title">Языки программы</legend>
+                <legend class="adm-legend-title">Проводится на языках</legend>
                 <label
                   v-for="(l, i) in tourLanguages"
                   :key="l"

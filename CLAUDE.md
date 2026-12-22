@@ -218,5 +218,4 @@ app/            приложение на Nuxt (этап 1+), свои зави�
 
 ## Известные несоответствия
 
-- В SumUp у «Kodulinn Paldiski» указан русский язык, хотя книга на эстонском.
-- В футере TripAdvisor и Foursquare ведут на «#» — адресов пока нет. Facebook настоящий: https://www.facebook.com/TavernPeetriToll.
+- В футере Foursquare ведёт на «#» — адреса пока нет. TripAdvisor (22.12.2026) и Facebook настоящие: https://www.facebook.com/TavernPeetriToll.

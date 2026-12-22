@@ -30,10 +30,12 @@ export const tours = pgTable(
     priceUnit: text('price_unit').$type<TourPriceUnit>().notNull().default('group'),
     // «Группа от 12 человек»; null — без ограничения
     minPeople: integer('min_people'),
-    // Имя гида как на сайте — одно на все языки; пусто — строки «Гид» нет
-    guide: text('guide').notNull().default(''),
     // На каких языках проводится
-    languages: text('languages').array().$type<TourLanguage[]>().notNull().default(sql`'{}'::text[]`),
+    languages: text('languages')
+      .array()
+      .$type<TourLanguage[]>()
+      .notNull()
+      .default(sql`'{}'::text[]`),
     photoId: uuid('photo_id').references(() => media.id, { onDelete: 'set null' }),
     // Картинка из public/images — у программ, заведённых до загрузки фото (как legacy у блюд)
     legacyPhoto: text('legacy_photo'),
@@ -61,6 +63,8 @@ export const tourTranslations = pgTable(
     locale: text('locale').$type<ContentLocale>().notNull(),
     title: text('title').notNull(),
     text: text('text'),
+    // Имя гида на этом языке (22.12.2026: было одно на все языки); пусто — строки «Гид» нет
+    guide: text('guide'),
     // «20 минут», «1,5–2 часа»
     duration: text('duration'),
     // «по предварительному заказу · для групп и индивидуальных гостей»

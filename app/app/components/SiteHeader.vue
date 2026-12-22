@@ -80,7 +80,8 @@ const subMenus = computed<Record<string, SubItem[]>>(() => ({
     to: localePath(`/${key}`),
     label: t(`nav.sub.${key}.title`),
     // Подпись «Основное меню» есть только там, где название образное (по-русски)
-    note: te(`nav.sub.${key}.note`) ? t(`nav.sub.${key}.note`) : '',
+    // te() без языка находит строку и в запасном русском — проверяем именно язык страницы
+    note: te(`nav.sub.${key}.note`, locale.value) ? t(`nav.sub.${key}.note`) : '',
     page: key,
   })),
   museum: [
