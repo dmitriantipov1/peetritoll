@@ -893,6 +893,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .footer__contacts a:hover { color: var(--c-gold); }
 
 .footer__bottom { border-top: 1px solid rgba(217,206,187,.15); font-size: 14px; }
+.footer__seller { display: inline-block; margin-top: 4px; font-size: 13px; opacity: .7; }
 
 .footer__bottom-inner {
   display: flex;
