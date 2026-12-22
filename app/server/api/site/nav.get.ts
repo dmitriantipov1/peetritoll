@@ -2,7 +2,8 @@
 // «О нас» и «Услуги» (20.11.2026) не было ссылок на выключенные: новости, Pakri Express, аудиогид
 // (он часть «Экскурсий и поездок»). Меню и бронь стола — для разметки ресторана (8.8).
 // «Музей» (12.12.2026): есть ли на его странице мероприятия и авторы на этом языке.
-// «Ресторан» и «Магазин» (14.12.2026): есть ли галерея; категории магазина, где есть товары на этом языке
+// «Ресторан» и «Магазин» (14.12.2026): есть ли галерея; категории магазина, где есть товары на этом языке.
+// Выключенного раздела нет и в верхнем меню (22.12.2026): ресторан, музей, услуги, магазин, страницы меню
 import { eq } from 'drizzle-orm'
 import { isContentLocale } from '#shared/locales'
 import { galleryPhotos } from '../../db/schema'
@@ -14,6 +15,11 @@ export default defineEventHandler(async (event) => {
   const shown = (key: keyof typeof sections) =>
     sections[key].enabled && sections[key].locales[locale]
   return {
+    restaurant: shown('restaurant'),
+    museum: shown('museum'),
+    shop: shown('shop'),
+    banquet: shown('banquet'),
+    group: shown('group'),
     news: shown('news'),
     services: shown('services'),
     pakri: shown('pakri'),

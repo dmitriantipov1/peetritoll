@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { SiteNav } from '~/composables/useSiteNav'
 // Шапка сайта: логотип, меню, переключатель языков, бургер на узких экранах.
 // Разметка и классы — из прототипа (index.html), поведение бургера и выпадающих списков — из js/main.js.
 
@@ -12,18 +13,28 @@ const switchLocalePath = useSwitchLocalePath()
 // разделы его страницы, без мероприятий и авторов, если на этом языке их там нет; у «Ресторана», «Контактов»
 // и «Магазина» (14.12.2026) — разделы страниц и категории магазина. Название пункта — ссылка на страницу,
 // список открывает стрелка рядом (на компьютере — и наведение)
-const items = computed(() =>
-  ['about', 'restaurant', 'menu', 'museum', 'services', 'contacts', 'shop'].map((key) => ({
-    key,
-    to: localePath(`/${key}`),
-    label: t(`nav.${key}`),
-  })),
-)
-
-// Какие разделы включены — чтобы не было ссылок на выключенные новости и Pakri Express
+// Какие разделы включены — чтобы не было ссылок на выключенные (22.12.2026: и пунктов верхнего меню).
+// Пока ответа нет — показываем всё, как раньше
 const { data: shown } = useSiteNav()
+const on = (key: keyof SiteNav) => shown.value?.[key] !== false
 
 const menuPages = ['menu', 'banquet', 'group'] as const
+/** Страницы меню, которые включены: «Меню» ведёт на первую, нет ни одной — пункта нет */
+const menuShown = computed(() => menuPages.filter((key) => on(key)))
+
+const items = computed(() =>
+  ['about', 'restaurant', 'menu', 'museum', 'services', 'contacts', 'shop']
+    .filter((key) =>
+      key === 'menu'
+        ? menuShown.value.length > 0
+        : !['restaurant', 'museum', 'services', 'shop'].includes(key) || on(key as keyof SiteNav),
+    )
+    .map((key) => ({
+      key,
+      to: localePath(`/${key === 'menu' ? menuShown.value[0] : key}`),
+      label: t(`nav.${key}`),
+    })),
+)
 interface SubItem {
   key: string
   to: string
@@ -64,7 +75,7 @@ const subMenus = computed<Record<string, SubItem[]>>(() => ({
   ]
     .filter((i) => !!i)
     .map((i) => ({ ...i, label: t(`nav.sub.about.${i.key}`) })),
-  menu: menuPages.map((key) => ({
+  menu: menuShown.value.map((key) => ({
     key,
     to: localePath(`/${key}`),
     label: t(`nav.sub.${key}.title`),
@@ -76,7 +87,10 @@ const subMenus = computed<Record<string, SubItem[]>>(() => ({
     { key: 'exhibition', to: localePath('/museum'), page: 'museum' },
     { key: 'exhibits', to: `${localePath('/museum')}#eksponaty` },
     { key: 'visit', to: `${localePath('/museum')}#vizit` },
-    shown.value?.events !== false && { key: 'events', to: `${localePath('/museum')}#meropriyatiya` },
+    shown.value?.events !== false && {
+      key: 'events',
+      to: `${localePath('/museum')}#meropriyatiya`,
+    },
     { key: 'archives', to: `${localePath('/museum')}#arhivy` },
     { key: 'books', to: `${localePath('/museum')}#knigi` },
     shown.value?.authors !== false && { key: 'authors', to: `${localePath('/museum')}#avtory` },

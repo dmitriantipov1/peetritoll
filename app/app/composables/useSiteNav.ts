@@ -1,5 +1,11 @@
 // Какие разделы показаны на языке страницы — одним запросом на шапку и разметку ресторана (общий ключ)
 export interface SiteNav {
+  /** Разделы верхнего меню (22.12.2026): выключен — пункта нет */
+  restaurant: boolean
+  museum: boolean
+  shop: boolean
+  banquet: boolean
+  group: boolean
   news: boolean
   services: boolean
   pakri: boolean

@@ -118,11 +118,19 @@ const tracks = (b: SiteAuthorBlock): VideoTrack[] =>
           :title="b.title"
           :long="b.title.length > 36"
           :mid="b.title.length > 22 && b.title.length <= 36"
+          :more="
+            b.kind === 'books'
+              ? { to: localePath('/shop') + '#books', label: t('home.shop.allBooks') }
+              : undefined
+          "
         />
 
-        <!-- Вводный текст над картинами, афишами, карточками и отзывами (14.12.2026) -->
+        <!-- Вводный текст над картинами, афишами, карточками и отзывами (14.12.2026);
+             над книгами — только заголовок (22.12.2026, страница Лаана) -->
         <div
-          v-if="['works', 'shows', 'cards', 'reviews'].includes(b.kind) && (b.lead || b.text)"
+          v-if="
+            ['works', 'shows', 'cards', 'reviews', 'books'].includes(b.kind) && (b.lead || b.text)
+          "
           class="intro intro--single intro--wide"
         >
           <h3 v-if="b.lead" class="intro__title">{{ b.lead }}</h3>

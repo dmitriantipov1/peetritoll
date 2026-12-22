@@ -638,6 +638,16 @@ const title = computed(() => form.name.ru || form.name.et || form.name.en || 'Н
                     </div>
                   </div>
 
+                  <!-- Над книгами — только заголовок, без текста (22.12.2026) -->
+                  <div v-if="!hasText(b.kind)" class="field">
+                    <label :for="`b-${b.uid}-lead`">Заголовок над книгами — по желанию</label>
+                    <input
+                      :id="`b-${b.uid}-lead`"
+                      v-model="b.lead[lang]"
+                      type="text"
+                      maxlength="200"
+                    />
+                  </div>
                   <template v-if="hasText(b.kind)">
                     <div class="field">
                       <label :for="`b-${b.uid}-lead`">Заголовок над текстом</label>
