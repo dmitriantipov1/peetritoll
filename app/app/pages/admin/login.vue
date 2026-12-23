@@ -6,7 +6,7 @@ import type { AdminUser } from '#shared/admin-user'
 definePageMeta({ layout: false })
 defineI18nRoute(false)
 useHead({
-  title: 'Вход — админка Peetri Toll',
+  title: 'Вход — Peetri Toll',
   htmlAttrs: { lang: 'ru' },
   bodyAttrs: { class: 'adm-body' },
   meta: [{ name: 'viewport', content: 'width=1280' }],
@@ -45,12 +45,11 @@ async function submit() {
     <div class="adm-login__box">
       <NuxtLink class="adm-login__brand" to="/" aria-label="Peetri Toll — на сайт">
         <img src="/images/logo.svg" alt="Peetri Toll" width="109" height="57" />
-        <span>Админка</span>
       </NuxtLink>
 
       <div class="adm-login__card">
-        <h1 class="adm-login__title">Вход для сотрудников</h1>
-        <p class="adm-login__lead">Учётные записи заводит владелец в разделе «Сотрудники».</p>
+        <!-- Заголовок — только для чтения с экрана: лишние надписи на входе убраны (22.12.2026) -->
+        <h1 class="visually-hidden">Вход</h1>
 
         <form class="adm-login__form" @submit.prevent="submit">
           <p v-if="error" class="adm-alert" role="alert">{{ error }}</p>
@@ -82,14 +81,8 @@ async function submit() {
           <button class="btn btn--solid" type="submit" :disabled="sending">
             {{ sending ? 'Входим…' : 'Войти' }}
           </button>
-          <!-- Ссылку для нового пароля пришлём письмом, когда подключим почту (срез «Заявки и лиды») -->
-          <p class="adm-note">Забыли пароль? Владелец выдаст ссылку для нового.</p>
         </form>
       </div>
-
-      <p class="adm-login__foot">
-        Это закрытый раздел, в поиске не показывается. <NuxtLink to="/">Вернуться на сайт</NuxtLink>
-      </p>
     </div>
   </main>
 </template>

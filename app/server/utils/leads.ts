@@ -359,7 +359,7 @@ export async function saveLead(id: number, input: LeadInput) {
           ? {
               marketing: 'no' as const,
               marketingAt: new Date(),
-              marketingSource: 'отписан в админке',
+              marketingSource: 'отписан сотрудником',
             }
           : {}),
       })

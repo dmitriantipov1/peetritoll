@@ -9,7 +9,7 @@ import type { PasswordLinkInfo } from '#shared/staff'
 definePageMeta({ layout: false })
 defineI18nRoute(false)
 useHead({
-  title: 'Пароль — админка Peetri Toll',
+  title: 'Пароль — Peetri Toll',
   htmlAttrs: { lang: 'ru' },
   bodyAttrs: { class: 'adm-body' },
   // Ключ ссылки не должен уходить на чужие сайты в Referer
@@ -63,7 +63,6 @@ async function submit() {
     <div class="adm-login__box">
       <NuxtLink class="adm-login__brand" to="/" aria-label="Peetri Toll — на сайт">
         <img src="/images/logo.svg" alt="Peetri Toll" width="109" height="57" />
-        <span>Админка</span>
       </NuxtLink>
 
       <div class="adm-login__card">
@@ -73,8 +72,8 @@ async function submit() {
           </h1>
           <p class="adm-login__lead">
             {{ info.name }},
-            {{ info.kind === 'invite' ? 'придумайте пароль' : 'задайте новый пароль' }} для входа в
-            админку. Почта для входа — <b>{{ info.email }}</b
+            {{ info.kind === 'invite' ? 'придумайте пароль' : 'задайте новый пароль' }} для входа.
+            Почта для входа — <b>{{ info.email }}</b
             >.
           </p>
 

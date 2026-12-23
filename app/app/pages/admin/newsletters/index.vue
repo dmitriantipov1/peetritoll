@@ -12,7 +12,7 @@ import {
 
 definePageMeta({ layout: 'admin', access: ['newsletter'] })
 defineI18nRoute(false)
-useHead({ title: 'Рассылка — админка Peetri Toll' })
+useHead({ title: 'Рассылка — Peetri Toll' })
 
 const { can } = useAdminUser()
 const canEdit = computed(() => can('newsletter', 'edit'))

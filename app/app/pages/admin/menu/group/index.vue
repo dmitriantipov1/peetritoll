@@ -13,7 +13,7 @@ import { formatPrice } from '#shared/money'
 
 definePageMeta({ layout: 'admin', access: ['menu'] })
 defineI18nRoute(false)
-useHead({ title: 'Групповое меню — админка Peetri Toll' })
+useHead({ title: 'Групповое меню — Peetri Toll' })
 
 const { can } = useAdminUser()
 const canEdit = computed(() => can('menu', 'edit'))

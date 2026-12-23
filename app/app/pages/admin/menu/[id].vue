@@ -19,7 +19,7 @@ const error = computed(() => dishError.value ?? menuError.value)
 
 useHead({
   title: () =>
-    `${dish.value?.translations.ru?.name ?? dish.value?.translations.et?.name ?? 'Блюдо'} — админка Peetri Toll`,
+    `${dish.value?.translations.ru?.name ?? dish.value?.translations.et?.name ?? 'Блюдо'} — Peetri Toll`,
 })
 
 const saved = ref(false)

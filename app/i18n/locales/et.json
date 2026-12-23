@@ -58,7 +58,7 @@
       },
       "services": {
         "all": "Kõik teenused",
-        "tours": "Ekskursiooniprogrammid",
+        "tours": "Ekskursioonid",
         "guides": "Kohalikud giidid",
         "audioguide": "Audiogiid",
         "radio": "Raadiogiidid",
@@ -754,22 +754,26 @@
     }
   },
   "services": {
-    "title": "Ekskursioonid ja sõidud",
-    "heroLead": "Pakri poolsaar on täis saladusi: Peetri-aegsetest kindlustustest paekaldani",
+    "title": "Turismiteenused",
+    "heroLead": "Vana kõrtsi ajaloost Pakri tuletornini: autoriprogrammid, relvad, retroauto, audio- ja raadiogiidid.",
     "order": "Telli",
     "tours": {
-      "crumb": "Meie meeskonna programmid",
-      "title": "Meie ekskursiooniprogrammid",
+      "crumb": "Paketid ja ekskursioonid",
+      "title": "Meie turismiprogrammid",
       "lead": "Avastage Paldiski ja Pakri poolsaar koos meiega",
       "text": "Ajaloolised ekskursioonid vanas tollimajas ja külmrelvade näitusel, autorituurid mööda Paldiskit ja Pakri poolsaart, valmispaketid koos kostitusega ja eriprogrammid koolilastele.",
-      "guide": "Giid",
-      "langs": "Keeled",
       "unit": {
         "group": "grupi kohta",
         "person": "inimese kohta"
       },
       "minPeople": "grupp alates {n} inimesest",
-      "all": "Kõik programmid ja tellimine"
+      "all": "Kõik programmid",
+      "photoAlt": "Baltiski sadam — vana gravüür",
+      "quote": "Kogu Paldiski ajalugu 30 minutiga",
+      "duration": "Kestus",
+      "price": "Hind",
+      "langs": "Keeled",
+      "guide": "Giid"
     },
     "guides": {
       "crumb": "Linna ajaloo tundjad",
@@ -867,9 +871,8 @@
       "crumb": "Reisi planeerimine",
       "title": "Jäta päring",
       "lead": "Plaanite külastust või ekskursiooni?",
-      "text": "Valige huvipakkuv variant ja saatke päring. Aitame ekskursiooni mugavalt teie plaanidesse sobitada, ühendada selle lõunaga ja anname nõu, kuidas reisi kõige paremini planeerida.",
-      "quote1": "Kingime teile päeva täis avastusi,",
-      "quote2": "põnevaid lugusid ja eredaid elamusi"
+      "text": "Valige huvipakkuv variant ja saatke eeltellimuse päring. Anname nõu, kuidas ekskursiooni mugavalt teie plaanidesse sobitada, lõunaga ühendada ja reisi kõige paremini planeerida.",
+      "quote": "Avastuste, põnevate lugude ja eredate elamuste aeg."
     },
     "topics": {
       "guide": "Tuur kohaliku giidiga",
@@ -886,7 +889,7 @@
       "doneTitle": "Päring on vastu võetud",
       "doneText": "Võtame teiega ühendust, et üksikasjad läbi arutada ja kinnitada. Päringu number on {id}.",
       "again": "Uus päring",
-      "programs": "Ekskursiooniprogrammid",
+      "programs": "Ekskursioonid",
       "date": "Soovitud kuupäev (kui teada)"
     }
   },
@@ -1329,7 +1332,7 @@
     "carDist": "15,3 km"
   },
   "excursions": {
-    "title": "Ekskursiooniprogrammid",
+    "title": "Ekskursioonid",
     "empty": "Programmid lisanduvad peagi — seni helistage või kirjutage meile ja leiame sobiva ekskursiooni."
   },
   "download": {

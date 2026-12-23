@@ -7,7 +7,7 @@ import { staffStatus, type AdminStaffRow } from '#shared/staff'
 
 definePageMeta({ layout: 'admin', access: ['staff'] })
 defineI18nRoute(false)
-useHead({ title: 'Сотрудники — админка Peetri Toll' })
+useHead({ title: 'Сотрудники — Peetri Toll' })
 
 const { can } = useAdminUser()
 const canEdit = computed(() => can('staff', 'edit'))

@@ -4,7 +4,7 @@ import type { AdminGroupMenus } from '#shared/group-menus'
 
 definePageMeta({ layout: 'admin', access: ['menu'] })
 defineI18nRoute(false)
-useHead({ title: 'Новый обед — Групповое меню — админка Peetri Toll' })
+useHead({ title: 'Новый обед — Групповое меню — Peetri Toll' })
 
 const { can } = useAdminUser()
 if (!can('menu', 'edit')) await navigateTo('/admin/menu/group', { replace: true })

@@ -58,7 +58,7 @@
       },
       "services": {
         "all": "All services",
-        "tours": "Tour programmes",
+        "tours": "Tours",
         "guides": "Local guides",
         "audioguide": "Audio guide",
         "radio": "Radio guides",
@@ -754,22 +754,26 @@
     }
   },
   "services": {
-    "title": "Tours and Trips",
-    "heroLead": "The Pakri Peninsula is full of secrets: from Peter the Great’s fortifications to limestone cliffs",
+    "title": "Tourist Services",
+    "heroLead": "From the history of the old tavern to the Pakri lighthouse: original programmes, weapons, a retro car, audio and radio guides.",
     "order": "Book",
     "tours": {
-      "crumb": "Programmes by our team",
-      "title": "Our tour programmes",
+      "crumb": "Packages and tours",
+      "title": "Our tourist programmes",
       "lead": "Discover Paldiski and the Pakri Peninsula with us",
       "text": "History tours of the old customs house and the edged-weapons exhibition, original tours of Paldiski and the Pakri Peninsula, ready-made packages with refreshments and special programmes for schoolchildren.",
-      "guide": "Guide",
-      "langs": "Languages",
       "unit": {
         "group": "per group",
         "person": "per person"
       },
       "minPeople": "groups of {n} or more",
-      "all": "All programmes and booking"
+      "all": "All programmes",
+      "photoAlt": "Baltic Port — an old engraving",
+      "quote": "The whole history of Paldiski in 30 minutes",
+      "duration": "Duration",
+      "price": "Price",
+      "langs": "Languages",
+      "guide": "Guide"
     },
     "guides": {
       "crumb": "Experts in local history",
@@ -867,9 +871,8 @@
       "crumb": "Planning your trip",
       "title": "Send a request",
       "lead": "Planning a visit or a tour?",
-      "text": "Choose the option you are interested in and send a request. We will help fit the tour into your plans, combine it with lunch and advise you on how best to plan your trip.",
-      "quote1": "We will give you a day full of discoveries,",
-      "quote2": "fascinating stories and vivid impressions"
+      "text": "Choose the option you are interested in and send a pre-booking request. We will advise you on how to fit the tour into your plans, combine it with lunch and plan your trip in the best possible way.",
+      "quote": "A time of discoveries, fascinating stories and vivid impressions."
     },
     "topics": {
       "guide": "Tour with a local guide",
@@ -886,7 +889,7 @@
       "doneTitle": "Request received",
       "doneText": "We will contact you to discuss the details and confirm. Your request number is {id}.",
       "again": "New request",
-      "programs": "Tour programmes",
+      "programs": "Tours",
       "date": "Preferred date (if known)"
     }
   },
@@ -1329,7 +1332,7 @@
     "carDist": "15.3 km"
   },
   "excursions": {
-    "title": "Tour Programmes",
+    "title": "Tours",
     "empty": "Programmes are coming soon — in the meantime, call or write to us and we will find a tour for you."
   },
   "download": {

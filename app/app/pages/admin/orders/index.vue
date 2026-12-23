@@ -15,7 +15,7 @@ import {
 
 definePageMeta({ layout: 'admin', access: ['orders'] })
 defineI18nRoute(false)
-useHead({ title: 'Заказы — админка Peetri Toll' })
+useHead({ title: 'Заказы — Peetri Toll' })
 
 const { data: list, error } = await useFetch<AdminOrderRow[]>('/api/admin/orders')
 const rows = computed(() => list.value ?? [])

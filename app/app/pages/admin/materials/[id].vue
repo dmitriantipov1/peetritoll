@@ -14,7 +14,7 @@ const { data: material, error } = await useFetch<AdminMaterial>(
 
 useHead({
   title: () =>
-    `${material.value?.translations.ru?.title ?? material.value?.translations.et?.title ?? 'Материал'} — админка Peetri Toll`,
+    `${material.value?.translations.ru?.title ?? material.value?.translations.et?.title ?? 'Материал'} — Peetri Toll`,
 })
 
 const saved = ref(false)

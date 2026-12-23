@@ -169,11 +169,11 @@ npm run dev
 ## Экскурсионные программы
 
 - `tours` и `tour_translations` (`server/db/schema/tours.ts`, миграция 0023 — с пятью программами
-  заказчицы); типы и проверка — `shared/tours.ts`, сервер — `server/utils/tours.ts`
+  заказчицы); типы и проверка — `shared/tours.ts`, сервер — `server/utils/tours.ts`;
 - API админки: `GET`/`POST /api/admin/tours`, `PUT`/`DELETE /api/admin/tours/:id`,
   `PATCH …/:id/visibility`, `PUT /api/admin/tours/order`; право «Экскурсионные программы» (`tours`)
 - на сайт — в `GET /api/site/services` (`tours`: «на сайте», в порядке админки, тексты на языке страницы):
-  карточки и заявка — `/excursions` (`pages/excursions.vue`), на «Услугах» — короткий список; подписи — `useTourText`
+  карточки и заявка — `/excursions` (`pages/excursions.vue`), на «Услугах» — постоянный текст с фото и кнопкой (23.12.2026); подписи — `useTourText`
 - заявка «Экскурсия»: тема `program` + `programId`; в заявке программа снимком (`details.program`),
   её можно переименовать или удалить. Старые темы `exhibition`, `secrets` — только для показа старых заявок
 

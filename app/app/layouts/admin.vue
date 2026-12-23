@@ -57,12 +57,11 @@ function countLabel(key: CountKey | undefined): string {
 <template>
   <div class="adm">
     <aside class="adm-side">
-      <NuxtLink class="adm-side__brand" to="/admin" aria-label="Админка Peetri Toll — главная">
+      <NuxtLink class="adm-side__brand" to="/admin" aria-label="Peetri Toll — главная">
         <img src="/images/logo.svg" alt="" width="109" height="57" />
-        <span>Админка</span>
       </NuxtLink>
 
-      <nav class="adm-nav" aria-label="Разделы админки">
+      <nav class="adm-nav" aria-label="Разделы">
         <div v-for="group in nav" :key="group.title" class="adm-nav__group">
           <p class="adm-nav__title">{{ group.title }}</p>
           <ul>

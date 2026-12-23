@@ -4,7 +4,7 @@ import type { AdminNewsletter, NewsletterAudience } from '#shared/newsletters'
 
 definePageMeta({ layout: 'admin', access: ['newsletter'] })
 defineI18nRoute(false)
-useHead({ title: 'Письмо — Рассылка — админка Peetri Toll' })
+useHead({ title: 'Письмо — Рассылка — Peetri Toll' })
 
 const route = useRoute()
 const { data, error, refresh } = await useFetch<{

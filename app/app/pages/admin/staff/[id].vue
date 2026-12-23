@@ -10,7 +10,7 @@ const { data: staff, error } = await useFetch<AdminStaff>(
   () => `/api/admin/staff/${route.params.id}`,
 )
 
-useHead({ title: () => `${staff.value?.name ?? 'Сотрудник'} — админка Peetri Toll` })
+useHead({ title: () => `${staff.value?.name ?? 'Сотрудник'} — Peetri Toll` })
 
 const saved = ref(false)
 function onSaved(value: AdminStaff) {

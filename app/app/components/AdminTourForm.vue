@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Экскурсионная программа (20.11.2026): название, описание, длительность и условия на трёх
+// Экскурсионная программа (20.11.2026): название, описание и длительность на трёх
 // языках; цена за группу или с человека, минимум человек, гид, языки, фото, «на сайте».
 // Новая (tourId = null) или существующая. Список — pages/admin/tours/index.vue
 import {
@@ -29,7 +29,7 @@ const tour = computed(() =>
   props.tourId === null ? null : (props.tours.find((t) => t.id === props.tourId) ?? null),
 )
 
-type TextKey = 'titles' | 'texts' | 'durations' | 'terms' | 'guides'
+type TextKey = 'titles' | 'texts' | 'durations' | 'guides'
 const texts = (key: TextKey) =>
   Object.fromEntries(contentLocales.map((l) => [l, tour.value?.[key][l] ?? ''])) as Record<
     ContentLocale,
@@ -40,7 +40,6 @@ const form = reactive({
   titles: texts('titles'),
   texts: texts('texts'),
   durations: texts('durations'),
-  terms: texts('terms'),
   guides: texts('guides'),
   price: tour.value ? formatPrice(tour.value.priceCents).replace(' €', '') : '',
   priceUnit: (tour.value?.priceUnit ?? 'group') as TourPriceUnit,
@@ -83,7 +82,6 @@ async function save() {
     titles: pick(form.titles),
     texts: pick(form.texts),
     durations: pick(form.durations),
-    terms: pick(form.terms),
     guides: pick(form.guides),
   }
   saving.value = true
@@ -187,20 +185,6 @@ async function remove() {
                   maxlength="60"
                   placeholder="60 минут"
                 />
-              </div>
-              <div class="field">
-                <label for="t-terms">Условия ({{ lang.toUpperCase() }})</label>
-                <input
-                  id="t-terms"
-                  v-model="form.terms[lang]"
-                  type="text"
-                  maxlength="200"
-                  placeholder="по предварительному заказу"
-                  aria-describedby="t-terms-hint"
-                />
-                <span id="t-terms-hint" class="adm-note">
-                  В карточке — после цены: «60 минут · 50 € за группу · по предварительному заказу»
-                </span>
               </div>
               <div class="field">
                 <label for="t-guide">Гид ({{ lang.toUpperCase() }})</label>

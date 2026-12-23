@@ -1,6 +1,6 @@
-// Экскурсионные программы — «Наши экскурсионные программы» на странице «Экскурсии и поездки»
+// Экскурсионные программы — карточки на странице «Экскурсии»
 // (20.11.2026): карточки ведутся в админке, потому что цены, гиды и языки меняются.
-// У программы на каждом языке — название, описание, длительность и условия; общее — цена
+// У программы на каждом языке — название, описание, длительность; общее — цена
 // (за группу или с человека), минимум человек, языки, фото. Гид — на каждом языке (22.12.2026). Одна схема zod на сервер и форму.
 import { z } from 'zod'
 import { contentLocales } from './locales'
@@ -41,8 +41,6 @@ export interface AdminTour {
   texts: Localized<string>
   /** «20 минут», «1,5–2 часа» */
   durations: Localized<string>
-  /** «по предварительному заказу · для групп и индивидуальных гостей» */
-  terms: Localized<string>
   /** Имя гида на каждом языке («Елена Малютина», «Jelena Maljutina»); пусто — строки «Гид» нет */
   guides: Localized<string>
 }
@@ -78,7 +76,6 @@ export const tourInputSchema = z
     titles: texts(150),
     texts: texts(2000),
     durations: texts(60),
-    terms: texts(200),
     guides: texts(100),
   })
   .refine((t) => Object.values(t.titles).some(Boolean), {
@@ -89,13 +86,12 @@ export type TourInput = z.infer<typeof tourInputSchema>
 
 // ---------- Сайт ----------
 
-/** Программа на странице «Экскурсии и поездки»: тексты уже на языке страницы (иначе эстонский) */
+/** Программа на странице «Экскурсии»: тексты уже на языке страницы (иначе эстонский) */
 export interface SiteTour {
   id: number
   title: string
   text: string
   duration: string
-  terms: string
   priceCents: number
   priceUnit: TourPriceUnit
   minPeople: number | null

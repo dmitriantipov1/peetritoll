@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// Экскурсионные программы (20.11.2026): карточки «Наши экскурсионные программы» на странице
-// «Экскурсии и поездки». Порядок — перетаскиванием, «на сайте» — переключателем.
+// Экскурсионные программы (20.11.2026): карточки на странице
+// «Экскурсии». Порядок — перетаскиванием, «на сайте» — переключателем.
 // Программа — components/AdminTourForm.vue
 import { VueDraggable } from 'vue-draggable-plus'
 import { tourPriceUnitNames, tourTitleRu, type AdminTour } from '#shared/tours'
@@ -8,7 +8,7 @@ import { formatPrice } from '#shared/money'
 
 definePageMeta({ layout: 'admin', access: ['tours'] })
 defineI18nRoute(false)
-useHead({ title: 'Экскурсии — админка Peetri Toll' })
+useHead({ title: 'Экскурсии — Peetri Toll' })
 
 const { can } = useAdminUser()
 const canEdit = computed(() => can('tours', 'edit'))
@@ -78,10 +78,9 @@ async function saveOrder() {
 
     <section v-if="data" class="adm-panel" aria-labelledby="p-tours" style="padding-bottom: 8px">
       <div class="adm-panel__head">
-        <h2 id="p-tours" class="adm-panel__title">Наши экскурсионные программы</h2>
+        <h2 id="p-tours" class="adm-panel__title">Наши туристические программы</h2>
         <p class="adm-panel__hint">
-          Карточки на странице «Экскурсии и поездки» в этом порядке; гость выбирает программу в
-          форме заявки
+          Карточки на странице «Экскурсии» в этом порядке; гость выбирает программу в форме заявки
         </p>
       </div>
 

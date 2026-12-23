@@ -259,7 +259,7 @@ function mailText(row: OrderRow, items: ItemRow[], link: string): string {
     `Рассылка: ${row.marketingOptIn ? 'согласен(на)' : 'нет'}`,
     row.comment ? `\nКомментарий:\n${row.comment}` : '',
     '',
-    `Открыть в админке: ${link}`,
+    `Открыть заказ: ${link}`,
     'Ответ на это письмо уйдёт покупателю.',
   ]
     .join('\n')
@@ -273,7 +273,7 @@ function telegramText(row: OrderRow, items: ItemRow[], link: string): string {
     `${e(row.name)} · ${e(row.email)}${row.phone ? ` · ${e(row.phone)}` : ''}`,
     ...items.map((i) => e(itemLine(i))),
     e(shipLine(row)),
-    `<a href="${e(link)}">Открыть в админке</a>`,
+    `<a href="${e(link)}">Открыть заказ</a>`,
   ].join('\n')
 }
 

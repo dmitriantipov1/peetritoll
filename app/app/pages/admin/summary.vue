@@ -11,7 +11,7 @@ import type { Summary } from '#shared/summary'
 
 definePageMeta({ layout: 'admin', access: [...requestSections, 'orders'] })
 defineI18nRoute(false)
-useHead({ title: 'Сводка — админка Peetri Toll' })
+useHead({ title: 'Сводка — Peetri Toll' })
 
 const year = ref<number | null>(null)
 const { data, error, status } = await useFetch<Summary>('/api/admin/summary', {
@@ -161,7 +161,7 @@ const hasRequests = computed(() => (req.value?.byType ?? []).some((r) => r.total
 
     <div v-if="s" class="adm-stack">
       <p class="adm-note">
-        Только то, что пришло через сайт, и заявки, внесённые в админке; звонков здесь нет.
+        Только то, что пришло через сайт, и заявки, внесённые сотрудниками; звонков здесь нет.
         Сравнение — с {{ prevYear }} годом {{ span === 'за год' ? 'целиком' : `за ${span}` }}.
       </p>
 

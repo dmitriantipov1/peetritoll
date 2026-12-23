@@ -6,7 +6,7 @@ import type { AdminMenu, Localized, MarkKind } from '#shared/menu'
 
 definePageMeta({ layout: 'admin', access: ['menu'] })
 defineI18nRoute(false)
-useHead({ title: 'Категории и отметки — админка Peetri Toll' })
+useHead({ title: 'Категории и отметки — Peetri Toll' })
 
 const { can } = useAdminUser()
 const canEdit = computed(() => can('menu', 'edit'))

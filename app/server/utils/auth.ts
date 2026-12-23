@@ -39,7 +39,7 @@ export async function getAdminUser(event: H3Event): Promise<UserRow | null> {
 /** То же, но без входа — ответ 401. */
 export async function requireAdminUser(event: H3Event): Promise<UserRow> {
   const user = await getAdminUser(event)
-  if (!user) throw createError({ statusCode: 401, message: 'Нужно войти в админку' })
+  if (!user) throw createError({ statusCode: 401, message: 'Нужно войти' })
   return user
 }
 

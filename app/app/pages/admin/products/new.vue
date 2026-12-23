@@ -9,7 +9,7 @@ const { can } = useAdminUser()
 if (!can('products', 'edit')) await navigateTo('/admin/products', { replace: true })
 
 const { data: shop } = await useFetch<AdminShop>('/api/admin/shop')
-useHead({ title: 'Новый товар — админка Peetri Toll' })
+useHead({ title: 'Новый товар — Peetri Toll' })
 </script>
 
 <template>

@@ -20,7 +20,7 @@ import {
 definePageMeta({ layout: 'admin', access: requestSections })
 // Админка — без языкового префикса (5.1). Нужно в каждой странице admin/.
 defineI18nRoute(false)
-useHead({ title: 'Заявки — админка Peetri Toll' })
+useHead({ title: 'Заявки — Peetri Toll' })
 
 const { can } = useAdminUser()
 const { data: list, error } = await useFetch<AdminRequestRow[]>('/api/admin/requests')

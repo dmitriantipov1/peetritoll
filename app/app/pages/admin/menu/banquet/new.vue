@@ -4,7 +4,7 @@ import type { AdminCatalog } from '#shared/catalog'
 
 definePageMeta({ layout: 'admin', access: ['menu'] })
 defineI18nRoute(false)
-useHead({ title: 'Новое блюдо — Банкетное меню — админка Peetri Toll' })
+useHead({ title: 'Новое блюдо — Банкетное меню — Peetri Toll' })
 
 const route = useRoute()
 const { can } = useAdminUser()

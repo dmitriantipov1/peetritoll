@@ -10,7 +10,7 @@ import { dishWords, plural } from '#shared/plural'
 // Пускаем и с правом только на дневное меню — сразу уводим на его вкладку
 definePageMeta({ layout: 'admin', access: ['menu', 'menu.lunch'] })
 defineI18nRoute(false)
-useHead({ title: 'Меню — админка Peetri Toll' })
+useHead({ title: 'Меню — Peetri Toll' })
 
 const { can } = useAdminUser()
 const canEdit = computed(() => can('menu', 'edit'))

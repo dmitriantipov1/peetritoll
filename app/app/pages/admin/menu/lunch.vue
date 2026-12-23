@@ -9,7 +9,7 @@ import { formatPrice, parsePrice } from '#shared/money'
 
 definePageMeta({ layout: 'admin', access: ['menu.lunch'] })
 defineI18nRoute(false)
-useHead({ title: 'Дневное меню — админка Peetri Toll' })
+useHead({ title: 'Дневное меню — Peetri Toll' })
 
 const route = useRoute()
 const { can } = useAdminUser()

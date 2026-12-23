@@ -4,7 +4,7 @@ import type { AdminAuthor } from '#shared/authors'
 
 definePageMeta({ layout: 'admin', access: ['authors'] })
 defineI18nRoute(false)
-useHead({ title: 'Автор — админка Peetri Toll' })
+useHead({ title: 'Автор — Peetri Toll' })
 
 const route = useRoute()
 const { data, error } = await useFetch<AdminAuthor[]>('/api/admin/authors')

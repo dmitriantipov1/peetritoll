@@ -4,7 +4,7 @@ import type { AdminCatalog } from '#shared/catalog'
 
 definePageMeta({ layout: 'admin', access: ['menu'] })
 defineI18nRoute(false)
-useHead({ title: 'Блюдо — Банкетное меню — админка Peetri Toll' })
+useHead({ title: 'Блюдо — Банкетное меню — Peetri Toll' })
 
 const route = useRoute()
 const { data, error } = await useFetch<AdminCatalog>('/api/admin/catalog/banquet')

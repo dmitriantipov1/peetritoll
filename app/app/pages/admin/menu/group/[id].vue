@@ -4,7 +4,7 @@ import type { AdminGroupMenus } from '#shared/group-menus'
 
 definePageMeta({ layout: 'admin', access: ['menu'] })
 defineI18nRoute(false)
-useHead({ title: 'Обед для групп — Групповое меню — админка Peetri Toll' })
+useHead({ title: 'Обед для групп — Групповое меню — Peetri Toll' })
 
 const route = useRoute()
 const { data, error } = await useFetch<AdminGroupMenus>('/api/admin/group-menus')

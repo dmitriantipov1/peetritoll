@@ -15,7 +15,7 @@ const [{ data: product, error }, { data: shop }] = await Promise.all([
 
 useHead({
   title: () =>
-    `${product.value?.translations.ru?.name ?? product.value?.translations.et?.name ?? 'Товар'} — админка Peetri Toll`,
+    `${product.value?.translations.ru?.name ?? product.value?.translations.et?.name ?? 'Товар'} — Peetri Toll`,
 })
 
 const saved = ref(false)

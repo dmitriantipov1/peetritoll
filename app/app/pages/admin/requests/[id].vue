@@ -43,7 +43,7 @@ const { data: request, error } = await useFetch<AdminRequest>(
 const title = computed(() =>
   request.value ? `${requestTypeNames[request.value.type]} № ${request.value.id}` : 'Заявка',
 )
-useHead({ title: () => `${title.value} — админка Peetri Toll` })
+useHead({ title: () => `${title.value} — Peetri Toll` })
 
 const canEdit = computed(() => !!request.value && can(requestSection[request.value.type], 'edit'))
 

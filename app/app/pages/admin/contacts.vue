@@ -7,7 +7,7 @@ import { shortDate, todayInTallinn } from '#shared/dates'
 
 definePageMeta({ layout: 'admin', access: ['contacts'] })
 defineI18nRoute(false)
-useHead({ title: 'Контакты и часы — админка Peetri Toll' })
+useHead({ title: 'Контакты и часы — Peetri Toll' })
 
 const { can } = useAdminUser()
 const canEdit = computed(() => can('contacts', 'edit'))

@@ -17,7 +17,7 @@ import {
 
 definePageMeta({ layout: 'admin', access: ['products'] })
 defineI18nRoute(false)
-useHead({ title: 'Товары — админка Peetri Toll' })
+useHead({ title: 'Товары — Peetri Toll' })
 
 const { can } = useAdminUser()
 const canEdit = computed(() => can('products', 'edit'))

@@ -26,7 +26,7 @@ const { can } = useAdminUser()
 const { data: order, error } = await useFetch<AdminOrder>(
   () => `/api/admin/orders/${route.params.id}`,
 )
-useHead({ title: () => `Заказ № ${order.value?.id ?? ''} — админка Peetri Toll` })
+useHead({ title: () => `Заказ № ${order.value?.id ?? ''} — Peetri Toll` })
 
 const canEdit = computed(() => can('orders', 'edit'))
 

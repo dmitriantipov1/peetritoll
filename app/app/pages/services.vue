@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// «Экскурсии и поездки» (services.html прототипа): 01 экскурсии от Peetri Toll, 02 местные гиды (с карточками гидов),
+// «Туристические услуги» (services.html прототипа): 01 экскурсии от Peetri Toll, 02 местные гиды (с карточками гидов),
 // 03 мобильный аудиогид (коротко, подробности — на /audioguide с 20.11.2026), 04 радиогиды, 05 Pakri Express (если раздел включён — ждёт условий,
 // 7.2), 06 заявка. Номера разделов идут подряд. Банкетного зала здесь нет (18.11.2026) — он в «Меню» и «Ресторане».
 // Экскурсионные программы — из админки (20.11.2026), остальные тексты пока в переводах.
@@ -33,23 +33,13 @@ const { data: contacts } = await useSiteContacts()
 
 // Номера по порядку показанных разделов: без Pakri Express — без пропусков
 const order = computed(() =>
-  [
-    'tours',
-    'guides',
-    'audio',
-    'radio',
-    s.value?.pakri && 'pakri',
-    'request',
-  ].filter(Boolean),
+  ['tours', 'guides', 'audio', 'radio', s.value?.pakri && 'pakri', 'request'].filter(Boolean),
 )
 const num = (key: string) => String(order.value.indexOf(key) + 1).padStart(2, '0')
-
 
 /** Что интересует в заявке: «program:5» — программа, иначе тема. Кнопки ниже выбирают тему
  *  и ведут к форме; программы заказывают на /excursions, но выбрать их можно и здесь */
 const choice = ref('guide')
-
-const { meta: tourMeta } = useTourText()
 </script>
 
 <template>
@@ -69,24 +59,21 @@ const { meta: tourMeta } = useTourText()
           :crumb="t('services.tours.crumb')"
           :title="t('services.tours.title')"
         />
-        <!-- Текст во всю ширину, кнопки — обычные .btn (18.11.2026) -->
-        <div class="intro intro--single intro--wide">
-          <h3 class="intro__title">{{ t('services.tours.lead') }}</h3>
-          <p>{{ t('services.tours.text') }}</p>
+        <!-- Как «Меню» в «Ресторане» (23.12.2026, заказчица): текст и кнопка слева, фото с названием
+             программы справа — постоянные, не из админки. Карточки программ и заказ — на /excursions -->
+        <div class="story">
+          <div class="story__text">
+            <h3 class="intro__title">{{ t('services.tours.lead') }}</h3>
+            <p>{{ t('services.tours.text') }}</p>
+            <NuxtLink class="btn" :to="localePath('/excursions')">{{
+              t('services.tours.all')
+            }}</NuxtLink>
+          </div>
+          <figure class="story__media">
+            <PhotoFrame src="/images/paldiski-history.jpg" :alt="t('services.tours.photoAlt')" />
+            <figcaption class="quote story__quote">{{ t('services.tours.quote') }}</figcaption>
+          </figure>
         </div>
-        <!-- Коротко (20.11.2026): название и «время · цена» из админки «Экскурсии»; карточки с описаниями,
-             гидами и заказом — на /excursions -->
-        <ul v-if="s.tours.length" class="tour-list">
-          <li v-for="tour in s.tours" :key="tour.id">
-            <NuxtLink class="tour-list__link" :to="`${localePath('/excursions')}#programma-${tour.id}`">
-              <span class="tour-list__title">{{ tour.title }}</span>
-              <span class="tour-list__meta">{{ tourMeta(tour, false) }}</span>
-            </NuxtLink>
-          </li>
-        </ul>
-        <p class="tour-list__more">
-          <NuxtLink class="btn" :to="localePath('/excursions')">{{ t('services.tours.all') }}</NuxtLink>
-        </p>
       </div>
     </section>
 
@@ -272,7 +259,6 @@ const { meta: tourMeta } = useTourText()
       </div>
     </section>
 
-
     <!-- Заявка -->
     <section id="zayavka" class="section section--bg1">
       <div class="container">
@@ -299,11 +285,7 @@ const { meta: tourMeta } = useTourText()
                 </dd>
               </div>
             </dl>
-            <p class="quote">
-              {{ t('services.request.quote1') }}<br /><span class="quote__indent">{{
-                t('services.request.quote2')
-              }}</span>
-            </p>
+            <p class="quote">{{ t('services.request.quote') }}</p>
           </div>
           <TourRequest v-model:choice="choice" :pakri="s.pakri" :tours="s.tours" />
         </div>

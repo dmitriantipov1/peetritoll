@@ -6,7 +6,7 @@ import { authorBlockKindInfo, authorNameRu, type AdminAuthor } from '#shared/aut
 
 definePageMeta({ layout: 'admin', access: ['authors'] })
 defineI18nRoute(false)
-useHead({ title: 'Авторы — админка Peetri Toll' })
+useHead({ title: 'Авторы — Peetri Toll' })
 
 const { can } = useAdminUser()
 const canEdit = computed(() => can('authors', 'edit'))

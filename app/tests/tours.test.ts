@@ -14,7 +14,6 @@ const base = {
   titles: { ru: 'Экспресс-экскурсия по выставке' },
   texts: {},
   durations: { ru: '20 минут' },
-  terms: {},
   guides: { ru: 'Елена Малютина', et: 'Jelena Maljutina' },
 }
 

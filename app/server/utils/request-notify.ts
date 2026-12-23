@@ -69,7 +69,7 @@ function mailText(row: RequestRow, link: string): string {
     '',
     row.comment ? `Комментарий гостя:\n${row.comment}\n` : '',
     ...calcText(row),
-    `Открыть в админке: ${link}`,
+    `Открыть заявку: ${link}`,
     row.email ? 'Ответ на это письмо уйдёт гостю.' : '',
   ]
     .join('\n')
@@ -84,7 +84,7 @@ function telegramText(row: RequestRow, link: string): string {
     visitLine(row) && e(visitLine(row)),
     requestSummary(row, false) && e(requestSummary(row, false)),
     row.comment ? `<i>${e(row.comment.slice(0, 300))}</i>` : '',
-    `<a href="${e(link)}">Открыть в админке</a>`,
+    `<a href="${e(link)}">Открыть заявку</a>`,
   ]
     .filter(Boolean)
     .join('\n')

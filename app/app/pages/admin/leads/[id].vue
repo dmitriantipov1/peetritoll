@@ -19,7 +19,7 @@ const [{ data: lead, error }, { data: allTags }] = await Promise.all([
   useFetch<AdminLead>(() => `/api/admin/leads/${route.params.id}`),
   useFetch<LeadTagCount[]>('/api/admin/leads/tags'),
 ])
-useHead({ title: () => `${lead.value?.name ?? 'Контакт'} — админка Peetri Toll` })
+useHead({ title: () => `${lead.value?.name ?? 'Контакт'} — Peetri Toll` })
 
 // Открыли карточку — контакт просмотрен (16.12.2026). Из браузера, а не при загрузке данных:
 // отметка общая для всех, и снимать её должен человек, который правит лиды

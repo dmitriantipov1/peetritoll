@@ -16,7 +16,7 @@ import {
 
 definePageMeta({ layout: 'admin', access: ['leads'] })
 defineI18nRoute(false)
-useHead({ title: 'Лиды — админка Peetri Toll' })
+useHead({ title: 'Лиды — Peetri Toll' })
 
 const [{ data: list, error, refresh }, { data: tags }] = await Promise.all([
   useFetch<AdminLeadRow[]>('/api/admin/leads'),

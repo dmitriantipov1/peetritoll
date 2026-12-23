@@ -4,7 +4,7 @@ import type { NewsletterAudience } from '#shared/newsletters'
 
 definePageMeta({ layout: 'admin', access: ['newsletter'] })
 defineI18nRoute(false)
-useHead({ title: 'Новое письмо — Рассылка — админка Peetri Toll' })
+useHead({ title: 'Новое письмо — Рассылка — Peetri Toll' })
 
 const { can } = useAdminUser()
 if (!can('newsletter', 'edit')) await navigateTo('/admin/newsletters', { replace: true })

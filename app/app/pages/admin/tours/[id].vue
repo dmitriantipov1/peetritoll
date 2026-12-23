@@ -4,7 +4,7 @@ import type { AdminTour } from '#shared/tours'
 
 definePageMeta({ layout: 'admin', access: ['tours'] })
 defineI18nRoute(false)
-useHead({ title: 'Программа — Экскурсии — админка Peetri Toll' })
+useHead({ title: 'Программа — Экскурсии — Peetri Toll' })
 
 const route = useRoute()
 const { data, error } = await useFetch<AdminTour[]>('/api/admin/tours')

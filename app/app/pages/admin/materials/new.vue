@@ -15,7 +15,7 @@ const type = computed<MaterialType>(() =>
     ? (route.query.type as MaterialType)
     : 'news',
 )
-useHead({ title: 'Новый материал — админка Peetri Toll' })
+useHead({ title: 'Новый материал — Peetri Toll' })
 // key в шаблоне: «+ Новость» со страницы нового мероприятия — новая форма, а не прежняя
 </script>
 

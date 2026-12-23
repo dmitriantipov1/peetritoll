@@ -16,7 +16,7 @@ import { fullDate } from '#shared/dates'
 
 definePageMeta({ layout: 'admin', access: ['materials'] })
 defineI18nRoute(false)
-useHead({ title: 'Новости и мероприятия — админка Peetri Toll' })
+useHead({ title: 'Новости и мероприятия — Peetri Toll' })
 
 const { can } = useAdminUser()
 const canEdit = computed(() => can('materials', 'edit'))

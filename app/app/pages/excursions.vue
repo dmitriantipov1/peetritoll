@@ -1,13 +1,13 @@
 <script setup lang="ts">
-// «Экскурсионные программы» (excursions.html прототипа, 20.11.2026): на «Услугах» блок с карточками
-// был самым большим — там теперь короткий список со ссылками сюда. 01 программы карточками
+// «Экскурсии» (excursions.html прототипа, 20.11.2026): на «Услугах» блок с карточками
+// был самым большим — там теперь текст с кнопкой сюда. 01 программы карточками
 // (из админки «Экскурсии»), 02 заявка — та же форма, что на «Услугах»; «Заказать» выбирает программу.
 // Страница — часть «Экскурсий и поездок»: раздел выключен — 404.
 import type { SiteTour } from '#shared/tours'
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
-const { meta, languages } = useTourText()
+const { cost, languages } = useTourText()
 
 useSeo(() => ({ title: t('excursions.title'), description: t('seo.excursions') }))
 
@@ -57,15 +57,22 @@ const choice = ref(s.value?.tours[0] ? `program:${s.value.tours[0].id}` : 'other
             <PhotoFrame :src="tour.photo?.url ?? tour.legacyPhoto ?? ''" :alt="tour.title" />
             <h3 class="service__title">{{ tour.title }}</h3>
             <p v-if="tour.text" class="service__text">{{ tour.text }}</p>
-            <p class="tile__meta">{{ meta(tour) }}</p>
-            <dl v-if="tour.guide || tour.languages.length" class="service__facts">
-              <div v-if="tour.guide">
-                <dt>{{ t('services.tours.guide') }}</dt>
-                <dd>{{ tour.guide }}</dd>
+            <dl class="service__facts">
+              <div v-if="tour.duration">
+                <dt>{{ t('services.tours.duration') }}</dt>
+                <dd>{{ tour.duration }}</dd>
+              </div>
+              <div>
+                <dt>{{ t('services.tours.price') }}</dt>
+                <dd>{{ cost(tour) }}</dd>
               </div>
               <div v-if="tour.languages.length">
                 <dt>{{ t('services.tours.langs') }}</dt>
                 <dd>{{ languages(tour.languages) }}</dd>
+              </div>
+              <div v-if="tour.guide">
+                <dt>{{ t('services.tours.guide') }}</dt>
+                <dd>{{ tour.guide }}</dd>
               </div>
             </dl>
             <a class="btn" href="#zayavka" @click="choice = `program:${tour.id}`">{{
@@ -103,11 +110,7 @@ const choice = ref(s.value?.tours[0] ? `program:${s.value.tours[0].id}` : 'other
                 </dd>
               </div>
             </dl>
-            <p class="quote">
-              {{ t('services.request.quote1') }}<br /><span class="quote__indent">{{
-                t('services.request.quote2')
-              }}</span>
-            </p>
+            <p class="quote">{{ t('services.request.quote') }}</p>
           </div>
           <TourRequest v-model:choice="choice" :pakri="s.pakri" :tours="s.tours" />
         </div>

@@ -18,7 +18,7 @@ type TourRow = typeof tours.$inferSelect & {
 const withAll = { translations: true, photo: true } as const
 
 function toAdmin(row: TourRow): AdminTour {
-  const pick = (key: 'title' | 'text' | 'duration' | 'terms' | 'guide') =>
+  const pick = (key: 'title' | 'text' | 'duration' | 'guide') =>
     Object.fromEntries(
       row.translations.filter((t) => t[key]).map((t) => [t.locale, t[key]]),
     ) as Localized<string>
@@ -34,7 +34,6 @@ function toAdmin(row: TourRow): AdminTour {
     titles: pick('title'),
     texts: pick('text'),
     durations: pick('duration'),
-    terms: pick('terms'),
     guides: pick('guide'),
   }
 }
@@ -70,7 +69,6 @@ async function replaceTexts(tx: Tx, id: number, input: TourInput) {
         title: title!,
         text: input.texts[locale] || null,
         duration: input.durations[locale] || null,
-        terms: input.terms[locale] || null,
         guide: input.guides[locale] || null,
       }
     })
@@ -150,7 +148,6 @@ export async function loadSiteTours(locale: ContentLocale): Promise<SiteTour[]> 
         title: tr.title,
         text: tr.text ?? '',
         duration: tr.duration ?? '',
-        terms: tr.terms ?? '',
         priceCents: row.priceCents,
         priceUnit: row.priceUnit,
         minPeople: row.minPeople,

@@ -7,7 +7,7 @@ import type { MediaImage } from '#shared/media'
 
 definePageMeta({ layout: 'admin', access: ['settings'] })
 defineI18nRoute(false)
-useHead({ title: 'Настройки сайта — админка Peetri Toll' })
+useHead({ title: 'Настройки сайта — Peetri Toll' })
 
 const { can } = useAdminUser()
 const canEdit = computed(() => can('settings', 'edit'))

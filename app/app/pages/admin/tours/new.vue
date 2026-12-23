@@ -4,7 +4,7 @@ import type { AdminTour } from '#shared/tours'
 
 definePageMeta({ layout: 'admin', access: ['tours'] })
 defineI18nRoute(false)
-useHead({ title: 'Новая программа — Экскурсии — админка Peetri Toll' })
+useHead({ title: 'Новая программа — Экскурсии — Peetri Toll' })
 
 const { can } = useAdminUser()
 if (!can('tours', 'edit')) await navigateTo('/admin/tours', { replace: true })

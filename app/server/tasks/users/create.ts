@@ -25,7 +25,7 @@ export default defineTask({
     if (!email.includes('@')) throw new Error('Нужна почта: email')
     if (!name) throw new Error('Нужно имя: name')
     if (role !== 'owner' && role !== 'admin') {
-      throw new Error('role — owner или admin. Сотрудников заводит владелец в админке')
+      throw new Error('role — owner или admin. Сотрудников заводит владелец в разделе «Сотрудники»')
     }
     const problem = passwordProblem(password)
     if (problem) throw new Error(problem)

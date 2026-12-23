@@ -4,7 +4,7 @@ import type { AdminAuthor } from '#shared/authors'
 
 definePageMeta({ layout: 'admin', access: ['authors'] })
 defineI18nRoute(false)
-useHead({ title: 'Новый автор — админка Peetri Toll' })
+useHead({ title: 'Новый автор — Peetri Toll' })
 
 const { can } = useAdminUser()
 if (!can('authors', 'edit')) await navigateTo('/admin/authors', { replace: true })

@@ -4,7 +4,7 @@ import type { AdminMenu } from '#shared/menu'
 
 definePageMeta({ layout: 'admin', access: ['menu'] })
 defineI18nRoute(false)
-useHead({ title: 'Новое блюдо — админка Peetri Toll' })
+useHead({ title: 'Новое блюдо — Peetri Toll' })
 
 const route = useRoute()
 const { can } = useAdminUser()

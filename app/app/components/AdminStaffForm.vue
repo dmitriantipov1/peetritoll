@@ -224,7 +224,7 @@ const status = computed(() => (props.staff ? staffStatus(props.staff) : null))
 const meta = computed(() => {
   const s = props.staff
   if (!s) return 'Пароль сотрудник задаст сам по ссылке-приглашению'
-  const parts = [roles[s.role], `в админке с ${fullDate(toTallinnLocal(new Date(s.createdAt)))}`]
+  const parts = [roles[s.role], `с нами с ${fullDate(toTallinnLocal(new Date(s.createdAt)))}`]
   if (s.lastLoginAt) parts.push(`последний вход ${momentLabel(new Date(s.lastLoginAt))}`)
   return parts.join(' · ')
 })
