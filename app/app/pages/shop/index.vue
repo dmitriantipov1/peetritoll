@@ -2,7 +2,7 @@
 // Магазин (shop.html прототипа), в шапке «Музейная лавка»: фильтр по категориям, значок корзины,
 // карточки товаров, «Доставка и получение». Ссылка сразу на категорию — /shop#books.
 // Раздел «Магазин» выключен в настройках — 404.
-import type { SiteShop } from '#shared/site-shop'
+import { ARCHIVE_SLUG, type SiteShop } from '#shared/site-shop'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -17,10 +17,14 @@ useSeo(() => ({ title: t('shop.title'), description: t('seo.shop') }))
 const cat = ref('all')
 const list = ref<HTMLElement | null>(null)
 const soft = useSoftFilter(list, '.product')
-const shown = computed(
-  () =>
-    shop.value?.products.filter((p) => cat.value === 'all' || p.categorySlug === cat.value) ?? [],
-)
+// «Все» — без цифрового архива (24.12.2026): там сотни снимков, они заслонили бы вещи.
+// Кроме архива ничего нет — показываем его
+const shown = computed(() => {
+  const all = shop.value?.products ?? []
+  if (cat.value !== 'all') return all.filter((p) => p.categorySlug === cat.value)
+  const things = all.filter((p) => p.categorySlug !== ARCHIVE_SLUG)
+  return things.length ? things : all
+})
 
 function pick(slug: string) {
   cat.value = slug
@@ -64,7 +68,7 @@ watch(() => route.hash, fromHash)
               v-for="c in shop.categories"
               :key="c.slug"
               class="chip"
-              :class="{ 'is-active': cat === c.slug }"
+              :class="{ 'is-active': cat === c.slug, 'chip--digital': c.digital }"
               type="button"
               :aria-pressed="cat === c.slug"
               @click="pick(c.slug)"

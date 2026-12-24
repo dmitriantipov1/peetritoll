@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kurale&family=Lora:ital,wght@0,400;0,500;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/style.css?v=20261223">
+  <link rel="stylesheet" href="./css/style.css?v=20261224-2">
 </head>
 <body>
 
@@ -73,8 +73,6 @@
           <div class="nav__sub" id="nav-sub-museum">
             <ul class="nav__sublist">
               <li><a class="nav__sublink" href="./museum.html" aria-current="page">Выставка</a></li>
-              <li><a class="nav__sublink" href="./museum.html#eksponaty">Самые интересные экспонаты</a></li>
-              <li><a class="nav__sublink" href="./museum.html#vizit">Как нас посетить</a></li>
               <li><a class="nav__sublink" href="./museum.html#meropriyatiya">Мероприятия</a></li>
               <li><a class="nav__sublink" href="./museum.html#arhivy">Архивы и документы</a></li>
               <li><a class="nav__sublink" href="./museum.html#knigi">Книги издательства</a></li>
@@ -120,11 +118,11 @@
           <div class="nav__sub" id="nav-sub-shop">
             <ul class="nav__sublist">
               <li><a class="nav__sublink" href="./shop.html">Вся лавка</a></li>
-              <li><a class="nav__sublink" href="./shop.html#antique">Антиквариат</a></li>
               <li><a class="nav__sublink" href="./shop.html#books">Книги</a></li>
-              <li><a class="nav__sublink" href="./shop.html#photos">Фото и карты</a></li>
-              <li><a class="nav__sublink" href="./shop.html#art">Картины и открытки</a></li>
               <li><a class="nav__sublink" href="./shop.html#souvenirs">Сувениры</a></li>
+              <li><a class="nav__sublink" href="./shop.html#art">Картины</a></li>
+              <li><a class="nav__sublink" href="./shop.html#antique">Антиквариат</a></li>
+              <li><a class="nav__sublink" href="./shop.html#photos">Цифровой архив</a></li>
             </ul>
           </div>
         </li>
@@ -149,8 +147,8 @@
     <img class="hero__bg" src="./images/weapons-2.jpg" alt="" data-ph="weapons-2.jpg">
     <div class="container page-hero__content">
       <p class="page-hero__crumb"><a href="./index.html">Главная</a> / Музей</p>
-      <h1 class="page-hero__title">Музей живой истории</h1>
-      <p class="page-hero__lead">От клинков до старинных фолиантов: наследие трёх столетий под одной крышей</p>
+      <h1 class="page-hero__title">Музей под крышей старой таможни</h1>
+      <p class="page-hero__lead">От редких клинков до старинных фолиантов</p>
     </div>
   </section>
 
@@ -162,109 +160,54 @@
         <h2 class="section-head__title"><span class="section-head__num">01</span> Выставка</h2>
       </header>
 
+      <!-- Всё про выставку одним блоком (24.12.2026, заказчица): были ещё «Самые интересные экспонаты» и «Как нас
+           посетить». Новое фото — ещё один .slides__item с подписью -->
       <div class="story">
         <div class="story__text">
           <h3 class="intro__title">Холодное оружие со всего света</h3>
-          <p>Приглашаем на второй этаж исторической таверны, где расположилась уникальная коллекция старинного холодного оружия: эволюция оружейного дела разных стран и эпох и невероятные истории владельцев.</p>
-          <div class="note">
-            <p class="note__title">Документальный фильм о выставке</p>
-            <p>12-минутный обзор самых захватывающих экспонатов коллекции и их тайн. На эстонском, русском и английском языках.</p>
-          </div>
-        </div>
-
-        <figure class="story__media">
-          <div class="photo__frame"><img src="./images/weapons-1.jpg" alt="Клинки из коллекции" loading="lazy" data-ph="weapons-1.jpg"></div>
-          <figcaption class="quote story__quote">более 150 уникальных экспонатов</figcaption>
-        </figure>
-      </div>
-
-      <div class="subsection">
-        <div class="subsection__head"><h3 class="h3">Что вас ждёт в экспозиции</h3></div>
-        <ul class="grid-4 tiles-slider">
-          <li class="tile"><h4 class="tile__title">Военная история</h4><p class="tile__text">Шпаги и рапиры европейских армий XVII–XIX веков, включая редчайшую рапиру «Паппенхаймер», и униформа Национальной гвардии США.</p></li>
-          <li class="tile"><h4 class="tile__title">Оружие как искусство</h4><p class="tile__text">Парадные мечи аристократии с золотом, серебром и перламутром, охотничьи ножи и траурные мечи с чернёной рукоятью.</p></li>
-          <li class="tile"><h4 class="tile__title">Экзотика и мистика</h4><p class="tile__text">Мандау охотников за головами с Борнео, индонезийский крис, индийский огненный меч и ритуальные кинжалы.</p></li>
-          <li class="tile"><h4 class="tile__title">Тайные общества</h4><p class="tile__text">Ритуальное оружие масонов и ордена Odd Fellows, самодельные ножи заключённых тюрьмы Румму.</p></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 02 ЭКСПОНАТЫ ============ -->
-  <section class="section section--bg2" id="eksponaty">
-    <div class="container">
-      <header class="section-head">
-        <p class="section-head__crumb">Истории, которые хранит сталь</p>
-        <h2 class="section-head__title"><span class="section-head__num">02</span> Самые интересные экспонаты</h2>
-      </header>
-
-      <div class="story story--reverse">
-        <div class="story__text">
-          <h3 class="intro__title">Каждый клинок — со своей историей</h3>
+          <p>На втором этаже здания таверны можно увидеть уникальную коллекцию старинного холодного оружия — более 150 экспонатов разных эпох и культур: шпаги и рапиры европейских армий XVII–XIX веков, парадные мечи аристократии с серебром и перламутром, ритуальное оружие народов Юго-Восточной Азии и масонских организаций. Экспозицию дополняет 12-минутный документальный фильм о наиболее интересных экспонатах.</p>
           <dl class="facts">
-            <div class="facts__row"><dt>Сабля для великана</dt><dd>Сделана на заказ для Мартина ван Бюрена Бейтса — героя Гражданской войны в США ростом 2 м 36 см.</dd></div>
-            <div class="facts__row"><dt>Женские тайны</dt><dd>Дамские стилеты, которые прятали в складках платья, и клинки маркитанток французской армии.</dd></div>
-            <div class="facts__row"><dt>Древнейший артефакт</dt><dd>Кинжал бронзового века возрастом более 3000 лет.</dd></div>
-            <div class="facts__row"><dt>Кортик с секретом</dt><dd>Рукоять в форме головы птицы Гаруды, а в неё встроена… открывалка для бутылок.</dd></div>
-          </dl>
-          <a class="btn" href="#vizit">Спланировать визит</a>
-        </div>
-
-        <figure class="story__media">
-          <div class="photo__frame"><img src="./images/weapons-3.jpg" alt="Мартин ван Бюрен Бейтс на историческом фото" loading="lazy" data-ph="weapons-3.jpg"></div>
-          <figcaption class="quote story__quote">сабля для великана<br><span class="quote__indent">ростом 2 м 36 см</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 03 ВИЗИТ ============ -->
-  <section class="section section--bg1" id="vizit">
-    <div class="container">
-      <header class="section-head">
-        <p class="section-head__crumb">Спланируйте визит</p>
-        <h2 class="section-head__title"><span class="section-head__num">03</span> Как нас посетить</h2>
-      </header>
-
-      <div class="story">
-        <div class="story__text">
-          <h3 class="intro__title">Билет 3 €, экскурсия для групп по договорённости</h3>
-          <dl class="facts">
-            <div class="facts__row"><dt>Где</dt><dd>Палдиски, Mere 10, второй этаж таверны</dd></div>
-            <div class="facts__row"><dt>Когда</dt><dd>В часы работы ресторана. Зал иногда бронируют под частные мероприятия, поэтому перед визитом лучше проверить нашу страницу в Facebook.</dd></div>
             <div class="facts__row"><dt>Билет</dt><dd>3 €, на кассе у барной стойки на первом этаже</dd></div>
-            <div class="facts__row"><dt>Таблички</dt><dd>У всех экспонатов, на эстонском, английском и русском</dd></div>
-            <div class="facts__row"><dt>Экскурсия</dt><dd>Для групп, 15–20 минут, EE / EN / RU. 20 € по предварительной договорённости</dd></div>
+            <div class="facts__row"><dt>Описание</dt><dd>Имеется у всех экспонатов на эстонском, английском и русском языках</dd></div>
+            <div class="facts__row"><dt>Экскурсия</dt><dd>Для групп, 15–20 минут, возможна по предварительной договорённости на эстонском, английском и русском языках. Стоимость 30 €</dd></div>
+            <div class="facts__row"><dt>Часы работы</dt><dd>Совпадают с расписанием ресторана, но так как зал иногда бронируют под частные мероприятия, перед визитом рекомендуем проверить актуальную информацию на нашей домашней странице</dd></div>
           </dl>
           <a class="btn" href="./services.html#zayavka">Заказать экскурсию</a>
         </div>
 
-        <figure class="story__media">
-          <div class="photo__frame"><img src="./images/weapons-2.jpg" alt="Выставочный зал на втором этаже" loading="lazy" data-ph="weapons-2.jpg"></div>
+        <div class="story__media">
+          <div class="slides" data-slides data-interval="7">
+            <ul class="slides__list">
+              <li class="slides__item is-active">
+                <div class="photo__frame"><img src="./images/exhibition-swords.jpg" alt="Костюмные шпаги на стене зала, рядом манекен в мундире и треуголке" loading="lazy" data-ph="exhibition-swords.jpg"></div>
+                <p class="slides__caption"><b class="slides__name">Костюмные шпаги</b></p>
+              </li>
+              <li class="slides__item">
+                <div class="photo__frame" style="--focus: 50% 12%"><img src="./images/weapons-3.jpg" alt="Мартин ван Бюрен Бейтс на историческом фото" loading="lazy" data-ph="weapons-3.jpg"></div>
+                <p class="slides__caption"><b class="slides__name">Сабля для великана</b></p>
+              </li>
+            </ul>
+          </div>
+          <p class="quote story__quote">Уникальные экспонаты и удивительные истории их владельцев</p>
           <div class="note story__note">
             <p class="note__title">Временные выставки</p>
             <p>Несколько раз в год проводим сменные выставки: вернисажи местных художников и фотографов, экспозиции к памятным датам края, выставки прикладного искусства. Расписание — <a href="#meropriyatiya">в мероприятиях</a>.</p>
           </div>
-        </figure>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 04 МЕРОПРИЯТИЯ ============ -->
+  <!-- ============ 02 МЕРОПРИЯТИЯ ============ -->
   <section class="section section--bg4" id="meropriyatiya">
     <div class="container">
       <header class="section-head">
         <p class="section-head__crumb">Жизнь таверны</p>
-        <h2 class="section-head__title"><span class="section-head__num">04</span> Мероприятия</h2>
+        <h2 class="section-head__title"><span class="section-head__num">02</span> Мероприятия</h2>
       </header>
 
-      <!-- Вводный текст во всю ширину, афиша — на уровне списка (18.11.2026, как было до 15.11) -->
+      <!-- Без вводного текста (24.12.2026, заказчица); на главной он остаётся -->
       <div class="events-block">
-        <div class="intro intro--single intro--wide">
-          <h3 class="intro__title">Концерты, лекции, экскурсии и праздники</h3>
-          <p>Регистрация бесплатная, оплата на месте. Прошедшие встречи — во вкладке «Архив».</p>
-        </div>
-
         <div class="tabs" role="tablist" aria-label="Мероприятия">
           <button class="tabs__btn is-active" type="button" role="tab" id="tab-upcoming" aria-controls="panel-upcoming" aria-selected="true">Предстоящие</button>
           <button class="tabs__btn" type="button" role="tab" id="tab-archive" aria-controls="panel-archive" aria-selected="false" tabindex="-1">Архив</button>
@@ -351,39 +294,40 @@
     </div>
   </section>
 
-  <!-- ============ 05 АРХИВЫ ============ -->
+  <!-- ============ 03 АРХИВЫ ============ -->
   <section class="section section--bg1" id="arhivy">
     <div class="container">
       <header class="section-head">
         <p class="section-head__crumb">Исследовательский фонд</p>
-        <h2 class="section-head__title"><span class="section-head__num">05</span> Архивы и документы</h2>
-        <a class="section-head__more" href="./shop.html">Копии в магазине</a>
+        <h2 class="section-head__title"><span class="section-head__num">03</span> Архивы и документы</h2>
       </header>
 
       <div class="intro intro--single">
-        <h3 class="intro__title">Историческая память: фотоархив, летописи и документы</h3>
+        <h3 class="intro__title">Историческая память Палдиски</h3>
+        <p>Мы бережно храним память о прошлом и собираем старинные предметы, фотографии, карты, воспоминания и документы, связанные с историей Палдиски.</p>
+        <p>Поскольку в наших залах не так много места, самые редкие экспонаты и документы появляются перед зрителями лишь на временных экспозициях. Именно поэтому мы уделяем огромное внимание созданию цифровых архивов, а все средства, полученные от продаж, идут на поддержку и развитие музея.</p>
       </div>
       <ul class="grid-2">
         <li class="tile">
           <h4 class="tile__title">Исторический фотоархив</h4>
-          <p class="tile__text">Как менялись Рогервик, Балтийский Порт и Палдиски: визиты императорских особ и встреча Николая II и Вильгельма II на рейде в 1912 году, мореходные классы и рыбацкие посёлки, обе мировые войны, хроника закрытого гарнизона до 1994 года.</p>
-          <p class="tile__meta">Копии в высоком разрешении — в магазине</p>
+          <p class="tile__text">В нашем фотоархиве собрано более 600 старинных снимков, позволяющих буквально заглянуть в прошлое Палдиски. По этим фотографиям можно проследить, как менялся облик города, как выглядели его здания и горожане в разные эпохи. Ознакомиться с архивом и приобрести цифровую копию в хорошем разрешении можно в нашем интернет-магазине.</p>
+          <p class="tile__action"><a class="link-caps" href="./shop.html#photos">Ознакомиться с архивом</a></p>
         </li>
         <li class="tile">
-          <h4 class="tile__title">Книги, карты и документы</h4>
-          <p class="tile__text">Копии первых чертежей крепости и мола (1718–1720-е), таможенные книги и переписка XIX века, краеведческие издания, атласы и исследования шведского наследия островов Пакри.</p>
-          <p class="tile__meta">Некоторые издания доступны в PDF</p>
+          <h4 class="tile__title">Карты, документы и редкие издания</h4>
+          <p class="tile__text">В нашей коллекции также имеются редкие печатные издания, старинные карты и официальные бумаги, связанные с историей Палдиски. По чертежам, планам и строкам архивных документов можно узнать, как строились крепость и городские кварталы, чем жили и о чём мечтали горожане в разные эпохи. Посмотреть доступные материалы и заказать цифровую копию высокого разрешения можно в нашем интернет-магазине.</p>
+          <p class="tile__action"><a class="link-caps" href="./shop.html#photos">Ознакомиться с архивом</a></p>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- ============ 06 КНИГИ ============ -->
+  <!-- ============ 04 КНИГИ ============ -->
   <section class="section section--shop" id="knigi">
     <div class="container">
       <header class="section-head">
         <p class="section-head__crumb">Книгопечатня</p>
-        <h2 class="section-head__title section-head__title--mid"><span class="section-head__num">06</span> Книги нашего издательства</h2>
+        <h2 class="section-head__title section-head__title--mid"><span class="section-head__num">04</span> Книги нашего издательства</h2>
         <a class="section-head__more" href="./shop.html">Все книги</a>
       </header>
       <!-- Только автор и название, без пояснения курсивом (заказчица, 23.11.2026) -->
@@ -447,12 +391,12 @@
     </div>
   </section>
 
-  <!-- ============ 07 АВТОРЫ ============ -->
+  <!-- ============ 05 АВТОРЫ ============ -->
   <section class="section section--bg1" id="avtory">
     <div class="container">
       <header class="section-head">
         <p class="section-head__crumb">Хранители и летописцы Палдиски</p>
-        <h2 class="section-head__title"><span class="section-head__num">07</span> Авторы</h2>
+        <h2 class="section-head__title"><span class="section-head__num">05</span> Авторы</h2>
       </header>
 
       <div class="intro intro--single">
@@ -524,6 +468,6 @@
   </div>
 </footer>
 
-<script src="./js/main.js?v=20261214"></script>
+<script src="./js/main.js?v=20261224-2"></script>
 </body>
 </html>

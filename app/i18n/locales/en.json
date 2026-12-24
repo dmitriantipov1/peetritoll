@@ -49,8 +49,6 @@
       },
       "museum": {
         "exhibition": "Exhibition",
-        "exhibits": "Highlights of the collection",
-        "visit": "Plan your visit",
         "events": "Events",
         "archives": "Archives and documents",
         "books": "Our books",
@@ -71,7 +69,8 @@
     "cookies": "Cookies",
     "cookieSettings": "Cookie settings",
     "terms": "Terms of sale",
-    "seller": "MTÜ Pakri Käsitöö ja Koduloo Koda · registry code 80188222"
+    "seller": "MTÜ Pakri Käsitöö ja Koduloo Koda · registry code 80188222",
+    "sellerRestaurant": "Peetri Catering OÜ · registry code 11228404"
   },
   "consent": {
     "label": "Cookies",
@@ -759,7 +758,7 @@
     "order": "Book",
     "tours": {
       "crumb": "Packages and tours",
-      "title": "Our tourist programmes",
+      "title": "Excursion programmes",
       "lead": "Discover Paldiski and the Pakri Peninsula with us",
       "text": "History tours of the old customs house and the edged-weapons exhibition, original tours of Paldiski and the Pakri Peninsula, ready-made packages with refreshments and special programmes for schoolchildren.",
       "unit": {
@@ -967,114 +966,63 @@
     }
   },
   "museum": {
-    "title": "Museum of Living History",
-    "heroLead": "From blades to ancient folios: three centuries of heritage under one roof",
+    "title": "A Museum under the Roof of the Old Customs House",
+    "heroLead": "From rare blades to ancient folios",
     "orderTour": "Book a tour",
     "exhibition": {
       "crumb": "Permanent exhibition",
       "title": "Exhibition",
       "lead": "Edged weapons from around the world",
-      "text": "Come upstairs in our historic tavern to see a unique collection of antique edged weapons: the evolution of weapon-making across countries and eras, and the incredible stories of their owners.",
-      "filmTitle": "Documentary about the exhibition",
-      "filmText": "A 12-minute overview of the most fascinating exhibits in the collection and their secrets. In Estonian, Russian and English.",
-      "photoAlt": "Blades from the collection",
-      "quote": "more than 150 unique exhibits",
-      "themesTitle": "What awaits you in the exhibition",
-      "themes": {
-        "military": {
-          "title": "Military history",
-          "text": "Swords and rapiers of European armies from the 17th–19th centuries, including the extremely rare Pappenheimer rapier, and a US National Guard uniform."
-        },
-        "art": {
-          "title": "Weapons as art",
-          "text": "Aristocrats’ dress swords with gold, silver and mother-of-pearl, hunting knives and mourning swords with blackened hilts."
-        },
-        "exotic": {
-          "title": "Exotic and mystical",
-          "text": "A mandau of the Borneo headhunters, an Indonesian kris, an Indian flame sword and ritual daggers."
-        },
-        "secret": {
-          "title": "Secret societies",
-          "text": "Ritual weapons of the Freemasons and the Odd Fellows, home-made knives of Rummu prison inmates."
-        }
-      }
-    },
-    "exhibits": {
-      "crumb": "Stories kept in steel",
-      "title": "Highlights of the collection",
-      "lead": "Every blade has its own story",
-      "items": {
-        "giant": {
-          "title": "A sabre for a giant",
-          "text": "Made to order for Martin van Buren Bates, a 2.36-metre-tall hero of the American Civil War."
-        },
-        "women": {
-          "title": "Women’s secrets",
-          "text": "Ladies’ stilettos hidden in the folds of a dress and the blades of French army sutlers."
-        },
-        "oldest": {
-          "title": "The oldest artefact",
-          "text": "A Bronze Age dagger more than 3,000 years old."
-        },
-        "dirk": {
-          "title": "A dirk with a secret",
-          "text": "The hilt is shaped like the head of the Garuda bird, and built into it is… a bottle opener."
-        }
-      },
-      "plan": "Plan your visit",
-      "photoAlt": "Martin van Buren Bates in a historic photo",
-      "quote1": "a sabre for a giant",
-      "quote2": "2.36 metres tall"
-    },
-    "visit": {
-      "crumb": "Plan your visit",
-      "title": "Plan your visit",
-      "lead": "Tickets €3, group tours by arrangement",
+      "text": "Upstairs in the tavern building you can see a unique collection of antique edged weapons — more than 150 exhibits from different eras and cultures: swords and rapiers of European armies from the 17th–19th centuries, aristocrats’ dress swords with silver and mother-of-pearl, and ritual weapons of the peoples of Southeast Asia and of Masonic organisations. A 12-minute documentary about the most interesting exhibits completes the display.",
       "facts": {
-        "where": {
-          "title": "Where",
-          "text": "Paldiski, Mere 10, upstairs at the tavern"
-        },
-        "when": {
-          "title": "When",
-          "text": "During restaurant opening hours. The hall is sometimes booked for private events, so it is best to check our Facebook page before you come."
-        },
         "ticket": {
           "title": "Ticket",
           "text": "€3, at the bar counter on the ground floor"
         },
         "labels": {
-          "title": "Labels",
-          "text": "On every exhibit, in Estonian, English and Russian"
+          "title": "Descriptions",
+          "text": "Available for every exhibit in Estonian, English and Russian"
         },
         "tour": {
           "title": "Tour",
-          "text": "For groups, 15–20 minutes, EE / EN / RU. €20 by prior arrangement"
+          "text": "For groups, 15–20 minutes, by prior arrangement in Estonian, English and Russian. Price €30"
+        },
+        "hours": {
+          "title": "Opening hours",
+          "text": "The same as the restaurant’s, but as the hall is sometimes booked for private events, we recommend checking the latest information on our website before you visit"
         }
       },
-      "photoAlt": "The exhibition hall upstairs",
+      "slides": {
+        "swords": {
+          "title": "Costume swords",
+          "alt": "Costume swords on the wall of the hall, next to a mannequin in uniform and a cocked hat"
+        },
+        "giant": {
+          "title": "A sabre for a giant",
+          "alt": "Martin van Buren Bates in a historic photo"
+        }
+      },
+      "showSlide": "Show: {name}",
+      "quote": "Unique exhibits and the amazing stories of their owners",
       "tempTitle": "Temporary exhibitions",
       "tempText": "Several times a year we hold changing exhibitions: openings by local artists and photographers, displays for local anniversaries and applied-art shows. See the schedule",
       "tempLink": "in our events"
     },
-    "events": {
-      "lead": "Concerts, talks, tours and festivities",
-      "text": "Registration is free, payment on site. Past events are in the “Archive” tab."
-    },
     "archives": {
       "crumb": "Research collection",
       "title": "Archives and documents",
-      "lead": "Historical memory: photo archive, chronicles and documents",
+      "lead": "The historical memory of Paldiski",
+      "text1": "We carefully preserve the memory of the past and collect antique objects, photographs, maps, memoirs and documents connected with the history of Paldiski.",
+      "text2": "As space in our halls is limited, the rarest exhibits and documents are shown to visitors only at temporary exhibitions. That is why we devote so much attention to creating digital archives, and all proceeds from sales go towards supporting and developing the museum.",
       "photo": {
         "title": "Historic photo archive",
-        "text": "How Rogervik, Baltic Port and Paldiski changed: imperial visits and the meeting of Nicholas II and Wilhelm II in the roadstead in 1912, maritime schools and fishing villages, both world wars, and a chronicle of the closed garrison up to 1994.",
-        "meta": "High-resolution copies available in the shop"
+        "text": "Our photo archive holds more than 600 old photographs that let you look right into Paldiski’s past. They show how the town changed and what its buildings and residents looked like in different eras. You can explore the archive and buy a digital copy in good resolution in our online shop."
       },
       "books": {
-        "title": "Books, maps and documents",
-        "text": "Copies of the first plans of the fortress and breakwater (1718–1720s), 19th-century customs ledgers and correspondence, local history publications, atlases and studies of the Swedish heritage of the Pakri Islands.",
-        "meta": "Some publications are available as PDF"
-      }
+        "title": "Maps, documents and rare publications",
+        "text": "Our collection also includes rare printed publications, old maps and official papers connected with the history of Paldiski. Drawings, plans and archive documents reveal how the fortress and the town quarters were built, and how the townspeople lived and what they dreamed of in different eras. You can view the available materials and order a high-resolution digital copy in our online shop."
+      },
+      "look": "Explore the archive"
     },
     "books": {
       "crumb": "Our press",
@@ -1189,7 +1137,8 @@
       "more": "More: {name}",
       "remove": "Remove",
       "byEmail": "link by e-mail"
-    }
+    },
+    "digitalFile": "Digital file"
   },
   "checkout": {
     "title": "Checkout",
@@ -1356,7 +1305,7 @@
     "lunch": "Daytime fare at Peetri Toll, Paldiski: a new soup and main course every weekday. The week’s menu with prices and pre-ordering for today and tomorrow.",
     "banquet": "Banquets and parties at Peetri Toll, Paldiski: a hall in the tsarist customs house, a banquet menu and a price calculator. Send a request and we will contact you.",
     "group": "Lunches for tour groups at Peetri Toll, Paldiski: set lunches priced per person and a request form for tour organisers.",
-    "museum": "A museum of living history in Paldiski: an exhibition in the tsarist customs house, exhibits from three centuries, archives, books by local authors and events.",
+    "museum": "A museum under the roof of the old customs house in Paldiski: an exhibition in the tsarist customs house, exhibits from three centuries, archives, books by local authors and events.",
     "services": "Tours of Paldiski and the Pakri Peninsula: tour programmes, an audio guide, local guides and radio guides for groups.",
     "excursions": "Tour programmes in Paldiski and on the Pakri Peninsula: duration, prices, languages and guides. Book a tour for your group.",
     "audioguide": "An audio-guided tour of Paldiski: explore at your own pace with recordings on your phone. How it works and extracts from the recordings.",

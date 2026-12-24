@@ -6,6 +6,10 @@ import type { MediaImage } from './media'
 import type { DeliveryMode, ProductFact, VariantKind } from './shop'
 import type { SiteSeo } from './seo'
 
+/** Код категории «Цифровой архив» (до 24.12.2026 — «Фото и карты»): на неё ведёт «Музей». Название меняется
+ *  в админке, код — нет */
+export const ARCHIVE_SLUG = 'photos'
+
 export interface SiteShopVariant {
   id: number
   /** «Печатная книга», «PDF»; у единственного варианта — пусто */
@@ -31,10 +35,13 @@ export interface SiteShopCard {
   photo: MediaImage | null
   /** Вариант один — кнопка в карточке («В корзину» или «Продано»). Несколько — «Выбрать» на странице товара */
   quickVariant: SiteShopVariant | null
+  /** Все варианты в продаже — файлы: на фото пометка «Цифровой файл» (24.12.2026) */
+  digital: boolean
 }
 
 export interface SiteShop {
-  categories: { slug: string; name: string }[]
+  /** digital — цифровой архив: кнопка фильтра другим цветом (24.12.2026) */
+  categories: { slug: string; name: string; digital: boolean }[]
   products: SiteShopCard[]
 }
 

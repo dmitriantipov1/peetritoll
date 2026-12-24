@@ -86,8 +86,6 @@ const subMenus = computed<Record<string, SubItem[]>>(() => ({
   })),
   museum: [
     { key: 'exhibition', to: localePath('/museum'), page: 'museum' },
-    { key: 'exhibits', to: `${localePath('/museum')}#eksponaty` },
-    { key: 'visit', to: `${localePath('/museum')}#vizit` },
     shown.value?.events !== false && {
       key: 'events',
       to: `${localePath('/museum')}#meropriyatiya`,

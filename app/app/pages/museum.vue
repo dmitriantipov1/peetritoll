@@ -1,9 +1,10 @@
 <script setup lang="ts">
-// «Музей живой истории» (museum.html прототипа, перенесено как есть 15.11.2026): выставка,
-// экспонаты, визит, мероприятия (из базы — тот же блок, что на главной; раздел выключен —
+// «Музей» (museum.html прототипа, перенесено 15.11.2026): выставка — с 24.12.2026 одним блоком,
+// вместе с экспонатами и визитом; мероприятия (из базы — тот же блок, что на главной; раздел выключен —
 // блока нет, номера сдвигаются), архивы, книги издательства (как в прототипе — со ссылками
 // в SumUp-магазин), авторы — из админки «Авторы» (7.2, 04.12.2026). Тексты — в переводах (пока русские).
 import type { SiteEvents } from '#shared/site-events'
+import { ARCHIVE_SLUG } from '#shared/site-shop'
 import type { SiteAuthorCard } from '#shared/authors'
 
 const { t, locale } = useI18n()
@@ -34,19 +35,37 @@ const { data: authors } = await useFetch<SiteAuthorCard[]>('/api/site/authors', 
 const order = computed(() =>
   [
     'exhibition',
-    'exhibits',
-    'visit',
     events.value && 'events',
     'archives',
     'books',
     authors.value.length && 'authors',
   ].filter(Boolean),
 )
+// «Ознакомиться с архивом» — в категорию архива (ARCHIVE_SLUG), а пока в ней пусто — в магазин;
+// магазин выключен — ссылки нет
+const { data: nav } = await useSiteNav()
+const archivePath = computed(
+  () =>
+    localePath('/shop') +
+    (nav.value?.shopCategories.some((c) => c.slug === ARCHIVE_SLUG) ? `#${ARCHIVE_SLUG}` : ''),
+)
+
 const num = (key: string) => String(order.value.indexOf(key) + 1).padStart(2, '0')
 
-const themes = ['military', 'art', 'exotic', 'secret'] as const
-const exhibits = ['giant', 'women', 'oldest', 'dirk'] as const
-const visitFacts = ['where', 'when', 'ticket', 'labels', 'tour'] as const
+const facts = ['ticket', 'labels', 'tour', 'hours'] as const
+
+// Фото выставки по очереди; новое — строка здесь и подпись в переводах (museum.exhibition.slides)
+const slidePhotos = [
+  { key: 'swords', photo: '/images/exhibition-swords.jpg', focus: undefined },
+  { key: 'giant', photo: '/images/weapons-3.jpg', focus: '50% 12%' },
+] as const
+const slides = computed(() =>
+  slidePhotos.map((s) => ({
+    ...s,
+    title: t(`museum.exhibition.slides.${s.key}.title`),
+    alt: t(`museum.exhibition.slides.${s.key}.alt`),
+  })),
+)
 </script>
 
 <template>
@@ -70,92 +89,27 @@ const visitFacts = ['where', 'when', 'ticket', 'labels', 'tour'] as const
           <div class="story__text">
             <h3 class="intro__title">{{ t('museum.exhibition.lead') }}</h3>
             <p>{{ t('museum.exhibition.text') }}</p>
-            <div class="note">
-              <p class="note__title">{{ t('museum.exhibition.filmTitle') }}</p>
-              <p>{{ t('museum.exhibition.filmText') }}</p>
-            </div>
-          </div>
-          <figure class="story__media">
-            <PhotoFrame src="/images/weapons-1.jpg" :alt="t('museum.exhibition.photoAlt')" />
-            <figcaption class="quote story__quote">{{ t('museum.exhibition.quote') }}</figcaption>
-          </figure>
-        </div>
-        <div class="subsection">
-          <div class="subsection__head">
-            <h3 class="h3">{{ t('museum.exhibition.themesTitle') }}</h3>
-          </div>
-          <ul class="grid-4 tiles-slider">
-            <li v-for="th in themes" :key="th" class="tile">
-              <h4 class="tile__title">{{ t(`museum.exhibition.themes.${th}.title`) }}</h4>
-              <p class="tile__text">{{ t(`museum.exhibition.themes.${th}.text`) }}</p>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Экспонаты -->
-    <section id="eksponaty" class="section section--bg2">
-      <div class="container">
-        <SectionHead
-          :num="num('exhibits')"
-          :crumb="t('museum.exhibits.crumb')"
-          :title="t('museum.exhibits.title')"
-        />
-        <div class="story story--reverse">
-          <div class="story__text">
-            <h3 class="intro__title">{{ t('museum.exhibits.lead') }}</h3>
             <dl class="facts">
-              <div v-for="e in exhibits" :key="e" class="facts__row">
-                <dt>{{ t(`museum.exhibits.items.${e}.title`) }}</dt>
-                <dd>{{ t(`museum.exhibits.items.${e}.text`) }}</dd>
-              </div>
-            </dl>
-            <a class="btn" href="#vizit">{{ t('museum.exhibits.plan') }}</a>
-          </div>
-          <figure class="story__media">
-            <PhotoFrame src="/images/weapons-3.jpg" :alt="t('museum.exhibits.photoAlt')" />
-            <figcaption class="quote story__quote">
-              {{ t('museum.exhibits.quote1') }}<br /><span class="quote__indent">{{
-                t('museum.exhibits.quote2')
-              }}</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Визит -->
-    <section id="vizit" class="section section--bg1">
-      <div class="container">
-        <SectionHead
-          :num="num('visit')"
-          :crumb="t('museum.visit.crumb')"
-          :title="t('museum.visit.title')"
-        />
-        <div class="story">
-          <div class="story__text">
-            <h3 class="intro__title">{{ t('museum.visit.lead') }}</h3>
-            <dl class="facts">
-              <div v-for="f in visitFacts" :key="f" class="facts__row">
-                <dt>{{ t(`museum.visit.facts.${f}.title`) }}</dt>
-                <dd>{{ t(`museum.visit.facts.${f}.text`) }}</dd>
+              <div v-for="f in facts" :key="f" class="facts__row">
+                <dt>{{ t(`museum.exhibition.facts.${f}.title`) }}</dt>
+                <dd>{{ t(`museum.exhibition.facts.${f}.text`) }}</dd>
               </div>
             </dl>
             <NuxtLink class="btn" :to="localePath('/services') + '#zayavka'">{{
               t('museum.orderTour')
             }}</NuxtLink>
           </div>
-          <figure class="story__media">
-            <PhotoFrame src="/images/weapons-2.jpg" :alt="t('museum.visit.photoAlt')" />
+          <div class="story__media">
+            <ExhibitSlides :slides="slides" />
+            <p class="quote story__quote">{{ t('museum.exhibition.quote') }}</p>
             <div class="note story__note">
-              <p class="note__title">{{ t('museum.visit.tempTitle') }}</p>
+              <p class="note__title">{{ t('museum.exhibition.tempTitle') }}</p>
               <p>
-                {{ t('museum.visit.tempText') }}
-                <a v-if="events" href="#meropriyatiya">{{ t('museum.visit.tempLink') }}</a>
+                {{ t('museum.exhibition.tempText') }}
+                <a v-if="events" href="#meropriyatiya">{{ t('museum.exhibition.tempLink') }}</a>
               </p>
             </div>
-          </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -167,8 +121,7 @@ const visitFacts = ['where', 'when', 'ticket', 'labels', 'tour'] as const
       :num="num('events')"
       more
       bg="section--bg4"
-      :lead="t('museum.events.lead')"
-      :text="t('museum.events.text')"
+      no-intro
     />
 
     <!-- Архивы -->
@@ -181,12 +134,18 @@ const visitFacts = ['where', 'when', 'ticket', 'labels', 'tour'] as const
         />
         <div class="intro intro--single">
           <h3 class="intro__title">{{ t('museum.archives.lead') }}</h3>
+          <p>{{ t('museum.archives.text1') }}</p>
+          <p>{{ t('museum.archives.text2') }}</p>
         </div>
         <ul class="grid-2">
           <li v-for="a in ['photo', 'books'] as const" :key="a" class="tile">
             <h4 class="tile__title">{{ t(`museum.archives.${a}.title`) }}</h4>
             <p class="tile__text">{{ t(`museum.archives.${a}.text`) }}</p>
-            <p class="tile__meta">{{ t(`museum.archives.${a}.meta`) }}</p>
+            <p v-if="nav?.shop" class="tile__action">
+              <NuxtLink class="link-caps" :to="archivePath">{{
+                t('museum.archives.look')
+              }}</NuxtLink>
+            </p>
           </li>
         </ul>
       </div>

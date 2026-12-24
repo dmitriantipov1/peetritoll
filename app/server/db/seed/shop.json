@@ -13,11 +13,25 @@
       }
     },
     {
-      "slug": "audioguides",
+      "slug": "souvenirs",
       "names": {
-        "et": "Audiogiidid",
-        "en": "Audio guides",
-        "ru": "Аудиогиды"
+        "et": "Suveniirid",
+        "en": "Souvenirs",
+        "ru": "Сувениры"
+      },
+      "descriptions": {
+        "ru": "Магниты и наборы открыток «Старый Палдиски»."
+      }
+    },
+    {
+      "slug": "art",
+      "names": {
+        "et": "Maalid",
+        "en": "Paintings",
+        "ru": "Картины"
+      },
+      "descriptions": {
+        "ru": "Работы местных художников."
       }
     },
     {
@@ -27,36 +41,28 @@
         "en": "Antiques",
         "ru": "Антиквариат"
       },
-      "descriptions": { "ru": "Самовары, компасы и старинные ключи." }
+      "descriptions": {
+        "ru": "Самовары, компасы и старинные ключи."
+      }
     },
     {
       "slug": "photos",
       "names": {
-        "et": "Fotod ja kaardid",
-        "en": "Photos and maps",
-        "ru": "Фото и карты"
+        "et": "Digitaalarhiiv",
+        "en": "Digital archive",
+        "ru": "Цифровой архив"
       },
       "descriptions": {
-        "ru": "Копии старинных фотографий, планов крепости и карт полуострова Пакри."
+        "ru": "Цифровые копии старинных фотографий, карт и документов."
       }
     },
     {
-      "slug": "art",
+      "slug": "audioguides",
       "names": {
-        "et": "Maalid ja postkaardid",
-        "en": "Paintings and postcards",
-        "ru": "Картины и открытки"
-      },
-      "descriptions": { "ru": "Работы местных художников и наборы открыток «Старый Палдиски»." }
-    },
-    {
-      "slug": "souvenirs",
-      "names": {
-        "et": "Suveniirid",
-        "en": "Souvenirs",
-        "ru": "Сувениры"
-      },
-      "descriptions": { "ru": "Магниты на память." }
+        "et": "Audiogiidid",
+        "en": "Audio guides",
+        "ru": "Аудиогиды"
+      }
     }
   ],
   "products": [
@@ -331,7 +337,7 @@
       ]
     },
     {
-      "category": "art",
+      "category": "souvenirs",
       "locales": ["et", "en", "ru"],
       "names": {
         "ru": "Набор открыток «Старый Палдиски»"

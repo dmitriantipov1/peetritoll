@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Блок «Мероприятия»: вкладки «Предстоящие / Архив» (index.html прототипа) — на главной
 // («05», со ссылкой «Все мероприятия»), на странице /events («01», весь архив) и в «Музее»
-// («04», свой вводный текст и фон).
+// («02», без вводного текста).
 // Предстоящие идут по очереди вместе с афишей, как data-rotate в js/main.js прототипа:
 // у выделенного — полоска, сколько осталось до следующего; наведение или фокус останавливает смену.
 import type { SiteEvent, SiteEvents } from '#shared/site-events'
@@ -11,9 +11,8 @@ const props = defineProps<{
   num: string
   /** Ссылка «Все мероприятия» в заголовке — на главной */
   more?: boolean
-  /** Свой вводный текст и фон — в «Музее» (как в museum.html прототипа) */
-  lead?: string
-  text?: string
+  /** Без вводного текста и на своём фоне — в «Музее» (24.12.2026, заказчица) */
+  noIntro?: boolean
   bg?: 'section--bg1' | 'section--bg4'
 }>()
 
@@ -99,9 +98,9 @@ onBeforeUnmount(() => clearTimeout(timer))
 
       <!-- Вводный текст во всю ширину, афиша — на уровне списка (18.11.2026, как было до 15.11) -->
       <div class="events-block">
-        <div class="intro intro--single intro--wide">
-          <h3 class="intro__title">{{ lead ?? t('home.events.lead') }}</h3>
-          <p>{{ text ?? t('home.events.text') }}</p>
+        <div v-if="!noIntro" class="intro intro--single intro--wide">
+          <h3 class="intro__title">{{ t('home.events.lead') }}</h3>
+          <p>{{ t('home.events.text') }}</p>
         </div>
 
         <div class="tabs" role="tablist" :aria-label="t('home.events.title')">

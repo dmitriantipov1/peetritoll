@@ -49,8 +49,6 @@
       },
       "museum": {
         "exhibition": "Näitus",
-        "exhibits": "Huvitavamad eksponaadid",
-        "visit": "Kuidas meid külastada",
         "events": "Üritused",
         "archives": "Arhiivid ja dokumendid",
         "books": "Kirjastuse raamatud",
@@ -71,7 +69,8 @@
     "cookies": "Küpsised",
     "cookieSettings": "Küpsiste seaded",
     "terms": "Müügitingimused",
-    "seller": "MTÜ Pakri Käsitöö ja Koduloo Koda · registrikood 80188222"
+    "seller": "MTÜ Pakri Käsitöö ja Koduloo Koda · registrikood 80188222",
+    "sellerRestaurant": "Peetri Catering OÜ · registrikood 11228404"
   },
   "consent": {
     "label": "Küpsised",
@@ -759,7 +758,7 @@
     "order": "Telli",
     "tours": {
       "crumb": "Paketid ja ekskursioonid",
-      "title": "Meie turismiprogrammid",
+      "title": "Ekskursiooniprogrammid",
       "lead": "Avastage Paldiski ja Pakri poolsaar koos meiega",
       "text": "Ajaloolised ekskursioonid vanas tollimajas ja külmrelvade näitusel, autorituurid mööda Paldiskit ja Pakri poolsaart, valmispaketid koos kostitusega ja eriprogrammid koolilastele.",
       "unit": {
@@ -967,114 +966,63 @@
     }
   },
   "museum": {
-    "title": "Elava ajaloo muuseum",
-    "heroLead": "Teradest vanade foliantideni: kolme sajandi pärand ühe katuse all",
+    "title": "Muuseum vana tollimaja katuse all",
+    "heroLead": "Haruldastest teradest vanade foliantideni",
     "orderTour": "Telli ekskursioon",
     "exhibition": {
       "crumb": "Püsiekspositsioon",
       "title": "Näitus",
       "lead": "Külmrelvad üle kogu maailma",
-      "text": "Kutsume teid ajaloolise kõrtsi teisele korrusele, kus asub ainulaadne vanade külmrelvade kollektsioon: relvanduse areng eri maades ja ajastutel ning omanike uskumatud lood.",
-      "filmTitle": "Dokumentaalfilm näitusest",
-      "filmText": "12-minutiline ülevaade kollektsiooni kõige põnevamatest eksponaatidest ja nende saladustest. Eesti, vene ja inglise keeles.",
-      "photoAlt": "Terad kollektsioonist",
-      "quote": "üle 150 ainulaadse eksponaadi",
-      "themesTitle": "Mis teid ekspositsioonis ootab",
-      "themes": {
-        "military": {
-          "title": "Sõjaajalugu",
-          "text": "Euroopa armeede raapiirid ja mõõgad XVII–XIX sajandist, sealhulgas äärmiselt haruldane raapiir „Pappenheimer“, ning USA Rahvuskaardi vormiriietus."
-        },
-        "art": {
-          "title": "Relv kui kunst",
-          "text": "Aristokraatia paraadmõõgad kulla, hõbeda ja pärlmutriga, jahinoad ning musta käepidemega leinamõõgad."
-        },
-        "exotic": {
-          "title": "Eksootika ja müstika",
-          "text": "Borneo peaküttide mandau, Indoneesia kris, India tulemõõk ja rituaalsed pistodad."
-        },
-        "secret": {
-          "title": "Salaühingud",
-          "text": "Vabamüürlaste ja Odd Fellowsi ordu rituaalrelvad, Rummu vangla vangide omavalmistatud noad."
-        }
-      }
-    },
-    "exhibits": {
-      "crumb": "Lood, mida teras hoiab",
-      "title": "Huvitavamad eksponaadid",
-      "lead": "Igal teral oma lugu",
-      "items": {
-        "giant": {
-          "title": "Mõõk hiiglasele",
-          "text": "Valmistatud tellimuse peale Martin van Buren Batesile — 2 m 36 cm pikkusele Ameerika kodusõja kangelasele."
-        },
-        "women": {
-          "title": "Naiste saladused",
-          "text": "Daamide stiletid, mida peideti kleidivoltidesse, ja Prantsuse armee marketantide terad."
-        },
-        "oldest": {
-          "title": "Vanim artefakt",
-          "text": "Pronksiaja pistoda, üle 3000 aasta vana."
-        },
-        "dirk": {
-          "title": "Saladusega merepistoda",
-          "text": "Käepide on Garuda linnu pea kujuline ja sinna on peidetud… pudeliavaja."
-        }
-      },
-      "plan": "Planeeri külastus",
-      "photoAlt": "Martin van Buren Bates ajaloolisel fotol",
-      "quote1": "mõõk hiiglasele",
-      "quote2": "pikkusega 2 m 36 cm"
-    },
-    "visit": {
-      "crumb": "Planeerige külastus",
-      "title": "Kuidas meid külastada",
-      "lead": "Pilet 3 €, ekskursioon gruppidele kokkuleppel",
+      "text": "Kõrtsihoone teisel korrusel saab näha ainulaadset vanade külmrelvade kollektsiooni — üle 150 eksponaadi eri ajastutest ja kultuuridest: Euroopa armeede mõõgad ja raapiirid XVII–XIX sajandist, aristokraatia hõbeda ja pärlmutriga paraadmõõgad, Kagu-Aasia rahvaste ja vabamüürlaste organisatsioonide rituaalrelvad. Väljapanekut täiendab 12-minutiline dokumentaalfilm kõige huvitavamatest eksponaatidest.",
       "facts": {
-        "where": {
-          "title": "Kus",
-          "text": "Paldiski, Mere 10, kõrtsi teine korrus"
-        },
-        "when": {
-          "title": "Millal",
-          "text": "Restorani lahtiolekuaegadel. Saali broneeritakse vahel eraüritusteks, seepärast on enne külastust parem vaadata meie Facebooki lehte."
-        },
         "ticket": {
           "title": "Pilet",
           "text": "3 €, esimese korruse baarileti kassas"
         },
         "labels": {
-          "title": "Sildid",
-          "text": "Kõigil eksponaatidel, eesti, inglise ja vene keeles"
+          "title": "Kirjeldus",
+          "text": "Olemas kõigil eksponaatidel eesti, inglise ja vene keeles"
         },
         "tour": {
           "title": "Ekskursioon",
-          "text": "Gruppidele, 15–20 minutit, EE / EN / RU. 20 € eelneval kokkuleppel"
+          "text": "Gruppidele, 15–20 minutit, eelneval kokkuleppel eesti, inglise ja vene keeles. Hind 30 €"
+        },
+        "hours": {
+          "title": "Lahtiolekuajad",
+          "text": "Samad mis restoranil, kuid kuna saali broneeritakse vahel eraüritusteks, soovitame enne külastust vaadata värsket teavet meie kodulehelt"
         }
       },
-      "photoAlt": "Näitusesaal teisel korrusel",
+      "slides": {
+        "swords": {
+          "title": "Kostüümimõõgad",
+          "alt": "Kostüümimõõgad saali seinal, kõrval mannekeen mundris ja kolmnurkkübaraga"
+        },
+        "giant": {
+          "title": "Mõõk hiiglasele",
+          "alt": "Martin van Buren Bates ajaloolisel fotol"
+        }
+      },
+      "showSlide": "Näita: {name}",
+      "quote": "Ainulaadsed eksponaadid ja nende omanike hämmastavad lood",
       "tempTitle": "Ajutised näitused",
       "tempText": "Mitu korda aastas korraldame vahetuvaid näitusi: kohalike kunstnike ja fotograafide vernissaaže, kodukandi tähtpäevadele pühendatud väljapanekuid, tarbekunsti näitusi. Ajakava —",
       "tempLink": "üritustes"
     },
-    "events": {
-      "lead": "Kontserdid, loengud, ekskursioonid ja peod",
-      "text": "Registreerimine on tasuta, tasumine kohapeal. Möödunud kohtumised — vahekaardil „Arhiiv“."
-    },
     "archives": {
       "crumb": "Uurimisfond",
       "title": "Arhiivid ja dokumendid",
-      "lead": "Ajalooline mälu: fotoarhiiv, kroonikad ja dokumendid",
+      "lead": "Paldiski ajalooline mälu",
+      "text1": "Hoiame hoolega mälestust minevikust ning kogume Paldiski ajalooga seotud vanu esemeid, fotosid, kaarte, mälestusi ja dokumente.",
+      "text2": "Kuna meie saalides ei ole kuigi palju ruumi, jõuavad kõige haruldasemad eksponaadid ja dokumendid vaatajateni vaid ajutistel näitustel. Just seepärast pöörame suurt tähelepanu digitaalarhiivide loomisele ning kogu müügitulu läheb muuseumi toetuseks ja arendamiseks.",
       "photo": {
         "title": "Ajalooline fotoarhiiv",
-        "text": "Kuidas muutusid Rogervik, Baltiiski Port ja Paldiski: keiserlike isikute visiidid ja Nikolai II ning Wilhelm II kohtumine reidil 1912. aastal, merekoolid ja kalurikülad, mõlemad maailmasõjad, suletud garnisoni kroonika kuni 1994. aastani.",
-        "meta": "Kõrge resolutsiooniga koopiad — poes"
+        "text": "Meie fotoarhiivis on üle 600 vana foto, mis lubavad sõna otseses mõttes heita pilgu Paldiski minevikku. Nende järgi saab jälgida, kuidas muutus linna ilme ning millised olid selle hooned ja elanikud eri aegadel. Arhiiviga saab tutvuda ja hea resolutsiooniga digitaalse koopia osta meie veebipoes."
       },
       "books": {
-        "title": "Raamatud, kaardid ja dokumendid",
-        "text": "Kindluse ja muuli esimeste jooniste koopiad (1718–1720. aastad), XIX sajandi tolliraamatud ja kirjavahetus, koduloolised väljaanded, atlased ning Pakri saarte rootsi pärandi uurimused.",
-        "meta": "Mõned väljaanded on saadaval PDF-ina"
-      }
+        "title": "Kaardid, dokumendid ja haruldased trükised",
+        "text": "Meie kogus on ka haruldasi trükiseid, vanu kaarte ja ametlikke pabereid, mis on seotud Paldiski ajalooga. Joonistelt, plaanidelt ja arhiividokumentide ridadelt saab teada, kuidas ehitati kindlust ja linnakvartaleid ning millest elasid ja unistasid linlased eri aegadel. Saadaolevaid materjale saab vaadata ja kõrge resolutsiooniga digitaalse koopia tellida meie veebipoes."
+      },
+      "look": "Tutvu arhiiviga"
     },
     "books": {
       "crumb": "Raamatutrükikoda",
@@ -1189,7 +1137,8 @@
       "more": "Rohkem: {name}",
       "remove": "Eemalda",
       "byEmail": "link e-postile"
-    }
+    },
+    "digitalFile": "Digitaalne fail"
   },
   "checkout": {
     "title": "Tellimuse vormistamine",
@@ -1356,7 +1305,7 @@
     "lunch": "Päevane söömaaeg Peetri Tollis, Paldiski: tööpäeviti iga päev uus supp ja praad. Nädala menüü hindadega ja eeltellimus tänaseks ja homseks.",
     "banquet": "Banketid ja peod Peetri Tollis, Paldiski: saal tsaariaegses tollimajas, banketimenüü ja hinnakalkulaator. Jätke päring — võtame teiega ühendust.",
     "group": "Lõunad turismigruppidele Peetri Tollis, Paldiski: komplektlõunad inimese hinnaga ja päring reisikorraldajatele.",
-    "museum": "Elava ajaloo muuseum Paldiskis: näitus tsaariaegses tollimajas, kolme sajandi eksponaadid, arhiivid, kohalike autorite raamatud ja üritused.",
+    "museum": "Muuseum vana tollimaja katuse all Paldiskis: näitus tsaariaegses tollimajas, kolme sajandi eksponaadid, arhiivid, kohalike autorite raamatud ja üritused.",
     "services": "Ekskursioonid Paldiskis ja Pakri poolsaarel: ekskursiooniprogrammid, audiogiid, kohalikud giidid ja raadiogiidid gruppidele.",
     "excursions": "Ekskursiooniprogrammid Paldiskis ja Pakri poolsaarel: kestus, hinnad, keeled ja giidid. Tellige ekskursioon oma grupile.",
     "audioguide": "Ekskursioon Paldiskis audiogiidiga: jalutuskäik omas tempos telefonis kõlavate salvestustega. Kuidas see töötab ja katkendid salvestustest.",

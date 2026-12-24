@@ -34,6 +34,7 @@ const full = computed(
         :alt="product.name"
         loading="lazy"
       />
+      <span v-if="product.digital" class="product__digital">{{ t('shop.digitalFile') }}</span>
     </div>
     <div class="product__body">
       <h3 class="product__name">

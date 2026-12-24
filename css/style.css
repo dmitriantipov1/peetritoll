@@ -812,11 +812,12 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .event__meta span { margin-left: var(--s-3); }
 .event__thumb { display: none; }
 
-.events__poster { position: relative; aspect-ratio: 3 / 4; background: rgba(60, 31, 12, .08); }
+/* Афиша — в пропорции листа А4 (24.12.2026, заказчица) */
+.events__poster { position: relative; aspect-ratio: 210 / 297; background: rgba(60, 31, 12, .08); }
 .events__poster img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Мероприятия по очереди: выделенное событие и его афиша меняются вместе (js/main.js, data-rotate).
-   Афиши лежат стопкой поверх друг друга в рамке 3:4 и плавно сменяют друг друга */
+   Афиши лежат стопкой поверх друг друга в рамке А4 и плавно сменяют друг друга */
 [data-rotate] .events__poster { overflow: hidden; cursor: zoom-in; }
 [data-rotate] .events__poster:focus-visible { outline: 2px solid var(--c-red); outline-offset: 3px; }
 [data-rotate] .events__poster img {
@@ -1008,7 +1009,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
     grid-template-columns: 76px minmax(0, 1fr);
     grid-template-areas: "thumb date" "thumb body" "thumb btn";
   }
-  .event__thumb { display: block; grid-area: thumb; width: 76px; aspect-ratio: 3 / 4; object-fit: cover; }
+  .event__thumb { display: block; grid-area: thumb; width: 76px; aspect-ratio: 210 / 297; object-fit: cover; }
   .event__date { grid-area: date; text-align: left; font-size: 12px; }
   .event__day { display: inline; font-size: inherit; line-height: inherit; color: var(--c-red); }
   .event__body { grid-area: body; }
@@ -1166,6 +1167,20 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   .chip { min-height: 38px; padding: 7px 12px; font-size: 15px; letter-spacing: .03em; }
 }
 
+/* Цифровой архив — другим цветом, чтобы не путать файлы с вещами (24.12.2026, заказчица):
+   кнопка категории и пометка на фото товара */
+.chip--digital { border-color: var(--c-red); color: var(--c-red); }
+.chip--digital:hover { border-color: var(--c-brown); }
+.chip--digital.is-active { background: var(--c-red); border-color: var(--c-red); color: #fff; }
+.product__digital {
+  position: absolute; left: 12px; top: 12px;
+  padding: 4px 10px;
+  background: var(--c-red); color: #fff;
+  font-size: 13px; font-weight: 600; line-height: 1.3;
+}
+
+@media (min-width: 1025px) { .explore--row { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); } }
+
 [data-cat][hidden] { display: none; }
 
 .note {
@@ -1286,6 +1301,22 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .story--third .story__text p { max-width: none; }
 /* Сноска о наушниках — в тексте (18.11.2026, аудиогид) */
 .story__text .story__note { margin: 0 0 var(--s-3); }
+
+/* Фото по очереди с подписью (24.12.2026, «Музей», 01): все слайды лежат в одной ячейке, поэтому высота
+   не прыгает; виден .is-active. Меняет js/main.js (data-slides), в приложении — components/ExhibitSlides.vue.
+   Кадр 3:2 на любой ширине: фото разные, на телефоне целиком они меняли бы высоту */
+.slides__list { display: grid; list-style: none; margin: 0; padding: 0; }
+.slides__item { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .8s, visibility .8s; }
+.slides__item.is-active { opacity: 1; visibility: visible; }
+.story__media .slides .photo__frame { aspect-ratio: 3 / 2; }
+.slides .photo__frame img { object-position: var(--focus, 50% 50%); }
+.slides__caption { margin: var(--s-2) 0 0; }
+.slides__name { display: block; font-family: var(--f-head); font-weight: 700; font-size: 19px; }
+.slides__dots { display: flex; gap: 4px; margin: var(--s-1) 0 0 -9px; }
+.slides__dot { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.slides__dot::before { content: ""; width: 10px; height: 10px; border: 1px solid var(--c-gold-text); border-radius: 50%; transition: background .2s; }
+.slides__dot[aria-current="true"]::before { background: var(--c-gold-text); }
+@media (prefers-reduced-motion: reduce) { .slides__item { transition: none; } }
 
 /* Фрагменты аудиогида (20.11.2026, «Услуги»): панель по примеру заказчицы, в нашей палитре, светлая —
    квадратная кнопка, название, строка «время · язык», номер справа; перемотка — у запущенного фрагмента.

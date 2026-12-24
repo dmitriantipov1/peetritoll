@@ -6,6 +6,7 @@ import type { SiteProduct, SiteShop, SiteShopCard, SiteShopVariant } from '#shar
 import { contentLocales, pickTranslation, type ContentLocale } from '#shared/locales'
 import { productAutoDescription } from '#shared/seo'
 import { toMediaImage } from '#shared/media'
+import { ARCHIVE_SLUG } from '#shared/site-shop'
 
 async function shopShown(locale: ContentLocale) {
   const { shop } = await readSections()
@@ -72,6 +73,7 @@ function toCard(p: ProductRow, locale: ContentLocale, catSlug: string): SiteShop
     priceFrom: new Set(prices).size > 1,
     photo: p.photos[0] ? toMediaImage(p.photos[0].media) : null,
     quickVariant: variants.length === 1 ? variants[0]! : null,
+    digital: variants.every((v) => v.kind === 'digital'),
   }
 }
 
@@ -82,7 +84,11 @@ export async function loadSiteShop(locale: ContentLocale): Promise<SiteShop | nu
   return {
     categories: categories
       .filter((c) => used.has(c.id))
-      .map((c) => ({ slug: c.slug, name: pickTranslation(c.translations, locale)?.name ?? '' })),
+      .map((c) => ({
+        slug: c.slug,
+        name: pickTranslation(c.translations, locale)?.name ?? '',
+        digital: c.slug === ARCHIVE_SLUG,
+      })),
     products: onSale.map((p) => toCard(p, locale, visibleCats.get(p.categoryId)!.slug)),
   }
 }
