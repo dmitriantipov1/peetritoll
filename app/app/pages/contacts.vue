@@ -25,12 +25,7 @@ const roadOpen = reactive({ car: false, train: false, bus: false })
 
 const specialDate = (d: string) => fmt({ day: 'numeric', month: 'long' }).format(asDate(d))
 
-const social = computed(() =>
-  [
-    { label: 'Facebook', href: c.value?.facebook },
-    { label: 'TripAdvisor', href: c.value?.tripadvisor },
-  ].filter((s) => s.href),
-)
+const social = useSocialLinks(() => c.value)
 </script>
 
 <template>

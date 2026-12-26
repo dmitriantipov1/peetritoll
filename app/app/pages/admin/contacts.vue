@@ -299,12 +299,30 @@ const preview = computed(() => {
           <section class="adm-panel" aria-labelledby="p-soc">
             <div class="adm-panel__head">
               <h2 id="p-soc" class="adm-panel__title">Соцсети в подвале</h2>
-              <p class="adm-panel__hint">Только ссылки, без виджетов</p>
+              <p class="adm-panel__hint">Значки со ссылками; пустые не показываются</p>
             </div>
             <div class="form" style="grid-template-columns: 1fr">
               <div class="field">
                 <label for="s-fb">Facebook</label>
                 <input id="s-fb" v-model="form.contacts.facebook" type="url" />
+              </div>
+              <div class="field">
+                <label for="s-ig">Instagram</label>
+                <input
+                  id="s-ig"
+                  v-model="form.contacts.instagram"
+                  type="url"
+                  placeholder="https://…"
+                />
+              </div>
+              <div class="field">
+                <label for="s-gg">Google (карточка заведения)</label>
+                <input
+                  id="s-gg"
+                  v-model="form.contacts.google"
+                  type="url"
+                  placeholder="https://…"
+                />
               </div>
               <div class="field">
                 <label for="s-ta">TripAdvisor</label>
@@ -313,6 +331,15 @@ const preview = computed(() => {
                   v-model="form.contacts.tripadvisor"
                   type="url"
                   placeholder="https://www.tripadvisor.com/…"
+                />
+              </div>
+              <div class="field">
+                <label for="s-fs">Foursquare</label>
+                <input
+                  id="s-fs"
+                  v-model="form.contacts.foursquare"
+                  type="url"
+                  placeholder="https://…"
                 />
               </div>
             </div>

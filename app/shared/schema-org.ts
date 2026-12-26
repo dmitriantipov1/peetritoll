@@ -70,7 +70,7 @@ export interface VenueInput {
 /** Ресторан («Ресторан», главная, «Контакты») или музей («Музей»): адрес, связь, часы */
 export function venueLd(v: VenueInput): JsonLd {
   const c = v.contacts
-  const sameAs = [c.facebook, c.tripadvisor].filter(Boolean)
+  const sameAs = [c.facebook, c.instagram, c.google, c.tripadvisor, c.foursquare].filter(Boolean)
   return {
     '@type': v.kind === 'restaurant' ? 'Restaurant' : 'Museum',
     '@id': `${v.base}/#${v.kind}`,

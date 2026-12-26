@@ -53,19 +53,6 @@ const archivePath = computed(
 const num = (key: string) => String(order.value.indexOf(key) + 1).padStart(2, '0')
 
 const facts = ['ticket', 'labels', 'tour', 'hours'] as const
-
-// Фото выставки по очереди; новое — строка здесь и подпись в переводах (museum.exhibition.slides)
-const slidePhotos = [
-  { key: 'swords', photo: '/images/exhibition-swords.jpg', focus: undefined },
-  { key: 'giant', photo: '/images/weapons-3.jpg', focus: '50% 12%' },
-] as const
-const slides = computed(() =>
-  slidePhotos.map((s) => ({
-    ...s,
-    title: t(`museum.exhibition.slides.${s.key}.title`),
-    alt: t(`museum.exhibition.slides.${s.key}.alt`),
-  })),
-)
 </script>
 
 <template>
@@ -99,17 +86,14 @@ const slides = computed(() =>
               t('museum.orderTour')
             }}</NuxtLink>
           </div>
-          <div class="story__media">
-            <ExhibitSlides :slides="slides" />
+          <figure class="story__media">
+            <PhotoFrame
+              src="/images/exhibition-swords.jpg"
+              :alt="t('museum.exhibition.photoAlt')"
+            />
+            <figcaption class="story__caption">{{ t('museum.exhibition.photoTitle') }}</figcaption>
             <p class="quote story__quote">{{ t('museum.exhibition.quote') }}</p>
-            <div class="note story__note">
-              <p class="note__title">{{ t('museum.exhibition.tempTitle') }}</p>
-              <p>
-                {{ t('museum.exhibition.tempText') }}
-                <a v-if="events" href="#meropriyatiya">{{ t('museum.exhibition.tempLink') }}</a>
-              </p>
-            </div>
-          </div>
+          </figure>
         </div>
       </div>
     </section>
@@ -132,7 +116,7 @@ const slides = computed(() =>
           :crumb="t('museum.archives.crumb')"
           :title="t('museum.archives.title')"
         />
-        <div class="intro intro--single">
+        <div class="intro intro--single intro--wide">
           <h3 class="intro__title">{{ t('museum.archives.lead') }}</h3>
           <p>{{ t('museum.archives.text1') }}</p>
           <p>{{ t('museum.archives.text2') }}</p>
@@ -198,7 +182,7 @@ const slides = computed(() =>
           :crumb="t('museum.authors.crumb')"
           :title="t('museum.authors.title')"
         />
-        <div class="intro intro--single">
+        <div class="intro intro--single intro--wide">
           <h3 class="intro__title">{{ t('museum.authors.lead') }}</h3>
           <p>{{ t('museum.authors.text') }}</p>
         </div>

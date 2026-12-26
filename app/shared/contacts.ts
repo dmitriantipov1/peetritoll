@@ -43,7 +43,11 @@ export interface ContactsSettings {
   email: string
   mapUrl: string
   facebook: string
+  instagram: string
+  /** Карточка заведения в Google (отзывы и карта) */
+  google: string
   tripadvisor: string
+  foursquare: string
 }
 
 export interface AdminContacts {
@@ -81,6 +85,10 @@ export const defaultContacts: ContactsSettings = {
   email: 'info@peetritoll.ee',
   mapUrl: 'https://maps.google.com/?q=Mere+10+Paldiski',
   facebook: 'https://www.facebook.com/TavernPeetriToll',
+  // Адреса Instagram, Google и Foursquare ждём от заказчицы (8.3)
+  instagram: '',
+  google: '',
+  foursquare: '',
   tripadvisor:
     'https://www.tripadvisor.com/Restaurant_Review-g290995-d3606502-Reviews-Tavern_Peetri_Toll-Paldiski_Harju_County.html',
 }
@@ -189,6 +197,9 @@ export const contactsSettingsSchema = z.object({
   email: z.union([z.literal(''), z.email('Неверный e-mail')]),
   mapUrl: optionalUrl,
   facebook: optionalUrl,
+  instagram: optionalUrl,
+  google: optionalUrl,
+  foursquare: optionalUrl,
   tripadvisor: optionalUrl,
 })
 

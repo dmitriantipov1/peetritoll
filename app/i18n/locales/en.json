@@ -366,7 +366,7 @@
   },
   "contacts": {
     "title": "Contacts",
-    "heroLead": "The old tsarist customs house in Paldiski, Mere 10",
+    "heroLead": "The old tsarist customs house",
     "findCrumb": "Contacts",
     "findTitle": "How to find us",
     "findLead": "Discover Paldiski and its history with a visit to Tavern Peetri Toll",
@@ -847,7 +847,8 @@
       "depositText": "Not required",
       "photoAlt": "A tour with radio guides",
       "request": "Send a request",
-      "support": "The project was supported by Lääne-Harju Parish and MTÜ Paldiski Toetusgrupp."
+      "support": "The project was supported by Lääne-Harju Parish and MTÜ Paldiski Toetusgrupp.",
+      "quote": "Enjoy the walk at your own pace — not a single word will be lost in the wind"
     },
     "pakri": {
       "crumb": "For small groups, families and special occasions",
@@ -992,21 +993,9 @@
           "text": "The same as the restaurant’s, but as the hall is sometimes booked for private events, we recommend checking the latest information on our website before you visit"
         }
       },
-      "slides": {
-        "swords": {
-          "title": "Costume swords",
-          "alt": "Costume swords on the wall of the hall, next to a mannequin in uniform and a cocked hat"
-        },
-        "giant": {
-          "title": "A sabre for a giant",
-          "alt": "Martin van Buren Bates in a historic photo"
-        }
-      },
-      "showSlide": "Show: {name}",
       "quote": "Unique exhibits and the amazing stories of their owners",
-      "tempTitle": "Temporary exhibitions",
-      "tempText": "Several times a year we hold changing exhibitions: openings by local artists and photographers, displays for local anniversaries and applied-art shows. See the schedule",
-      "tempLink": "in our events"
+      "photoTitle": "Costume swords",
+      "photoAlt": "Costume swords on the wall of the hall, next to a mannequin in uniform and a cocked hat"
     },
     "archives": {
       "crumb": "Research collection",
@@ -1020,7 +1009,7 @@
       },
       "books": {
         "title": "Maps, documents and rare publications",
-        "text": "Our collection also includes rare printed publications, old maps and official papers connected with the history of Paldiski. Drawings, plans and archive documents reveal how the fortress and the town quarters were built, and how the townspeople lived and what they dreamed of in different eras. You can view the available materials and order a high-resolution digital copy in our online shop."
+        "text": "Our collection includes rare printed publications, maps and official papers connected with the history of Paldiski. Drawings, plans and archive documents reveal how the fortress was built, and how the townspeople lived and what they dreamed of in different eras. You can view the available materials and order a high-resolution digital copy in our online shop."
       },
       "look": "Explore the archive"
     },
@@ -1056,7 +1045,7 @@
     "authors": {
       "crumb": "Keepers and chroniclers of Paldiski",
       "title": "Authors",
-      "lead": "Artists, researchers and writers",
+      "lead": "Artists, researchers and writers we work with",
       "text": "Their work shapes the living cultural landscape of our region.",
       "more": "Learn more"
     }

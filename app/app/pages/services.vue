@@ -219,6 +219,7 @@ const choice = ref('guide')
           </div>
           <figure class="story__media">
             <PhotoFrame src="/images/radioguides.webp" :alt="t('services.radio.photoAlt')" />
+            <p class="quote story__quote">{{ t('services.radio.quote') }}</p>
           </figure>
         </div>
       </div>

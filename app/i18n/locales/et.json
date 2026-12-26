@@ -366,7 +366,7 @@
   },
   "contacts": {
     "title": "Kontakt",
-    "heroLead": "Vana tsaariaegne tollimaja Paldiskis, Mere 10",
+    "heroLead": "Vana tsaariaegne tollimaja",
     "findCrumb": "Kontakt",
     "findTitle": "Kuidas meid leida",
     "findLead": "Avastage Paldiski ja selle ajalugu, külastades kõrtsi Peetri Toll",
@@ -847,7 +847,8 @@
       "depositText": "Ei ole vaja",
       "photoAlt": "Ekskursioon raadiogiididega",
       "request": "Jäta päring",
-      "support": "Projekti elluviimist toetasid Lääne-Harju vald ja MTÜ Paldiski Toetusgrupp."
+      "support": "Projekti elluviimist toetasid Lääne-Harju vald ja MTÜ Paldiski Toetusgrupp.",
+      "quote": "Naudi jalutuskäiku omas tempos — ükski sõna ei lähe enam tuulde"
     },
     "pakri": {
       "crumb": "Väikestele seltskondadele, peredele ja erilisteks pidudeks",
@@ -992,21 +993,9 @@
           "text": "Samad mis restoranil, kuid kuna saali broneeritakse vahel eraüritusteks, soovitame enne külastust vaadata värsket teavet meie kodulehelt"
         }
       },
-      "slides": {
-        "swords": {
-          "title": "Kostüümimõõgad",
-          "alt": "Kostüümimõõgad saali seinal, kõrval mannekeen mundris ja kolmnurkkübaraga"
-        },
-        "giant": {
-          "title": "Mõõk hiiglasele",
-          "alt": "Martin van Buren Bates ajaloolisel fotol"
-        }
-      },
-      "showSlide": "Näita: {name}",
       "quote": "Ainulaadsed eksponaadid ja nende omanike hämmastavad lood",
-      "tempTitle": "Ajutised näitused",
-      "tempText": "Mitu korda aastas korraldame vahetuvaid näitusi: kohalike kunstnike ja fotograafide vernissaaže, kodukandi tähtpäevadele pühendatud väljapanekuid, tarbekunsti näitusi. Ajakava —",
-      "tempLink": "üritustes"
+      "photoTitle": "Kostüümimõõgad",
+      "photoAlt": "Kostüümimõõgad saali seinal, kõrval mannekeen mundris ja kolmnurkkübaraga"
     },
     "archives": {
       "crumb": "Uurimisfond",
@@ -1020,7 +1009,7 @@
       },
       "books": {
         "title": "Kaardid, dokumendid ja haruldased trükised",
-        "text": "Meie kogus on ka haruldasi trükiseid, vanu kaarte ja ametlikke pabereid, mis on seotud Paldiski ajalooga. Joonistelt, plaanidelt ja arhiividokumentide ridadelt saab teada, kuidas ehitati kindlust ja linnakvartaleid ning millest elasid ja unistasid linlased eri aegadel. Saadaolevaid materjale saab vaadata ja kõrge resolutsiooniga digitaalse koopia tellida meie veebipoes."
+        "text": "Meie kogus on haruldasi trükiseid, kaarte ja ametlikke pabereid, mis on seotud Paldiski ajalooga. Joonistelt, plaanidelt ja arhiividokumentide ridadelt saab teada, kuidas ehitati kindlust ning millest elasid ja unistasid linlased eri aegadel. Saadaolevaid materjale saab vaadata ja kõrge resolutsiooniga digitaalse koopia tellida meie veebipoes."
       },
       "look": "Tutvu arhiiviga"
     },
@@ -1056,7 +1045,7 @@
     "authors": {
       "crumb": "Paldiski hoidjad ja kroonikud",
       "title": "Autorid",
-      "lead": "Kunstnikud, uurijad ja kirjanikud",
+      "lead": "Kunstnikud, uurijad ja kirjanikud, kellega teeme koostööd",
       "text": "Nende looming kujundab meie kodukandi elavat kultuurimaastikku.",
       "more": "Lähemalt"
     }

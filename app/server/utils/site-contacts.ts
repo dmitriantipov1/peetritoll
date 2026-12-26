@@ -24,7 +24,10 @@ export async function loadSiteContacts(locale: ContentLocale): Promise<SiteConta
     email: contacts.email,
     mapUrl: contacts.mapUrl,
     facebook: contacts.facebook,
+    instagram: contacts.instagram,
+    google: contacts.google,
     tripadvisor: contacts.tripadvisor,
+    foursquare: contacts.foursquare,
     hoursLine: hoursLine(hours.week, locale),
     week: hours.week,
     specialDays: hours.specialDays

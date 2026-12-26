@@ -23,12 +23,7 @@ const seller = computed(() =>
   restaurantPages.includes(String(routeBaseName(route) ?? '')) ? 'sellerRestaurant' : 'seller',
 )
 
-const social = computed(() =>
-  [
-    { label: 'Facebook', href: c.value?.facebook },
-    { label: 'TripAdvisor', href: c.value?.tripadvisor },
-  ].filter((s) => s.href),
-)
+const social = useSocialLinks(() => c.value)
 </script>
 
 <template>
@@ -57,8 +52,7 @@ const social = computed(() =>
 
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
-        <p>
-          © {{ year }} Tavern Peetri Toll ·
+        <p class="footer__legal">
           <NuxtLink :to="localePath('/privacy')">{{ t('footer.privacy') }}</NuxtLink> ·
           <NuxtLink :to="localePath('/cookies')">{{ t('footer.cookies') }}</NuxtLink>
           <template v-if="shown?.shop !== false">
@@ -71,12 +65,24 @@ const social = computed(() =>
               {{ t('footer.cookieSettings') }}
             </button>
           </template>
-          <br />
+        </p>
+        <p class="footer__company">
+          <span>© {{ year }} Tavern Peetri Toll</span>
+          {{ ' ' }}
           <span class="footer__seller">{{ t(`footer.${seller}`) }}</span>
         </p>
         <ul class="social">
           <li v-for="item in social" :key="item.label">
-            <a :href="item.href" target="_blank" rel="noopener">{{ item.label }}</a>
+            <a
+              class="social__link"
+              :href="item.href"
+              target="_blank"
+              rel="noopener"
+              :aria-label="item.label"
+              :title="item.label"
+            >
+              <SocialIcon :name="item.label" />
+            </a>
           </li>
         </ul>
       </div>
