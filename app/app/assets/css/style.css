@@ -18,7 +18,7 @@
   --c-grey:        #6F6C6C;
   --c-ink:         #1F1A16;
   --c-black:       #000;
-  --c-footer:      #4A1F10;   /* фон подвала — тёмно-бордовый (заказчица, 26.12.2026), был чёрный */
+  --c-footer:      #4A1F10;   /* нижняя полоска подвала — тёмно-бордовая (заказчица, 26.12.2026); сам подвал чёрный */
 
   --bg-1: #EDE5D8;
   --bg-2: #F4EFE6;
@@ -865,7 +865,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 
 /* ---------- Footer ---------- */
 .footer {
-  background: var(--c-footer);
+  background: var(--c-black);
   color: var(--c-light);
   border-top: 13px solid var(--c-red);
 }
@@ -891,7 +891,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .footer__contacts a { text-decoration: none; }
 .footer__contacts a:hover { color: var(--c-gold); }
 
-.footer__bottom { border-top: 1px solid rgba(217,206,187,.15); font-size: 14px; }
+.footer__bottom { background: var(--c-footer); font-size: 14px; }
 
 /* Нижняя строка (26.12.2026, заказчица): слева документы, по центру компания, справа соцсети. Отступ по краям —
    чтобы кнопка «Наверх» не заезжала на соцсети. Уже 1240 px в строку не помещается — всё одним столбиком */

@@ -316,7 +316,9 @@ const preview = computed(() => {
                 />
               </div>
               <div class="field">
-                <label for="s-gg">Google (карточка заведения)</label>
+                <label for="s-gg"
+                  >Google (карточка заведения) — для поисковиков, в подвале не видна</label
+                >
                 <input
                   id="s-gg"
                   v-model="form.contacts.google"

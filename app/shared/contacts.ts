@@ -85,8 +85,8 @@ export const defaultContacts: ContactsSettings = {
   email: 'info@peetritoll.ee',
   mapUrl: 'https://maps.google.com/?q=Mere+10+Paldiski',
   facebook: 'https://www.facebook.com/TavernPeetriToll',
-  // Адреса Instagram, Google и Foursquare ждём от заказчицы (8.3)
-  instagram: '',
+  instagram: 'https://www.instagram.com/tavern_peetri_toll/',
+  // Адреса Google и Foursquare ждём от заказчицы (8.3)
   google: '',
   foursquare: '',
   tripadvisor:
