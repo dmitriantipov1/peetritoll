@@ -751,6 +751,8 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 /* Экскурсионная программа (20.11.2026): длительность, стоимость, языки, гид — подпись мелко золотом,
    значение рядом; строки внизу карточки. Фото — горизонтальное 4:3 (23.12.2026, заказчица) */
 .service:has(.service__facts) .photo__frame { aspect-ratio: 4 / 3; }
+/* И на телефоне кадр 4:3 заполнен целиком — без полосы под фото (28.12.2026) */
+.service:has(.service__facts) .photo__frame img { height: 100%; object-fit: cover; }
 .service__facts { margin: auto 0 var(--s-3); font-size: 15px; }
 .service__facts div { display: flex; gap: 8px; padding: 4px 0; border-top: 1px solid rgba(60, 31, 12, .14); }
 .service__facts div:last-child { border-bottom: 1px solid rgba(60, 31, 12, .14); }
