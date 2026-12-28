@@ -34,6 +34,8 @@
   /* Сетка */
   --container: 1280px;
   --gutter: clamp(20px, 4vw, 48px);
+  --to-top-edge: clamp(16px, 2.5vw, 32px);   /* кнопка «Наверх»: отступ от края экрана */
+  --to-top-size: 48px;
   --section-y: clamp(64px, 9vw, 120px);
   --gap: clamp(20px, 3vw, 40px);
 
@@ -894,25 +896,31 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .footer__bottom { background: var(--c-footer); font-size: 14px; }
 
 /* Нижняя строка (26.12.2026, заказчица): слева документы, по центру компания, справа соцсети. Отступ по краям —
-   чтобы кнопка «Наверх» не заезжала на соцсети. Уже 1240 px в строку не помещается — всё одним столбиком */
+   кнопка «Наверх» и по её отступу с двух сторон: от соцсетей до кнопки столько же, сколько от неё до края
+   экрана, слева столько же (28.12.2026). Полоска во всю ширину экрана. Не помещаются документы — переносятся
+   на вторую строку, компании остаются по центру. Уже 1240 px в строку не помещается — всё одним столбиком */
 .footer__bottom-inner {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: var(--s-3);
+  max-width: none;
   padding-block: 16px;
-  padding-inline: calc(var(--gutter) + 56px);
+  padding-inline: calc(var(--to-top-edge) * 2 + var(--to-top-size));
   font-size: 13px;
   white-space: nowrap;
 }
-.footer__seller::before { content: "· "; }
+.footer__legal { white-space: normal; line-height: 1.35; }
+.footer__legal a, .footer__legal button { white-space: nowrap; }
+.footer__company { line-height: 1.35; text-align: center; }
+.footer__company span { display: block; }
 .social { display: flex; justify-content: flex-end; gap: 4px; list-style: none; }
 .social__link { display: grid; place-items: center; width: 36px; height: 36px; }
 a.social__link:hover { color: var(--c-gold); }
 @media (max-width: 1240px) {
   .footer__bottom-inner { grid-template-columns: 1fr; justify-items: center; gap: var(--s-2); padding-inline: var(--gutter); font-size: 14px; text-align: center; white-space: normal; }
-  .footer__company span { display: block; }
-  .footer__seller::before { content: none; }
+  .footer__company span { text-wrap: balance; }
+  .footer__company span + span { margin-top: 6px; }
 }
 
 /* =========================================================
@@ -2967,13 +2975,13 @@ a.lang__btn { display: inline-flex; align-items: center; justify-content: center
 /* Круглая, в правом нижнем углу; появляется после прокрутки примерно на экран (components/ToTop.vue). Баннер cookies — поверх неё */
 .to-top {
   position: fixed;
-  right: clamp(16px, 2.5vw, 32px);
-  bottom: clamp(16px, 2.5vw, 32px);
+  right: var(--to-top-edge);
+  bottom: var(--to-top-edge);
   z-index: 50;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: var(--to-top-size);
+  height: var(--to-top-size);
   padding: 0;
   border: 1px solid var(--c-gold);
   background: rgba(20, 12, 6, .88);

@@ -15,14 +15,6 @@ const { data: c } = await useSiteContacts()
 // «Условия продажи» — только при включённом магазине; пока ответа нет — показываем
 const { data: shown } = useSiteNav()
 
-// Компания в подвале (24.12.2026): ресторан и всё меню — Peetri Catering OÜ, остальные страницы — MTÜ
-const restaurantPages = ['restaurant', 'menu', 'banquet', 'group', 'lunch']
-const route = useRoute()
-const routeBaseName = useRouteBaseName()
-const seller = computed(() =>
-  restaurantPages.includes(String(routeBaseName(route) ?? '')) ? 'sellerRestaurant' : 'seller',
-)
-
 const social = useSocialLinks(() => c.value)
 </script>
 
@@ -66,10 +58,11 @@ const social = useSocialLinks(() => c.value)
             </button>
           </template>
         </p>
+        <!-- Обе компании — на всех страницах (28.12.2026) -->
         <p class="footer__company">
-          <span>© {{ year }} Tavern Peetri Toll</span>
+          <span>© {{ year }} {{ t('footer.restaurant') }}</span>
           {{ ' ' }}
-          <span class="footer__seller">{{ t(`footer.${seller}`) }}</span>
+          <span>© {{ year }} {{ t('footer.museum') }}</span>
         </p>
         <ul class="social">
           <li v-for="item in social" :key="item.label">
