@@ -916,8 +916,10 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .footer__legal a, .footer__legal button { white-space: nowrap; }
 .footer__company { line-height: 1.35; text-align: center; }
 .footer__company span { display: block; }
-.social { display: flex; justify-content: flex-end; gap: 4px; list-style: none; }
-.social__link { display: grid; place-items: center; width: 36px; height: 36px; }
+/* Значки на треть крупнее (заказчица, 30.12.2026): 29 px вместо 22; отрицательный отступ — чтобы полоска не стала выше */
+.social { display: flex; justify-content: flex-end; gap: 4px; margin-block: -4px; list-style: none; }
+.social__link { display: grid; place-items: center; width: 44px; height: 44px; }
+.social__link svg { width: 29px; height: 29px; }
 a.social__link:hover { color: var(--c-gold); }
 @media (max-width: 1240px) {
   .footer__bottom-inner { grid-template-columns: 1fr; justify-items: center; gap: var(--s-2); padding-inline: var(--gutter); font-size: 14px; text-align: center; white-space: normal; }

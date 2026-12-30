@@ -96,8 +96,12 @@ async function logNotified(requestId: number, note: string) {
 
 /** Отправить уведомления о заявке. Ошибки не бросает — пишет их в историю заявки */
 export async function notifyNewRequest(id: number) {
-  const [row] = await useDb().select().from(requests).where(eq(requests.id, id)).limit(1)
-  if (!row) return
+  const [saved] = await useDb().select().from(requests).where(eq(requests.id, id)).limit(1)
+  if (!saved) return
+  // У записи на мероприятие своей даты нет — берём дату и время самого мероприятия:
+  // по одному названию не различить два одинаковых в разные дни
+  const when = await eventWhen(saved)
+  const row = when ? { ...saved, visitDate: when.date, visitTime: when.time } : saved
   const link = `${siteUrl()}/admin/requests/${row.id}`
 
   const { email: to } = await readSetting(

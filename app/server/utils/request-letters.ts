@@ -274,7 +274,7 @@ function fieldText(field: string, v: string | number | null, locale: ContentLoca
 }
 
 /** Когда мероприятие — из материала (в заявке даты нет) */
-async function eventWhen(r: RequestRow) {
+export async function eventWhen(r: RequestRow) {
   if (r.details.type !== 'event') return null
   const [e] = await useDb()
     .select({ date: materialEvents.date, time: materialEvents.startTime })

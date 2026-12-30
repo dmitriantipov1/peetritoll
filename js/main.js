@@ -299,7 +299,8 @@ tracks.forEach((track) => {
 // Видео YouTube (страница Галины Малютиной, 01.12.2026): проигрыватель без cookies грузится только
 // по нажатию. Заставка (.video) — проигрыватель на её месте; запись в списке (.track) — в окне,
 // закрыли окно — проигрыватель убираем, звук стихает
-const ytSrc = (id) => 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+// Без автозапуска (30.12.2026): просмотр с autoplay=1 YouTube каналу не засчитывает — «play» гость жмёт в проигрывателе
+const ytSrc = (id) => 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0';
 const ytFrame = (id, title) => {
   const f = document.createElement('iframe');
   f.src = ytSrc(id);

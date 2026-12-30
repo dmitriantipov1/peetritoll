@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kurale&family=Lora:ital,wght@0,400;0,500;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap&subset=cyrillic,latin-ext" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/style.css?v=20261228-2">
+  <link rel="stylesheet" href="./css/style.css?v=20261230-2">
 </head>
 <body>
 
@@ -429,8 +429,8 @@
   </section>
 
   <!-- ============ 06 ВИДЕО ============ -->
-  <!-- YouTube-канал (заказчица, 26.12.2026): столбик плейлистов, по одному видео на каждый. Видео — обложки
-       плейлистов на канале, выбор за ней; текст она ещё поправит. В приложении список ведётся в админке -->
+  <!-- YouTube-канал (заказчица, 26.12.2026): с 30.12.2026 — три рубрики, видео выбрала она. В приложении рубрики
+       и ссылки на видео ведутся в админке -->
   <section class="section section--bg2" id="video">
     <div class="container">
       <header class="section-head">
@@ -448,44 +448,53 @@
           <a class="btn" href="https://www.youtube.com/@PaldiskiStoriesOnline" target="_blank" rel="noopener">Перейти на канал</a>
         </div>
 
-        <ul class="playlists story__media" aria-label="Плейлисты канала">
-          <li class="playlists__item">
-            <button class="playlists__btn" type="button" data-youtube="7XiRfJJVO2c" data-title="Фильмы" aria-label="Смотреть видео: Фильмы">
-              <span class="playlists__img"><img src="https://i.ytimg.com/vi/7XiRfJJVO2c/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video__icon" aria-hidden="true"></span></span>
-              <span class="playlists__name">Фильмы</span>
-            </button>
-          </li>
-          <li class="playlists__item">
-            <button class="playlists__btn" type="button" data-youtube="Na_JcF07a2s" data-title="Галина Малютина — LIVE" aria-label="Смотреть видео: Галина Малютина — LIVE">
-              <span class="playlists__img"><img src="https://i.ytimg.com/vi/Na_JcF07a2s/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video__icon" aria-hidden="true"></span></span>
-              <span class="playlists__name">Галина Малютина — LIVE</span>
-            </button>
-          </li>
-          <li class="playlists__item">
-            <button class="playlists__btn" type="button" data-youtube="YPwWK-gV_80" data-title="Filmid eesti keeles" aria-label="Смотреть видео: Filmid eesti keeles">
-              <span class="playlists__img"><img src="https://i.ytimg.com/vi/YPwWK-gV_80/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video__icon" aria-hidden="true"></span></span>
-              <span class="playlists__name">Filmid eesti keeles</span>
-            </button>
-          </li>
-          <li class="playlists__item">
-            <button class="playlists__btn" type="button" data-youtube="7jEjUtaAddQ" data-title="Галина Малютина. Рассказы" aria-label="Смотреть видео: Галина Малютина. Рассказы">
-              <span class="playlists__img"><img src="https://i.ytimg.com/vi/7jEjUtaAddQ/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video__icon" aria-hidden="true"></span></span>
-              <span class="playlists__name">Галина Малютина. Рассказы</span>
-            </button>
-          </li>
-          <li class="playlists__item">
-            <button class="playlists__btn" type="button" data-youtube="sHYUk0xyGZc" data-title="Tavern Peetri Toll. Events" aria-label="Смотреть видео: Tavern Peetri Toll. Events">
-              <span class="playlists__img"><img src="https://i.ytimg.com/vi/sHYUk0xyGZc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video__icon" aria-hidden="true"></span></span>
-              <span class="playlists__name">Tavern Peetri Toll. Events</span>
-            </button>
-          </li>
-          <li class="playlists__item">
-            <button class="playlists__btn" type="button" data-youtube="DuGYR9oekkc" data-title="Галина Малютина. Стихи" aria-label="Смотреть видео: Галина Малютина. Стихи">
-              <span class="playlists__img"><img src="https://i.ytimg.com/vi/DuGYR9oekkc/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video__icon" aria-hidden="true"></span></span>
-              <span class="playlists__name">Галина Малютина. Стихи</span>
-            </button>
-          </li>
-        </ul>
+        <div class="story__media">
+          <div class="playlists-group">
+            <h3 class="playlists-group__title">Выбор редакции</h3>
+            <ul class="playlists">
+              <li class="playlists__item">
+                <button class="playlists__btn" type="button" data-youtube="Myqtid_WQiM" data-title="Галина Малютина. Знаки зодиака" aria-label="Смотреть видео: Галина Малютина. Знаки зодиака">
+                  <span class="playlists__img"><img src="https://i.ytimg.com/vi/Myqtid_WQiM/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video__icon" aria-hidden="true"></span></span>
+                  <span class="playlists__name">Галина Малютина. Знаки зодиака</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+          <div class="playlists-group">
+            <h3 class="playlists-group__title">Новинки</h3>
+            <ul class="playlists">
+              <li class="playlists__item">
+                <button class="playlists__btn" type="button" data-youtube="seM7mv9kcp0" data-title="«Город влюблённых» в исполнении Анны Дытына" aria-label="Смотреть видео: «Город влюблённых» в исполнении Анны Дытына">
+                  <span class="playlists__img"><img src="https://i.ytimg.com/vi/seM7mv9kcp0/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video__icon" aria-hidden="true"></span></span>
+                  <span class="playlists__name">«Город влюблённых» в исполнении Анны Дытына</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+          <div class="playlists-group">
+            <h3 class="playlists-group__title">Самые популярные</h3>
+            <ul class="playlists">
+              <li class="playlists__item">
+                <button class="playlists__btn" type="button" data-youtube="YPwWK-gV_80" data-title="Rukkisaared. Pakri saared" aria-label="Смотреть видео: Rukkisaared. Pakri saared">
+                  <span class="playlists__img"><img src="https://i.ytimg.com/vi/YPwWK-gV_80/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video__icon" aria-hidden="true"></span></span>
+                  <span class="playlists__name">Rukkisaared. Pakri saared</span>
+                </button>
+              </li>
+              <li class="playlists__item">
+                <button class="playlists__btn" type="button" data-youtube="iInlapMQrcw" data-title="Paldiski. Sõjaväebaasist vabaks linnaks / От военной базы к свободному городу" aria-label="Смотреть видео: Paldiski. Sõjaväebaasist vabaks linnaks / От военной базы к свободному городу">
+                  <span class="playlists__img"><img src="https://i.ytimg.com/vi/iInlapMQrcw/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video__icon" aria-hidden="true"></span></span>
+                  <span class="playlists__name">Paldiski. Sõjaväebaasist vabaks linnaks / От военной базы к свободному городу</span>
+                </button>
+              </li>
+              <li class="playlists__item">
+                <button class="playlists__btn" type="button" data-youtube="N7-XiTo_HcU" data-title="Амандус Адамсон. Времена жизни" aria-label="Смотреть видео: Амандус Адамсон. Времена жизни">
+                  <span class="playlists__img"><img src="https://i.ytimg.com/vi/N7-XiTo_HcU/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="video__icon" aria-hidden="true"></span></span>
+                  <span class="playlists__name">Амандус Адамсон. Времена жизни</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -519,6 +528,6 @@
   </div>
 </footer>
 
-<script src="./js/main.js?v=20261228-2"></script>
+<script src="./js/main.js?v=20261230-2"></script>
 </body>
 </html>
